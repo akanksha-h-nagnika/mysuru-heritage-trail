@@ -1765,3 +1765,155 @@ body.passport-page {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   10. TRAIL VIEW TOGGLE & LEAFLET MAP VIEW (trail.html)
+   ========================================================================== */
+
+.trail-view-toggle {
+  background-color: #FFFDF6;
+  border: 1.5px solid rgba(212, 160, 23, 0.55);
+  box-shadow: 0 4px 14px rgba(74, 55, 40, 0.08);
+}
+
+.trail-toggle-btn {
+  border: none;
+  color: var(--warm-brown);
+  font-weight: 600;
+  font-size: 0.94rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.trail-toggle-btn:hover {
+  color: var(--deep-maroon);
+  background-color: rgba(244, 201, 93, 0.24);
+}
+
+.trail-toggle-btn.active {
+  background-color: var(--deep-maroon) !important;
+  color: #FFF8E1 !important;
+  box-shadow: 0 4px 10px rgba(123, 45, 38, 0.22);
+}
+
+.trail-map-toolbar {
+  background-color: #FFFDF6;
+  border: 1.5px solid rgba(212, 160, 23, 0.45);
+  box-shadow: 0 4px 12px rgba(74, 55, 40, 0.06);
+}
+
+.trail-eateries-checkbox {
+  border-color: var(--deep-maroon);
+  cursor: pointer;
+}
+
+.trail-eateries-checkbox:checked {
+  background-color: var(--deep-maroon);
+  border-color: var(--deep-maroon);
+}
+
+.trail-map-frame {
+  position: relative;
+  z-index: 1;
+  border: 2px solid var(--soft-gold);
+  box-shadow: 0 12px 28px rgba(74, 55, 40, 0.12);
+  background-color: #f7eed3;
+}
+
+.trail-map-canvas {
+  width: 100%;
+  height: 70vh;
+  min-height: 400px;
+}
+
+@media (max-width: 767.98px) {
+  .trail-map-canvas {
+    height: 60vh;
+    min-height: 320px;
+  }
+}
+
+.trail-map-offline-card {
+  background: linear-gradient(145deg, #fffdf6 0%, #faf0d4 100%);
+  border: 1.5px dashed rgba(123, 45, 38, 0.35);
+}
+
+.map-stop-icon-wrap,
+.map-eatery-icon-wrap {
+  background: transparent;
+  border: none;
+}
+
+.map-stop-marker {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2b8, #F4C95D 70%, #d89f28);
+  border: 3px solid var(--deep-maroon);
+  color: var(--deep-maroon);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(74, 55, 40, 0.38);
+}
+
+.map-stop-marker.is-stamped {
+  background: #2e7d32;
+  border-color: #ffffff;
+  color: #ffffff;
+  font-size: 1rem;
+  box-shadow: 0 3px 10px rgba(46, 125, 50, 0.45);
+}
+
+.map-eatery-marker {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #FFF8E1;
+  border: 2px solid var(--deep-maroon);
+  color: var(--deep-maroon);
+  font-size: 0.72rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(74, 55, 40, 0.3);
+}
+
+.map-legend-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.map-legend-stop {
+  background-color: #F4C95D;
+  border: 2px solid var(--deep-maroon);
+}
+
+.map-legend-stamped {
+  background-color: #2e7d32;
+  border: 2px solid #1b5e20;
+}
+
+.map-legend-eatery {
+  background-color: #FFF8E1;
+  border: 2px solid var(--deep-maroon);
+}
+
+.map-eatery-popup .map-popup-title {
+  color: var(--deep-maroon);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1rem;
+}
+
+.leaflet-container .map-eatery-popup a.btn-outline-maroon {
+  color: var(--deep-maroon);
+}
+
+.leaflet-container .map-eatery-popup a.btn-outline-maroon:hover,
+.leaflet-container .map-eatery-popup a.btn-outline-maroon:focus-visible {
+  color: #ffffff;
+}

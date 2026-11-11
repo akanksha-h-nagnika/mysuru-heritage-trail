@@ -10,6 +10,8 @@ var eateries = [
     id: 'mysore-mylari',
     name: 'Mysore Mylari',
     category: 'Local Classics',
+    lat: 12.3026, // VERIFY
+    lng: 76.6606, // VERIFY
     knownFor: 'Benne dosa (Mylari dosa)',
     description: 'The famous home of the buttery Mylari dosa, a must-try breakfast in Mysuru.',
     image: 'images/eateries/mysore-mylari.jpg',
@@ -19,6 +21,8 @@ var eateries = [
     id: 'world-of-mysore-pak',
     name: 'World of Mysore Pak',
     category: 'Sweets',
+    lat: 12.3175, // VERIFY
+    lng: 76.6312, // VERIFY
     knownFor: 'Many varieties of Mysore Pak',
     description: 'A stylish sweet shop with a wide range of Mysore Pak varieties and a live glass-walled kitchen where you can watch the sweets being made.',
     image: 'images/eateries/world-of-mysore-pak.jpg',
@@ -28,6 +32,8 @@ var eateries = [
     id: 'corner-house',
     name: 'Corner House',
     category: 'Desserts',
+    lat: 12.3186, // VERIFY
+    lng: 76.6315, // VERIFY
     knownFor: 'Ice creams and Death by Chocolate (DBC)',
     description: 'A popular ice cream parlour, best known for its Death by Chocolate sundae.',
     image: 'images/eateries/corner-house.jpg',
@@ -37,6 +43,8 @@ var eateries = [
     id: 'hotel-highpark',
     name: 'Hotel Highpark',
     category: 'Views',
+    lat: 12.3162, // VERIFY
+    lng: 76.6548, // VERIFY
     knownFor: 'A rotating dining platform with 360-degree views',
     // VERIFY
     description: "A rooftop restaurant with a slowly rotating dining platform that gives changing views of landmarks such as Mysore Palace, Chamundi Hills and St. Philomena's Church. Sunset is a popular time to visit.",
@@ -47,6 +55,8 @@ var eateries = [
     id: 'hill-special-momos',
     name: 'Hill Special Momos',
     category: 'Street Food',
+    lat: 12.3248, // VERIFY
+    lng: 76.6205, // VERIFY
     knownFor: 'Generous portions and fusion and tandoori momos',
     description: 'Known for big portions, a wide variety of fusion and tandoori momos and a trio of house sauces.',
     image: "images/eateries/hills-special-momo's.avif",
@@ -56,6 +66,8 @@ var eateries = [
     id: 'olive-garden',
     name: 'Olive Garden',
     category: 'Ambience',
+    lat: 12.3095, // VERIFY
+    lng: 76.6095, // VERIFY
     knownFor: 'Open-air garden dining',
     // VERIFY
     description: 'A garden restaurant with an open-air, leafy setting, popular for candlelight dinners.',
@@ -66,6 +78,8 @@ var eateries = [
     id: 'hotel-mahesh-prasad',
     name: 'Hotel Mahesh Prasad',
     category: 'Local Classics',
+    lat: 12.2994, // VERIFY
+    lng: 76.6438, // VERIFY
     knownFor: 'South Indian comfort food',
     description: 'Authentic South Indian comfort food in a cosy, homely setting.',
     image: 'images/eateries/hotel-mahesh-prasad.jpg',
@@ -75,6 +89,8 @@ var eateries = [
     id: 'gufha',
     name: 'Gufha',
     category: 'Themed Dining',
+    lat: 12.3073, // VERIFY
+    lng: 76.6615, // VERIFY
     knownFor: 'Cave-themed dining',
     description: 'A cave-themed restaurant with rocky interiors, dim lighting and staff in jungle-safari outfits. Serves Indian, Chinese and Continental dishes, with some cave-style private seating.',
     image: 'images/eateries/gufha.jpg',
@@ -84,6 +100,8 @@ var eateries = [
     id: 'bopys',
     name: "Bopy's",
     category: 'Restaurant & Pub',
+    lat: 12.3065, // VERIFY
+    lng: 76.6628, // VERIFY
     knownFor: 'An iconic Mysuru restaurant and pub',
     description: 'A very well-known, long-standing restaurant and pub in Mysuru.',
     image: 'images/eateries/bopys.jpeg',
@@ -93,6 +111,8 @@ var eateries = [
     id: 'the-green-hotel',
     name: 'The Green Hotel',
     category: 'Heritage Dining',
+    lat: 12.3125, // VERIFY
+    lng: 76.6272, // VERIFY
     knownFor: 'A heritage palace turned eco-friendly hotel',
     description: 'A heritage palace turned eco-friendly hotel in the peaceful Jayalakshmipuram neighbourhood, which donates all its profits to charity. Combines royal history, sustainable practices and lush garden dining.',
     image: 'images/eateries/the-green-hotel.jpg',

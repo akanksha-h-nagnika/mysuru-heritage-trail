@@ -264,6 +264,10 @@
     drawRoadPath();
     updateRoadProgress();
 
+    if (typeof window !== 'undefined' && typeof window.refreshTrailMapMarkers === 'function') {
+      window.refreshTrailMapMarkers();
+    }
+
     setTimeout(function () {
       drawRoadPath();
       initScrollAnimations();
@@ -329,6 +333,9 @@
     var stampedCount = placesList.filter(function (p) { return Boolean(stampsMap[p.id]); }).length;
     updateProgressUI(stampedCount, placesList.length);
     updateRoadProgress();
+    if (typeof window.refreshTrailMapMarkers === 'function') {
+      window.refreshTrailMapMarkers();
+    }
   }
 
   // Golden Confetti Particle Burst (respects prefers-reduced-motion)
