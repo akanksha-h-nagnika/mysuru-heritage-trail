@@ -214,11 +214,14 @@
 
     var htmlBuffer = [];
 
+    var initialHash = (typeof window !== 'undefined' && window.location) ? window.location.hash : '';
+
     placesList.forEach(function (place, index) {
       var isEven = (index % 2 === 0);
       var stampDate = stampsMap[place.id] || null;
       var isStamped = Boolean(stampDate);
       var stopNum = index + 1;
+      var isHashTarget = (initialHash === '#stop-' + place.id);
 
       var modelHtml = createModelPlaceholderHtml(place, index);
       var cardHtml = createDescCardHtml(place, index, stampDate);
@@ -227,7 +230,7 @@
       var rightContent = isEven ? cardHtml : modelHtml;
 
       var rowHtml = [
-        '<div id="stop-' + place.id + '" class="trail-stop-row ' + (isEven ? 'stop-even' : 'stop-odd') + '" data-stop-index="' + index + '" data-place-id="' + place.id + '">',
+        '<div id="stop-' + place.id + '" class="trail-stop-row ' + (isEven ? 'stop-even' : 'stop-odd') + (isHashTarget ? ' is-revealed' : '') + '" data-stop-index="' + index + '" data-place-id="' + place.id + '">',
         '  <!-- Round Numbered Milestone Marker Sitting on Road -->',
         '  <div class="stop-milestone-wrapper">',
         '    <div class="milestone-marker ' + (isStamped ? 'is-stamped' : '') + '" role="button" tabindex="0" data-place-id="' + place.id + '" title="' + place.name + '" aria-label="Stop ' + stopNum + ': ' + place.name + '. Click to explore">',
@@ -853,9 +856,45 @@
     window.openPlaceDetails = openPlaceDetails;
   }
 
+  function alignInitialHashStop() {
+    var hash = window.location.hash;
+    if (!hash || hash.indexOf('#stop-') !== 0) return;
+
+    var userInteracted = false;
+    var markInteracted = function () { userInteracted = true; };
+    window.addEventListener('wheel', markInteracted, { once: true, passive: true });
+    window.addEventListener('touchstart', markInteracted, { once: true, passive: true });
+
+    var scrollToTarget = function () {
+      if (userInteracted) return;
+      var target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      target.classList.add('is-revealed');
+      try {
+        target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      } catch (e) {
+        target.scrollIntoView(true);
+      }
+      updateRoadProgress();
+    };
+
+    scrollToTarget();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scrollToTarget);
+    }
+    window.addEventListener('load', function () {
+      scrollToTarget();
+      setTimeout(scrollToTarget, 120);
+    }, { once: true });
+    if (document.readyState === 'complete') {
+      setTimeout(scrollToTarget, 120);
+    }
+  }
+
   function init() {
     renderTrail();
     setupModalHandlers();
+    alignInitialHashStop();
 
     var ticking = false;
     window.addEventListener('scroll', function () {

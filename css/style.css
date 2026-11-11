@@ -13,10 +13,10 @@
   --success-green-subtle: #e8f5e9;
 }
 
-/* Ensure html and body have explicit height and prevent horizontal scroll */
+/* Root document scrolling so position: sticky navbars anchor to the viewport */
 html {
-  height: 100%;
-  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
 }
 
 body {
@@ -27,8 +27,6 @@ body {
   color: var(--warm-brown);
   font-family: 'Poppins', sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
-  overflow-y: auto;
 }
 
 /* Landing Page Full-Viewport Lock (index.html only) */
@@ -548,16 +546,22 @@ h1, h2, h3, h4, h5, h6 {
   gap: 80px;
 }
 
+.trail-main {
+  overflow-x: clip;
+}
+
 .trail-stop-row {
   position: relative;
   width: 100%;
+  scroll-margin-top: 104px;
   opacity: 0;
   transform: translateY(45px);
   will-change: transform, opacity;
   transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.trail-stop-row.is-revealed {
+.trail-stop-row.is-revealed,
+.trail-stop-row:target {
   opacity: 1;
   transform: translateY(0);
 }
@@ -836,7 +840,7 @@ h1, h2, h3, h4, h5, h6 {
     padding-left: 10px;
     padding-right: 12px;
     max-width: 100%;
-    overflow: hidden;
+    overflow-x: clip;
   }
 
   .trail-stops-wrapper {
@@ -919,9 +923,16 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .navbar-heritage {
-  background-color: var(--cream-bg);
-  border-bottom: 2px solid var(--soft-gold);
-  box-shadow: 0 2px 10px rgba(123, 45, 38, 0.08);
+  position: -webkit-sticky;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  flex-shrink: 0;
+  margin-top: 0;
+  transform: none;
+  background-color: #FFF8E1;
+  border-bottom: 1.5px solid var(--soft-gold);
+  box-shadow: 0 2px 12px rgba(74, 55, 40, 0.08);
 }
 
 .navbar-heritage .navbar-brand {
@@ -1412,6 +1423,220 @@ body.passport-page {
   }
 }
 
+/* ==========================================================================
+   9. EATERIES GUIDE PAGE (TASTE OF MYSURU)
+   ========================================================================== */
+
+.eateries-page {
+  background-color: var(--bg-cream, #FFF8E1);
+  background-image: radial-gradient(
+    circle at top center,
+    rgba(244, 201, 93, 0.22) 0%,
+    rgba(255, 248, 225, 0) 60%
+  );
+  color: var(--text-dark, #4A3728);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.eateries-page main {
+  flex: 1 0 auto;
+}
+
+.eateries-hero {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 201, 93, 0.22) 0%,
+    rgba(255, 248, 225, 0.4) 100%
+  );
+  border-bottom: 1px solid rgba(123, 45, 38, 0.12);
+}
+
+.eateries-eyebrow {
+  background-color: rgba(244, 201, 93, 0.34);
+  color: #7B2D26;
+  border: 1px solid rgba(123, 45, 38, 0.22);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.42rem 1rem;
+}
+
+.eateries-subtitle {
+  color: #5d4634;
+  max-width: 34rem;
+  font-size: 1.12rem;
+}
+
+.eateries-filter-bar {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.filter-chip {
+  appearance: none;
+  border: 1.5px solid rgba(123, 45, 38, 0.26);
+  background-color: #FFFDF6;
+  color: #4A3728;
+  border-radius: 999px;
+  padding: 0.5rem 1.05rem;
+  min-height: 40px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+    transform 0.18s ease, box-shadow 0.2s ease;
+}
+
+.filter-chip:hover {
+  background-color: rgba(244, 201, 93, 0.3);
+  border-color: #7B2D26;
+  color: #7B2D26;
+  transform: translateY(-1px);
+}
+
+.filter-chip.active {
+  background-color: #7B2D26;
+  border-color: #7B2D26;
+  color: #FFF8E1;
+  font-weight: 600;
+  box-shadow: 0 6px 14px rgba(123, 45, 38, 0.22);
+}
+
+.filter-chip:focus-visible {
+  outline: 3px solid #D4A017;
+  outline-offset: 2px;
+}
+
+.eatery-count-text {
+  color: #6b513d;
+  font-weight: 500;
+}
+
+.eateries-grid {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.eateries-grid.is-fading {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+@keyframes eateryFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.eatery-card {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FFF8E6 100%);
+  border: 1.5px solid rgba(212, 160, 23, 0.36);
+  border-radius: 1.15rem;
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(74, 55, 40, 0.08);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+  animation: eateryFadeUp 0.2s ease both;
+  animation-delay: var(--eatery-delay, 0ms);
+}
+
+.eatery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(74, 55, 40, 0.13);
+  border-color: rgba(123, 45, 38, 0.42);
+}
+
+.eatery-icon-circle {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FCE394 0%, #F4C95D 68%, #E5B23E 100%);
+  border: 2px solid rgba(123, 45, 38, 0.22);
+  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.65),
+    0 4px 10px rgba(123, 45, 38, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.eatery-icon-glyph {
+  font-size: 1.85rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.eatery-category-badge {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #7B2D26;
+  background-color: rgba(244, 201, 93, 0.34);
+  border: 1px solid rgba(123, 45, 38, 0.18);
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+}
+
+.eatery-name {
+  font-family: 'Playfair Display', serif;
+  color: #7B2D26;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+.eatery-known-for {
+  font-size: 0.94rem;
+  color: #4A3728;
+  background-color: rgba(244, 201, 93, 0.18);
+  border-left: 3px solid #D4A017;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0 0.45rem 0.45rem 0;
+}
+
+.eatery-known-label {
+  font-weight: 600;
+  color: #7B2D26;
+}
+
+.eatery-description {
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: #4A3728;
+}
+
+.eatery-maps-btn {
+  min-height: 42px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 575.98px) {
+  .eatery-card {
+    padding: 1.25rem;
+  }
+
+  .eatery-icon-circle {
+    width: 56px;
+    height: 56px;
+  }
+
+  .eatery-icon-glyph {
+    font-size: 1.6rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ink-stamp-seal.is-slamming {
     animation: none !important;
@@ -1426,7 +1651,12 @@ body.passport-page {
   .model-placeholder-box,
   .trail-desc-card,
   .passport-stamp-card,
-  .milestone-marker {
+  .milestone-marker,
+  .eateries-grid,
+  .eatery-card,
+  .filter-chip,
+  .eatery-maps-btn {
+    animation: none !important;
     transition: none !important;
     transform: none !important;
   }
