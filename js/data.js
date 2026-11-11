@@ -1,7 +1,7 @@
 // Mysuru's Heritage Trail - Master Data File
 // Array of 10 iconic heritage places in Mysuru
 
-export const places = [
+var places = [
   {
     id: "mysore-palace",
     name: "Mysore Palace",
@@ -394,5 +394,12 @@ export const places = [
   }
 ];
 
-// Backwards-compatible alias for existing modules
-export const trailData = places;
+// Classic script support for file:// and HTTP
+var trailData = places;
+if (typeof window !== 'undefined') {
+  window.places = places;
+  window.trailData = places;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { places: places, trailData: places };
+}

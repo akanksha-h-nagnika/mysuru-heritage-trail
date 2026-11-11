@@ -13,9 +13,10 @@
   --success-green-subtle: #e8f5e9;
 }
 
-/* Ensure html and body have explicit height */
+/* Ensure html and body have explicit height and prevent horizontal scroll */
 html {
   height: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -445,43 +446,70 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 /* ==========================================================================
-   TRAIL PAGE STYLES (trail.html)
+   TRAIL PAGE STYLES (trail.html) - Milestone Winding Road
    ========================================================================== */
 .trail-page {
   background-color: var(--cream-bg);
+  min-height: 100vh;
 }
 
-.trail-hero-badge {
+/* Header Section */
+.trail-header {
+  background: linear-gradient(180deg, rgba(244, 201, 93, 0.18) 0%, rgba(255, 248, 225, 0) 100%);
+}
+
+.trail-header-badge {
   background-color: var(--soft-gold);
-  color: var(--warm-brown);
+  color: var(--deep-maroon);
   font-weight: 600;
   font-size: 0.85rem;
+  letter-spacing: 0.5px;
 }
 
-.trail-hero-title {
-  font-size: clamp(2.2rem, 4vw, 3.4rem);
+.trail-header-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(2.2rem, 4.5vw, 3.4rem);
   font-weight: 700;
+  color: var(--deep-maroon);
 }
 
-.trail-hero-subtitle {
+.trail-header-subtitle {
   font-size: 1.05rem;
+  color: var(--warm-brown);
+  max-width: 660px;
+  margin: 0 auto;
 }
 
 .trail-progress-card {
   max-width: 520px;
   background-color: #ffffff;
-  border: 1px solid rgba(244, 201, 93, 0.4);
+  border: 1.5px solid var(--soft-gold);
+  box-shadow: 0 8px 24px rgba(123, 45, 38, 0.08);
 }
 
+.trail-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background-color: #f1e7d0;
+  overflow: hidden;
+}
+
+.trail-progress-fill {
+  background: linear-gradient(90deg, var(--soft-gold), var(--deep-maroon));
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* Road Container & SVG */
 .trail-road-container {
   position: relative;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 40px 0 60px;
+  padding: 40px 15px 100px;
 }
 
-.trail-svg {
+.trail-road-svg {
   position: absolute;
   top: 0;
   left: 0;
@@ -492,303 +520,393 @@ h1, h2, h3, h4, h5, h6 {
   overflow: visible;
 }
 
-.trail-road-glow {
-  stroke: rgba(244, 201, 93, 0.25);
-  stroke-width: 14;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.road-path-edge {
+  stroke: #FFF8E1;
+  stroke-width: 76;
 }
 
-.trail-road-dashed {
-  stroke: #c8963e;
-  stroke-width: 4.5;
-  stroke-dasharray: 12, 10;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.road-path-asphalt {
+  stroke: #5b4636;
+  stroke-width: 70;
 }
 
-.walking-marker {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 48px;
-  height: 48px;
-  margin-top: -24px;
-  margin-left: -24px;
-  pointer-events: none;
-  z-index: 15;
-  will-change: transform;
-  transition: transform 0.05s linear;
+.road-path-gold-fill {
+  stroke: #F4C95D;
+  stroke-width: 68;
+  opacity: 0.96;
+  transition: stroke-dashoffset 0.04s linear;
 }
 
-.marker-pulse-ring {
-  position: absolute;
-  inset: -6px;
-  border-radius: 50%;
-  border: 2px solid var(--soft-gold);
-  animation: markerPulse 2.2s infinite ease-out;
+.road-path-dashed-center {
+  stroke: #FFF8E1;
+  stroke-width: 4;
+  stroke-dasharray: 14 14;
 }
 
-.marker-character {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--deep-maroon);
-  border: 2.5px solid var(--soft-gold);
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(123, 45, 38, 0.45);
-}
-
-.marker-icon {
-  font-size: 1.45rem;
-  line-height: 1;
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-@keyframes markerPulse {
-  0% { transform: scale(0.9); opacity: 0.9; }
-  100% { transform: scale(1.65); opacity: 0; }
-}
-
+/* Trail Stop Rows */
 .trail-stops-wrapper {
   position: relative;
   z-index: 5;
   display: flex;
   flex-direction: column;
-  gap: 75px;
+  gap: 80px;
 }
 
 .trail-stop-row {
   position: relative;
-  display: flex;
-  align-items: center;
   width: 100%;
   opacity: 0;
+  transform: translateY(45px);
   will-change: transform, opacity;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.trail-stop-row.align-left {
-  justify-content: flex-start;
-  transform: translateX(-45px);
-}
-
-.trail-stop-row.align-right {
-  justify-content: flex-end;
-  transform: translateX(45px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .trail-stop-row.is-revealed {
   opacity: 1;
-  transform: translateX(0) !important;
+  transform: translateY(0);
 }
 
-.checkpoint-pin {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 46px;
-  height: 46px;
+/* Desktop Grid Layout (>= 768px) */
+@media (min-width: 768px) {
+  .trail-stop-row {
+    display: grid;
+    grid-template-columns: 1fr 100px 1fr;
+    align-items: center;
+  }
+
+  .stop-side-left {
+    grid-column: 1 / 2;
+    padding-right: 32px;
+  }
+
+  .stop-milestone-wrapper {
+    grid-column: 2 / 3;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .stop-side-right {
+    grid-column: 3 / 4;
+    padding-left: 32px;
+  }
+}
+
+.stop-side {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Milestone Marker */
+.milestone-marker {
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2b8, #F4C95D 65%, #d89f28);
+  border: 4px solid var(--deep-maroon);
+  box-shadow: 0 4px 16px rgba(74, 55, 40, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 1.05rem;
+  position: relative;
   z-index: 10;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
-  transition: all 0.3s ease;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
 }
 
-.trail-stop-row.align-left .checkpoint-pin {
-  left: calc(48% - 23px);
+.milestone-marker:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 24px rgba(123, 45, 38, 0.45);
 }
 
-.trail-stop-row.align-right .checkpoint-pin {
-  right: calc(48% - 23px);
-}
-
-.checkpoint-pin.pin-pending {
-  background-color: #ffffff;
-  border: 3px solid var(--soft-gold);
-  color: var(--deep-maroon);
-}
-
-.checkpoint-pin.pin-stamped {
-  background-color: var(--success-green);
-  border: 3px solid #ffffff;
-  color: #ffffff;
-  box-shadow: 0 0 0 3px var(--success-green), 0 4px 16px rgba(46, 125, 50, 0.5);
-}
-
-.green-tick-icon {
+.milestone-num {
+  font-family: 'Playfair Display', Georgia, serif;
   font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--deep-maroon);
   line-height: 1;
-  font-weight: 900;
 }
 
-.trail-card-slot {
-  width: 44%;
+.milestone-marker.is-stamped {
+  border-color: #2e7d32;
+  box-shadow: 0 4px 16px rgba(46, 125, 50, 0.45);
+}
+
+.milestone-check {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: #2e7d32;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* 280px Tall Model Area Stage & Shimmer */
+.model-placeholder-box {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  height: 280px;
+  min-height: 280px;
+  background: radial-gradient(circle at center, #FFFDF7 0%, #FAF0D6 100%);
+  border: 1.5px solid rgba(244, 201, 93, 0.7);
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(74, 55, 40, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  cursor: grab;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.model-placeholder-box:active {
+  cursor: grabbing;
+}
+
+.model-placeholder-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--soft-gold);
+  box-shadow: 0 14px 34px rgba(123, 45, 38, 0.14);
+}
+
+.place-model-stage .model-canvas {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+/* Loading Shimmer */
+.model-shimmer {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(90deg, rgba(255, 248, 225, 0.5) 0%, rgba(244, 201, 93, 0.3) 50%, rgba(255, 248, 225, 0.5) 100%);
+  background-size: 200% 100%;
+  animation: modelShimmerAnim 1.6s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.25s ease;
+}
+
+@keyframes modelShimmerAnim {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.model-shimmer.loaded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Fallback for environments where WebGL is unavailable */
+.model-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #FFF8E1;
+  border-radius: 20px;
+  padding: 1.5rem;
+  z-index: 3;
+}
+
+.fallback-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.fallback-name {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--deep-maroon);
+  margin-bottom: 0.25rem;
+}
+
+/* Description Card */
+.trail-desc-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   background-color: #ffffff;
-  border: 1px solid rgba(244, 201, 93, 0.35) !important;
-  padding: 1.6rem;
+  border: 1.5px solid rgba(244, 201, 93, 0.45) !important;
+  border-radius: 20px !important;
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-.trail-card-slot:hover {
+.trail-desc-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 30px rgba(123, 45, 38, 0.1) !important;
   border-color: var(--soft-gold) !important;
+  box-shadow: 0 14px 32px rgba(123, 45, 38, 0.1) !important;
 }
 
-.trail-card-slot.card-stamped {
-  border: 1.5px solid rgba(46, 125, 50, 0.4) !important;
-  background: linear-gradient(145deg, #ffffff 85%, #f4fbf5 100%);
+.trail-desc-card.card-stamped {
+  border-color: rgba(46, 125, 50, 0.45) !important;
+  background: linear-gradient(160deg, #ffffff 82%, #f1f9f2 100%);
 }
 
 .stop-counter-pill {
   letter-spacing: 0.5px;
   font-size: 0.78rem;
+  border: 1px solid var(--soft-gold);
+}
+
+.stamp-pill-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 999px;
 }
 
 .place-name {
-  font-size: 1.4rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  line-height: 1.25;
+  color: var(--deep-maroon);
+  line-height: 1.3;
 }
 
 .place-tagline {
   font-size: 0.88rem;
   line-height: 1.4;
+  color: var(--warm-brown);
 }
 
-/* ==========================================================================
-   3D Stylized Heritage Models (js/models.js)
-   ========================================================================== */
-.place-model-container {
-  width: 100%;
-  border-radius: 14px;
+.place-short-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #554437;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(244, 201, 93, 0.35);
-  transition: box-shadow 0.3s ease;
 }
 
-.place-model-container:hover {
-  box-shadow: inset 0 0 0 1px rgba(123, 45, 38, 0.45), 0 8px 24px rgba(123, 45, 38, 0.1);
+/* Button styles */
+.btn-outline-maroon {
+  color: var(--deep-maroon);
+  border-color: var(--deep-maroon);
+  font-weight: 600;
+  transition: all 0.25s ease;
 }
 
-.place-3d-model {
-  width: 100%;
-  height: 160px;
-  perspective: 800px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  background: radial-gradient(circle at center, rgba(255, 248, 225, 0.95) 0%, rgba(248, 238, 214, 0.7) 65%, rgba(240, 226, 196, 0.5) 100%);
-  border-radius: 14px;
-  cursor: pointer;
-  user-select: none;
+.btn-outline-maroon:hover {
+  background-color: var(--deep-maroon);
+  color: #ffffff;
+  border-color: var(--deep-maroon);
 }
 
-.model-stage {
-  position: relative;
-  width: 100%;
-  height: 160px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transform-style: preserve-3d;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  animation: modelFloat 4s ease-in-out infinite alternate;
-  will-change: transform;
+.btn-gold {
+  background-color: var(--soft-gold);
+  color: var(--deep-maroon);
+  border: 1px solid #e2b748;
+  font-weight: 600;
+  transition: all 0.25s ease;
 }
 
-/* Hover Tilt Effect */
-.place-3d-model:hover .model-stage {
-  transform: perspective(700px) rotateX(12deg) rotateY(-14deg) scale(1.06);
+.btn-gold:hover {
+  background-color: #e5b947;
+  color: #571b15;
+  box-shadow: 0 4px 12px rgba(244, 201, 93, 0.45);
 }
 
-.model-svg {
-  display: block;
-  width: 100%;
-  max-width: 195px;
-  height: 155px;
-  filter: drop-shadow(0 6px 14px rgba(74, 55, 40, 0.16));
-  transition: filter 0.35s ease, transform 0.35s ease;
-}
-
-.place-3d-model:hover .model-svg {
-  filter: drop-shadow(0 14px 22px rgba(123, 45, 38, 0.25));
-}
-
-@keyframes modelFloat {
-  0% {
-    transform: translateY(-3px) rotateZ(0deg);
-  }
-  100% {
-    transform: translateY(3px) rotateZ(0.6deg);
-  }
-}
-
-.visiting-snippet {
-  border-left: 3px solid var(--deep-maroon);
-}
-
-@media (max-width: 768px) {
+/* Mobile Stacking Layout (< 768px) */
+@media (max-width: 767.98px) {
   .trail-road-container {
-    padding-left: 0;
-    padding-right: 0;
+    padding-left: 10px;
+    padding-right: 12px;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .trail-stops-wrapper {
-    gap: 45px;
+    gap: 55px;
   }
 
-  .trail-stop-row.align-left,
-  .trail-stop-row.align-right {
-    justify-content: flex-end;
-    transform: translateX(35px);
+  .trail-stop-row {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding-left: 62px; /* Room for milestone & road at left */
+    gap: 16px;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 
-  .trail-stop-row.align-left .checkpoint-pin,
-  .trail-stop-row.align-right .checkpoint-pin {
+  .stop-milestone-wrapper {
+    position: absolute;
     left: 4px;
-    right: auto;
-    width: 40px;
-    height: 40px;
-    font-size: 0.95rem;
+    top: 20px;
+    z-index: 10;
   }
 
-  .trail-card-slot {
-    width: calc(100% - 58px);
-    margin-left: 58px;
-    padding: 1.25rem;
+  .milestone-marker {
+    width: 46px;
+    height: 46px;
+    border-width: 3px;
   }
 
-  .walking-marker {
-    width: 40px;
-    height: 40px;
-    margin-top: -20px;
-    margin-left: -20px;
-  }
-
-  .marker-character {
-    width: 40px;
-    height: 40px;
-  }
-
-  .marker-icon {
+  .milestone-num {
     font-size: 1.15rem;
   }
 
-  .place-name {
-    font-size: 1.25rem;
+  .road-path-edge {
+    stroke-width: 52;
+  }
+
+  .road-path-asphalt {
+    stroke-width: 46;
+  }
+
+  .road-path-gold-fill {
+    stroke-width: 44;
+  }
+
+  /* On mobile: Model area stacks ABOVE description card on EVERY stop */
+  .stop-even .stop-side-left {
+    order: 1; /* Model */
+  }
+  .stop-even .stop-side-right {
+    order: 2; /* Card */
+  }
+
+  .stop-odd .stop-side-left {
+    order: 2; /* Card */
+  }
+  .stop-odd .stop-side-right {
+    order: 1; /* Model */
+  }
+
+  .stop-side {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .place-model-stage .model-canvas {
+    max-width: 100%;
+    width: 100% !important;
+    height: 100%;
   }
 }
 
@@ -798,9 +916,6 @@ h1, h2, h3, h4, h5, h6 {
     transition: none !important;
     transform: none !important;
     opacity: 1 !important;
-  }
-  .walking-marker {
-    display: none !important;
   }
 }
 

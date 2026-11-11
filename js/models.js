@@ -1,731 +1,1549 @@
-// Mysuru's Heritage Trail - 3D Stylized Heritage Models
-// Pure CSS/SVG models with isometric depth, lighting, and recognizable silhouettes
-
-/**
- * 1. Mysore Palace (Amba Vilas)
- * Facade with golden ribbed domes, ornate multi-tiered arches, and illuminated lanterns
- */
-export function getMysorePalaceModel() {
-  return `
-    <div class="place-3d-model" data-model="mysore-palace">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mp-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFE082"/>
-              <stop offset="50%" stop-color="#F4C95D"/>
-              <stop offset="100%" stop-color="#C8963E"/>
-            </linearGradient>
-            <linearGradient id="mp-maroon" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8E2F27"/>
-              <stop offset="100%" stop-color="#5C1D18"/>
-            </linearGradient>
-            <linearGradient id="mp-plinth" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#E8E2D2"/>
-              <stop offset="100%" stop-color="#BAAF98"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Pedestal Base -->
-          <polygon points="15,145 185,145 175,152 25,152" fill="#8C826F"/>
-          <rect x="20" y="136" width="160" height="9" rx="2" fill="url(#mp-plinth)"/>
-
-          <!-- Main Palace Lower Wing (Arcade) -->
-          <rect x="30" y="85" width="140" height="51" rx="2" fill="url(#mp-maroon)"/>
-          
-          <!-- Lower Level Arches -->
-          <path d="M 38,136 V 110 Q 48,98 58,110 V 136 Z" fill="#FFE082"/>
-          <path d="M 64,136 V 110 Q 74,98 84,110 V 136 Z" fill="#FFE082"/>
-          <path d="M 90,136 V 104 Q 100,90 110,104 V 136 Z" fill="#FFF8E1"/>
-          <path d="M 116,136 V 110 Q 126,98 136,110 V 136 Z" fill="#FFE082"/>
-          <path d="M 142,136 V 110 Q 152,98 162,110 V 136 Z" fill="#FFE082"/>
-
-          <!-- Upper Balcony & Colonnade -->
-          <rect x="26" y="80" width="148" height="6" fill="#F4C95D"/>
-          <rect x="35" y="60" width="130" height="20" fill="#7B2D26"/>
-          
-          <!-- Upper Row of Miniature Arches -->
-          <circle cx="50" cy="70" r="4" fill="#FFE082"/>
-          <circle cx="70" cy="70" r="4" fill="#FFE082"/>
-          <circle cx="100" cy="68" r="6" fill="#FFF8E1"/>
-          <circle cx="130" cy="70" r="4" fill="#FFE082"/>
-          <circle cx="150" cy="70" r="4" fill="#FFE082"/>
-
-          <!-- Central Grand Durbar Pavilion -->
-          <rect x="76" y="44" width="48" height="18" rx="2" fill="url(#mp-maroon)"/>
-          <rect x="72" y="40" width="56" height="5" fill="#F4C95D"/>
-
-          <!-- Corner Left Tower & Dome -->
-          <rect x="22" y="55" width="20" height="81" fill="#63221C"/>
-          <path d="M 22,55 Q 32,32 42,55 Z" fill="url(#mp-gold)"/>
-          <line x1="32" y1="32" x2="32" y2="24" stroke="#F4C95D" stroke-width="2"/>
-          <circle cx="32" cy="24" r="2" fill="#FFE082"/>
-
-          <!-- Corner Right Tower & Dome -->
-          <rect x="158" y="55" width="20" height="81" fill="#63221C"/>
-          <path d="M 158,55 Q 168,32 178,55 Z" fill="url(#mp-gold)"/>
-          <line x1="168" y1="32" x2="168" y2="24" stroke="#F4C95D" stroke-width="2"/>
-          <circle cx="168" cy="24" r="2" fill="#FFE082"/>
-
-          <!-- Central Sovereign Golden Dome -->
-          <path d="M 74,40 Q 100,10 126,40 Z" fill="url(#mp-gold)"/>
-          <path d="M 86,40 Q 100,14 114,40 Z" fill="#FFE082" opacity="0.6"/>
-          <line x1="100" y1="12" x2="100" y2="3" stroke="#F4C95D" stroke-width="2.5"/>
-          <circle cx="100" cy="3" r="3" fill="#FFE082"/>
-
-          <!-- Golden Illumination Dots -->
-          <circle cx="32" cy="80" r="1.5" fill="#FFF8E1"/>
-          <circle cx="60" cy="80" r="1.5" fill="#FFF8E1"/>
-          <circle cx="100" cy="80" r="1.5" fill="#FFF8E1"/>
-          <circle cx="140" cy="80" r="1.5" fill="#FFF8E1"/>
-          <circle cx="168" cy="80" r="1.5" fill="#FFF8E1"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * 2. Jaganmohan Palace
- * Royal pavilion with stepped tiered gables, multi-columned veranda, and classical artwork portal
- */
-export function getJaganmohanPalaceModel() {
-  return `
-    <div class="place-3d-model" data-model="jaganmohan-palace">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="jm-facade" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#FFFDF6"/>
-              <stop offset="100%" stop-color="#EADBBA"/>
-            </linearGradient>
-            <linearGradient id="jm-maroon" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#8B2D26"/>
-              <stop offset="100%" stop-color="#601B15"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Base Steps Plinth -->
-          <polygon points="20,146 180,146 170,152 30,152" fill="#B4A891"/>
-          <rect x="25" y="138" width="150" height="8" rx="2" fill="#D8CFB8"/>
-
-          <!-- Main Royal Gallery Pavilion -->
-          <rect x="35" y="75" width="130" height="63" rx="2" fill="url(#jm-facade)"/>
-
-          <!-- Stepped Ornate Tiered Gable Roof -->
-          <polygon points="25,75 175,75 160,56 40,56" fill="url(#jm-maroon)"/>
-          <polygon points="42,56 158,56 145,40 55,40" fill="#7B2D26"/>
-          <polygon points="60,40 140,40 125,26 75,26" fill="#601B15"/>
-
-          <!-- Central Royal Ornamental Crest -->
-          <circle cx="100" cy="22" r="8" fill="#F4C95D"/>
-          <circle cx="100" cy="22" r="5" fill="#7B2D26"/>
-          <polygon points="100,10 97,16 103,16" fill="#F4C95D"/>
-
-          <!-- Classical Colonnade Veranda (6 Pillars) -->
-          <rect x="35" y="70" width="130" height="5" fill="#F4C95D"/>
-          <line x1="45" y1="75" x2="45" y2="138" stroke="#7B2D26" stroke-width="4"/>
-          <line x1="67" y1="75" x2="67" y2="138" stroke="#7B2D26" stroke-width="4"/>
-          <line x1="89" y1="75" x2="89" y2="138" stroke="#7B2D26" stroke-width="4"/>
-          <line x1="111" y1="75" x2="111" y2="138" stroke="#7B2D26" stroke-width="4"/>
-          <line x1="133" y1="75" x2="133" y2="138" stroke="#7B2D26" stroke-width="4"/>
-          <line x1="155" y1="75" x2="155" y2="138" stroke="#7B2D26" stroke-width="4"/>
-
-          <!-- Central Gallery Portal & Frame ('Glow of Hope') -->
-          <rect x="88" y="94" width="24" height="44" rx="2" fill="#2E1B17"/>
-          <rect x="92" y="99" width="16" height="24" rx="1" fill="#F4C95D"/>
-          <circle cx="100" cy="108" r="4" fill="#FFE082"/>
-          <polygon points="100,111 98,118 102,118" fill="#FF8F00"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * 3. St. Philomena's Church
- * Soaring twin Gothic spires, central stained-glass rose window, and pointed arch portal
- */
-export function getStPhilomenasChurchModel() {
-  return `
-    <div class="place-3d-model" data-model="st-philomenas-church">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="sp-stone" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#ECE7DC"/>
-              <stop offset="50%" stop-color="#DDD6C5"/>
-              <stop offset="100%" stop-color="#BFB6A0"/>
-            </linearGradient>
-            <linearGradient id="sp-rose" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#E91E63"/>
-              <stop offset="50%" stop-color="#3F51B5"/>
-              <stop offset="100%" stop-color="#F4C95D"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Base Cathedral Plinth -->
-          <rect x="30" y="142" width="140" height="7" rx="1" fill="#9C927F"/>
-
-          <!-- Central Cathedral Nave Block -->
-          <polygon points="65,142 65,70 100,42 135,70 135,142" fill="url(#sp-stone)"/>
-
-          <!-- Left Tower & Towering Spire -->
-          <rect x="36" y="65" width="30" height="77" fill="url(#sp-stone)"/>
-          <polygon points="36,65 66,65 51,12" fill="#A89E88"/>
-          <!-- Left Spire Finial Cross -->
-          <line x1="51" y1="12" x2="51" y2="4" stroke="#F4C95D" stroke-width="2"/>
-          <line x1="47" y1="7" x2="55" y2="7" stroke="#F4C95D" stroke-width="1.8"/>
-
-          <!-- Right Tower & Towering Spire -->
-          <rect x="134" y="65" width="30" height="77" fill="#C4BCAB"/>
-          <polygon points="134,65 164,65 149,12" fill="#8E8572"/>
-          <!-- Right Spire Finial Cross -->
-          <line x1="149" y1="12" x2="149" y2="4" stroke="#F4C95D" stroke-width="2"/>
-          <line x1="145" y1="7" x2="153" y2="7" stroke="#F4C95D" stroke-width="1.8"/>
-
-          <!-- Gothic Spire Tracery Slits -->
-          <polygon points="48,80 54,80 51,70" fill="#7B2D26"/>
-          <polygon points="146,80 152,80 149,70" fill="#7B2D26"/>
-
-          <!-- Central Stained-Glass Rose Window -->
-          <circle cx="100" cy="72" r="16" fill="url(#sp-rose)" stroke="#F4C95D" stroke-width="2.5"/>
-          <circle cx="100" cy="72" r="6" fill="#FFF8E1"/>
-          <line x1="100" y1="56" x2="100" y2="88" stroke="#F4C95D" stroke-width="1.5"/>
-          <line x1="84" y1="72" x2="116" y2="72" stroke="#F4C95D" stroke-width="1.5"/>
-
-          <!-- Gothic Pointed Arch Entrance Portal -->
-          <path d="M 85,142 V 118 Q 100,98 115,118 V 142 Z" fill="#5C1D18"/>
-          <path d="M 90,142 V 122 Q 100,105 110,122 V 142 Z" fill="#2E110E"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * 4. Devaraja Market
- * Heritage market stall with striped awning, colonial clock tower, and colorful mounds of spices/flowers
- */
-export function getDevarajaMarketModel() {
-  return `
-    <div class="place-3d-model" data-model="devaraja-market">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="dm-wood" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#A2703F"/>
-              <stop offset="100%" stop-color="#6B4423"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Heritage Market Clock Tower in Background -->
-          <rect x="88" y="18" width="24" height="60" fill="#B3392F"/>
-          <polygon points="84,18 116,18 100,4" fill="#F4C95D"/>
-          <circle cx="100" cy="36" r="7" fill="#FFF8E1" stroke="#4A3728" stroke-width="1.5"/>
-          <line x1="100" y1="36" x2="100" y2="32" stroke="#4A3728" stroke-width="1.2"/>
-          <line x1="100" y1="36" x2="103" y2="36" stroke="#4A3728" stroke-width="1.2"/>
-
-          <!-- Market Floor & Stone Plinth -->
-          <polygon points="20,146 180,146 168,153 32,153" fill="#8C7A6B"/>
-          <rect x="30" y="138" width="140" height="8" rx="2" fill="#DDD4C4"/>
-
-          <!-- Timber Stall Posts -->
-          <rect x="40" y="80" width="6" height="58" fill="url(#dm-wood)"/>
-          <rect x="154" y="80" width="6" height="58" fill="url(#dm-wood)"/>
-          <rect x="97" y="80" width="6" height="58" fill="url(#dm-wood)"/>
-
-          <!-- Scalloped Heritage Striped Awning -->
-          <polygon points="30,80 170,80 162,56 38,56" fill="#7B2D26"/>
-          <!-- Awning Stripes -->
-          <polygon points="46,56 56,56 50,80 39,80" fill="#FFF8E1"/>
-          <polygon points="70,56 80,56 75,80 64,80" fill="#FFF8E1"/>
-          <polygon points="94,56 104,56 100,80 89,80" fill="#FFF8E1"/>
-          <polygon points="118,56 128,56 125,80 114,80" fill="#FFF8E1"/>
-          <polygon points="142,56 152,56 150,80 139,80" fill="#FFF8E1"/>
-          
-          <!-- Scallop Valance Flaps -->
-          <path d="M 30,80 Q 36,87 42,80 Q 48,87 54,80 Q 60,87 66,80 Q 72,87 78,80 Q 84,87 90,80 Q 96,87 102,80 Q 108,87 114,80 Q 120,87 126,80 Q 132,87 138,80 Q 144,87 150,80 Q 156,87 162,80 Q 168,87 170,80" fill="none" stroke="#F4C95D" stroke-width="2.5"/>
-
-          <!-- Market Display Counter -->
-          <rect x="36" y="112" width="128" height="26" rx="2" fill="url(#dm-wood)"/>
-
-          <!-- Colorful Heritage Conical Spice/Flower Pyramids -->
-          <!-- Turmeric (Yellow Gold) -->
-          <polygon points="48,112 66,112 57,94" fill="#F4C95D"/>
-          <!-- Vermilion Kumkum (Deep Crimson) -->
-          <polygon points="72,112 90,112 81,90" fill="#D32F2F"/>
-          <!-- Mysore Mallige Jasmine (Ivory White) -->
-          <polygon points="96,112 114,112 105,92" fill="#FFF8E1"/>
-          <!-- Betel Leaf Greens -->
-          <polygon points="120,112 138,112 129,94" fill="#388E3C"/>
-          <!-- Mysore Sandalwood Powder -->
-          <polygon points="142,112 158,112 150,96" fill="#D7CCC8"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * 5. Karanji Lake
- * Shimmering lake ripples, curved footbridge, green sanctuary island, and royal gazebo
- */
-export function getKaranjiLakeModel() {
-  return `
-    <div class="place-3d-model" data-model="karanji-lake">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="kl-water" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#80DEEA"/>
-              <stop offset="50%" stop-color="#26C6DA"/>
-              <stop offset="100%" stop-color="#00838F"/>
-            </linearGradient>
-            <linearGradient id="kl-island" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#66BB6A"/>
-              <stop offset="100%" stop-color="#2E7D32"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Isometric Lake Basin -->
-          <ellipse cx="100" cy="116" rx="85" ry="32" fill="#006064" opacity="0.4"/>
-          <ellipse cx="100" cy="112" rx="85" ry="32" fill="url(#kl-water)"/>
-          
-          <!-- Translucent Water Ripple Rings -->
-          <ellipse cx="100" cy="114" rx="72" ry="24" fill="none" stroke="#E0F7FA" stroke-width="1.5" opacity="0.7"/>
-          <ellipse cx="85" cy="110" rx="45" ry="15" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.6"/>
-
-          <!-- Green Sanctuary Island -->
-          <ellipse cx="90" cy="98" rx="42" ry="18" fill="url(#kl-island)"/>
-
-          <!-- Arched Stone Footbridge -->
-          <path d="M 28,118 Q 58,96 85,102" fill="none" stroke="#FFF8E1" stroke-width="4"/>
-          <path d="M 28,121 Q 58,99 85,105" fill="none" stroke="#7B2D26" stroke-width="2"/>
-
-          <!-- Island Royal Gazebo / Viewing Pavilion -->
-          <rect x="80" y="68" width="20" height="18" fill="none"/>
-          <line x1="82" y1="68" x2="82" y2="86" stroke="#7B2D26" stroke-width="2"/>
-          <line x1="90" y1="68" x2="90" y2="86" stroke="#7B2D26" stroke-width="2"/>
-          <line x1="98" y1="68" x2="98" y2="86" stroke="#7B2D26" stroke-width="2"/>
-          
-          <!-- Gazebo Golden Dome & Spire -->
-          <path d="M 76,68 Q 90,48 104,68 Z" fill="#F4C95D"/>
-          <line x1="90" y1="50" x2="90" y2="42" stroke="#F4C95D" stroke-width="2"/>
-          <circle cx="90" cy="42" r="2" fill="#FFE082"/>
-
-          <!-- Weeping Willow & Flora on Island -->
-          <circle cx="114" cy="90" r="10" fill="#388E3C" opacity="0.9"/>
-          <circle cx="120" cy="94" r="7" fill="#4CAF50"/>
-          <circle cx="68" cy="100" r="6" fill="#81C784"/>
-
-          <!-- Water Bird (Pelican / Painted Stork) Silhouettes -->
-          <path d="M 145,116 Q 148,110 152,112 Q 155,114 153,118 Z" fill="#FFFFFF"/>
-          <path d="M 134,124 Q 137,118 141,120 Q 144,122 142,126 Z" fill="#FFFFFF"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * 6. Mysore Zoo
- * Regal Mysore elephant silhouette with royal headdress, howdah drape, and tropical palms
- */
-export function getMysoreZooModel() {
-  return `
-    <div class="place-3d-model" data-model="mysore-zoo">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="mz-elephant" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#607D8B"/>
-              <stop offset="100%" stop-color="#37474F"/>
-            </linearGradient>
-            <linearGradient id="mz-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFE082"/>
-              <stop offset="100%" stop-color="#F4C95D"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Pedestal Grass Mound -->
-          <ellipse cx="100" cy="144" rx="75" ry="12" fill="#4E342E" opacity="0.3"/>
-          <ellipse cx="100" cy="140" rx="72" ry="10" fill="#558B2F"/>
-
-          <!-- Tropical Palm Fronds in Background -->
-          <path d="M 35,140 Q 30,85 20,60" fill="none" stroke="#795548" stroke-width="3"/>
-          <path d="M 20,60 Q 5,50 0,65" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
-          <path d="M 20,60 Q 20,40 32,50" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
-          <path d="M 20,60 Q 35,62 30,78" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
-
-          <path d="M 165,140 Q 170,85 180,60" fill="none" stroke="#795548" stroke-width="3"/>
-          <path d="M 180,60 Q 195,50 200,65" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
-          <path d="M 180,60 Q 180,40 168,50" fill="none" stroke="#2E7D32" stroke-width="2.5"/>
-
-          <!-- Stylized Elephant Body -->
-          <!-- Legs -->
-          <rect x="75" y="100" width="14" height="38" rx="4" fill="#37474F"/>
-          <rect x="94" y="102" width="13" height="36" rx="4" fill="#263238"/>
-          <rect x="118" y="102" width="13" height="36" rx="4" fill="#263238"/>
-          <rect x="135" y="100" width="14" height="38" rx="4" fill="#37474F"/>
-
-          <!-- Torso -->
-          <ellipse cx="110" cy="94" rx="40" ry="28" fill="url(#mz-elephant)"/>
-
-          <!-- Elephant Head & Raised Trunk -->
-          <circle cx="70" cy="78" r="22" fill="url(#mz-elephant)"/>
-          <!-- Large Ear -->
-          <ellipse cx="82" cy="78" rx="14" ry="18" fill="#455A64"/>
-          <!-- Raised Trunk S-curve -->
-          <path d="M 58,84 Q 45,95 44,75 Q 43,55 52,48 Q 58,45 54,54" fill="none" stroke="#455A64" stroke-width="8" stroke-linecap="round"/>
-          
-          <!-- Curved White Ivory Tusk -->
-          <path d="M 58,88 Q 48,92 46,80" fill="none" stroke="#FFFDF6" stroke-width="3.5" stroke-linecap="round"/>
-
-          <!-- Royal Ornamental Golden Headdress (Nettipattam) -->
-          <polygon points="68,60 76,68 62,70" fill="url(#mz-gold)"/>
-          <circle cx="68" cy="66" r="3" fill="#D32F2F"/>
-
-          <!-- Embroidered Royal Saddle Cloth (Howdah Drape) -->
-          <rect x="95" y="74" width="30" height="26" rx="3" fill="#7B2D26"/>
-          <rect x="98" y="77" width="24" height="20" rx="2" fill="#F4C95D"/>
-          <circle cx="110" cy="87" r="4" fill="#7B2D26"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * 7. Railway Museum
- * Vintage steam locomotive with boiler, golden brass headlight, smokestack with steam, and rail track
- */
-export function getRailwayMuseumModel() {
-  return `
-    <div class="place-3d-model" data-model="railway-museum">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="rm-boiler" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#8E2D24"/>
-              <stop offset="50%" stop-color="#5C1D18"/>
-              <stop offset="100%" stop-color="#310D0A"/>
-            </linearGradient>
-            <linearGradient id="rm-iron" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#546E7A"/>
-              <stop offset="100%" stop-color="#263238"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Railway Tracks & Wooden Sleepers -->
-          <line x1="20" y1="144" x2="185" y2="144" stroke="#78909C" stroke-width="3"/>
-          <line x1="20" y1="149" x2="185" y2="149" stroke="#78909C" stroke-width="2"/>
-          <line x1="30" y1="141" x2="30" y2="152" stroke="#5D4037" stroke-width="3"/>
-          <line x1="60" y1="141" x2="60" y2="152" stroke="#5D4037" stroke-width="3"/>
-          <line x1="90" y1="141" x2="90" y2="152" stroke="#5D4037" stroke-width="3"/>
-          <line x1="120" y1="141" x2="120" y2="152" stroke="#5D4037" stroke-width="3"/>
-          <line x1="150" y1="141" x2="150" y2="152" stroke="#5D4037" stroke-width="3"/>
-          <line x1="175" y1="141" x2="175" y2="152" stroke="#5D4037" stroke-width="3"/>
-
-          <!-- Steam Puffs Rising -->
-          <circle cx="58" cy="38" r="7" fill="#FFF8E1" opacity="0.8"/>
-          <circle cx="50" cy="24" r="10" fill="#FFF8E1" opacity="0.6"/>
-          <circle cx="40" cy="14" r="12" fill="#FFF8E1" opacity="0.4"/>
-
-          <!-- Cowcatcher / Pilot at the Front -->
-          <polygon points="34,136 22,142 34,142" fill="#C62828"/>
-          <line x1="24" y1="140" x2="34" y2="136" stroke="#F4C95D" stroke-width="1.5"/>
-
-          <!-- Cylindrical Locomotive Boiler -->
-          <rect x="34" y="78" width="80" height="42" rx="6" fill="url(#rm-boiler)"/>
-          
-          <!-- Golden Brass Boiler Bands -->
-          <line x1="50" y1="78" x2="50" y2="120" stroke="#F4C95D" stroke-width="2"/>
-          <line x1="74" y1="78" x2="74" y2="120" stroke="#F4C95D" stroke-width="2"/>
-          <line x1="98" y1="78" x2="98" y2="120" stroke="#F4C95D" stroke-width="2"/>
-
-          <!-- Smokestack -->
-          <polygon points="54,78 66,78 68,52 52,52" fill="url(#rm-iron)"/>
-          <ellipse cx="60" cy="52" rx="9" ry="2" fill="#F4C95D"/>
-
-          <!-- Steam Dome / Bell -->
-          <path d="M 82,78 Q 88,64 94,78 Z" fill="#F4C95D"/>
-
-          <!-- Golden Front Headlight -->
-          <rect x="26" y="86" width="9" height="12" rx="1" fill="#F4C95D"/>
-          <polygon points="18,84 26,88 26,96 18,100" fill="#FFF9C4" opacity="0.8"/>
-
-          <!-- Driver's Cabin -->
-          <rect x="112" y="62" width="46" height="58" rx="2" fill="url(#rm-boiler)"/>
-          <polygon points="108,62 162,62 160,56 110,56" fill="#F4C95D"/>
-          <!-- Cabin Windows -->
-          <rect x="118" y="70" width="15" height="18" rx="2" fill="#FFF8E1" stroke="#F4C95D" stroke-width="1.5"/>
-          <rect x="138" y="70" width="15" height="18" rx="2" fill="#FFF8E1" stroke="#F4C95D" stroke-width="1.5"/>
-
-          <!-- Coal Tender behind Cab -->
-          <rect x="158" y="85" width="22" height="35" rx="1" fill="#263238"/>
-          <ellipse cx="169" cy="85" rx="9" ry="3" fill="#455A64"/>
-
-          <!-- Spoke Driving Wheels & Crank Connecting Rod -->
-          <circle cx="50" cy="130" r="13" fill="#263238" stroke="#F4C95D" stroke-width="2"/>
-          <circle cx="50" cy="130" r="4" fill="#C62828"/>
-
-          <circle cx="82" cy="130" r="13" fill="#263238" stroke="#F4C95D" stroke-width="2"/>
-          <circle cx="82" cy="130" r="4" fill="#C62828"/>
-
-          <circle cx="114" cy="130" r="13" fill="#263238" stroke="#F4C95D" stroke-width="2"/>
-          <circle cx="114" cy="130" r="4" fill="#C62828"/>
-
-          <circle cx="144" cy="133" r="10" fill="#263238" stroke="#F4C95D" stroke-width="1.5"/>
-          <circle cx="168" cy="133" r="10" fill="#263238" stroke="#F4C95D" stroke-width="1.5"/>
-
-          <!-- Connecting Drive Rod -->
-          <line x1="50" y1="130" x2="114" y2="130" stroke="#ECEFF1" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * 8. Lalitha Mahal Palace
- * Pure Italianate white Renaissance palace with monumental central cupola dome and colonnades
- */
-export function getLalithaMahalPalaceModel() {
-  return `
-    <div class="place-3d-model" data-model="lalitha-mahal-palace">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="lm-white" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="100%" stop-color="#E2E8F0"/>
-            </linearGradient>
-            <linearGradient id="lm-dome" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#FFFFFF"/>
-              <stop offset="50%" stop-color="#EDF2F7"/>
-              <stop offset="100%" stop-color="#CBD5E1"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Terraced Marble Plinth -->
-          <polygon points="15,145 185,145 175,152 25,152" fill="#94A3B8"/>
-          <rect x="22" y="137" width="156" height="8" rx="2" fill="#E2E8F0"/>
-
-          <!-- Grand Sweeping Double Marble Staircase -->
-          <polygon points="68,145 88,124 112,124 132,145" fill="#CBD5E1"/>
-          <polygon points="82,145 92,124 108,124 118,145" fill="#FFFFFF"/>
-
-          <!-- Symmetrical Two-Tier Wing Blocks -->
-          <rect x="30" y="80" width="140" height="46" rx="2" fill="url(#lm-white)"/>
-          
-          <!-- Bilateral Wings Classical Colonnades -->
-          <line x1="38" y1="80" x2="38" y2="124" stroke="#CBD5E1" stroke-width="3"/>
-          <line x1="50" y1="80" x2="50" y2="124" stroke="#CBD5E1" stroke-width="3"/>
-          <line x1="62" y1="80" x2="62" y2="124" stroke="#CBD5E1" stroke-width="3"/>
-          
-          <line x1="138" y1="80" x2="138" y2="124" stroke="#CBD5E1" stroke-width="3"/>
-          <line x1="150" y1="80" x2="150" y2="124" stroke="#CBD5E1" stroke-width="3"/>
-          <line x1="162" y1="80" x2="162" y2="124" stroke="#CBD5E1" stroke-width="3"/>
-
-          <!-- Balustraded Rooftop Parapet -->
-          <rect x="26" y="75" width="148" height="5" fill="#F1F5F9"/>
-          <!-- Decorative Urns -->
-          <circle cx="30" cy="74" r="2" fill="#F4C95D"/>
-          <circle cx="62" cy="74" r="2" fill="#F4C95D"/>
-          <circle cx="138" cy="74" r="2" fill="#F4C95D"/>
-          <circle cx="170" cy="74" r="2" fill="#F4C95D"/>
-
-          <!-- Monumental Central Drum Colonnade -->
-          <rect x="75" y="48" width="50" height="28" fill="#F8FAFC"/>
-          <line x1="82" y1="48" x2="82" y2="76" stroke="#94A3B8" stroke-width="2.5"/>
-          <line x1="91" y1="48" x2="91" y2="76" stroke="#94A3B8" stroke-width="2.5"/>
-          <line x1="100" y1="48" x2="100" y2="76" stroke="#94A3B8" stroke-width="2.5"/>
-          <line x1="109" y1="48" x2="109" y2="76" stroke="#94A3B8" stroke-width="2.5"/>
-          <line x1="118" y1="48" x2="118" y2="76" stroke="#94A3B8" stroke-width="2.5"/>
-
-          <!-- Central Grand St. Paul's Style Cupola Dome -->
-          <path d="M 72,48 Q 100,16 128,48 Z" fill="url(#lm-dome)"/>
-          
-          <!-- Dome Lantern & Golden Finial -->
-          <rect x="96" y="14" width="8" height="6" fill="#FFFFFF"/>
-          <line x1="100" y1="14" x2="100" y2="6" stroke="#F4C95D" stroke-width="2.5"/>
-          <circle cx="100" cy="5" r="2.5" fill="#F4C95D"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * 9. Chamundi Hills
- * Rising contoured hill with winding 1,008 steps, monolithic Nandi, and temple Gopuram tower
- */
-export function getChamundiHillsModel() {
-  return `
-    <div class="place-3d-model" data-model="chamundi-hills">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="ch-hill" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#4CAF50"/>
-              <stop offset="50%" stop-color="#2E7D32"/>
-              <stop offset="100%" stop-color="#1B5E20"/>
-            </linearGradient>
-            <linearGradient id="ch-gopuram" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#F4C95D"/>
-              <stop offset="50%" stop-color="#D35400"/>
-              <stop offset="100%" stop-color="#7B2D26"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Rising Mountain Silhouette -->
-          <path d="M 10,146 Q 50,130 90,95 Q 125,65 145,50 Q 170,95 190,146 Z" fill="url(#ch-hill)"/>
-          <path d="M 15,146 Q 60,115 110,90 Q 140,80 185,146 Z" fill="#1B5E20" opacity="0.3"/>
-
-          <!-- Winding 1,008 Steps Trail -->
-          <path d="M 35,146 Q 50,132 45,120 Q 40,110 65,102 Q 85,95 80,84 Q 85,74 130,52" fill="none" stroke="#FFF8E1" stroke-width="3" stroke-dasharray="4,3"/>
-
-          <!-- Monolithic Black Nandi Bull on Plateau (halfway) -->
-          <ellipse cx="62" cy="100" rx="9" ry="5" fill="#212121"/>
-          <circle cx="56" cy="97" r="4" fill="#212121"/>
-          <!-- Golden Horns & Bell Garland -->
-          <line x1="55" y1="94" x2="53" y2="91" stroke="#F4C95D" stroke-width="1.2"/>
-          <line x1="57" y1="94" x2="57" y2="90" stroke="#F4C95D" stroke-width="1.2"/>
-          <circle cx="59" cy="99" r="1.5" fill="#F4C95D"/>
-
-          <!-- Seven-Tiered Temple Rajagopuram at Summit -->
-          <!-- Tier 1 Base -->
-          <rect x="122" y="44" width="34" height="8" rx="1" fill="#7B2D26"/>
-          <!-- Tier 2 -->
-          <rect x="124" y="38" width="30" height="6" fill="#8E3A24"/>
-          <!-- Tier 3 -->
-          <rect x="127" y="33" width="24" height="5" fill="#A84824"/>
-          <!-- Tier 4 -->
-          <rect x="130" y="28" width="18" height="5" fill="#C25A24"/>
-          <!-- Tier 5 -->
-          <rect x="133" y="23" width="12" height="5" fill="#DC6C24"/>
-          <!-- Barrel Roof Crown -->
-          <polygon points="131,23 147,23 143,18 135,18" fill="url(#ch-gopuram)"/>
-          
-          <!-- Golden Kalashas (Finials) on Top -->
-          <circle cx="136" cy="16" r="1.5" fill="#FFE082"/>
-          <circle cx="139" cy="15" r="1.5" fill="#FFE082"/>
-          <circle cx="142" cy="16" r="1.5" fill="#FFE082"/>
-
-          <!-- Temple Gateway Portal -->
-          <path d="M 134,52 V 46 Q 139,43 144,46 V 52 Z" fill="#FFE082"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * 10. Brindavan Gardens
- * Three terraced garden levels with cascading waterfalls, KRS dam wall, and dancing musical fountains
- */
-export function getBrindavanGardensModel() {
-  return `
-    <div class="place-3d-model" data-model="brindavan-gardens">
-      <div class="model-stage">
-        <svg class="model-svg" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="bg-fountain" x1="0%" y1="100%" x2="0%" y2="0%">
-              <stop offset="0%" stop-color="#00BCD4"/>
-              <stop offset="50%" stop-color="#4DD0E1"/>
-              <stop offset="100%" stop-color="#FFFFFF"/>
-            </linearGradient>
-            <linearGradient id="bg-terrace" x1="0%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stop-color="#81C784"/>
-              <stop offset="100%" stop-color="#388E3C"/>
-            </linearGradient>
-          </defs>
-
-          <!-- Background: KRS Dam Masonry Wall with Sluice Arches -->
-          <rect x="25" y="30" width="150" height="22" rx="2" fill="#78909C"/>
-          <line x1="25" y1="38" x2="175" y2="38" stroke="#ECEFF1" stroke-width="1.5"/>
-          <!-- Sluice Gate Openings -->
-          <circle cx="45" cy="44" r="3" fill="#37474F"/>
-          <circle cx="65" cy="44" r="3" fill="#37474F"/>
-          <circle cx="85" cy="44" r="3" fill="#37474F"/>
-          <circle cx="100" cy="44" r="3" fill="#37474F"/>
-          <circle cx="115" cy="44" r="3" fill="#37474F"/>
-          <circle cx="135" cy="44" r="3" fill="#37474F"/>
-          <circle cx="155" cy="44" r="3" fill="#37474F"/>
-
-          <!-- Top Terrace 1 -->
-          <polygon points="30,52 170,52 165,72 35,72" fill="url(#bg-terrace)"/>
-          <rect x="35" y="70" width="130" height="5" fill="#DDD4C4"/>
-
-          <!-- Middle Terrace 2 -->
-          <polygon points="25,75 175,75 170,102 30,102" fill="url(#bg-terrace)"/>
-          <rect x="30" y="100" width="140" height="5" fill="#C5BAA5"/>
-
-          <!-- Bottom Terrace 3 (Main Fountain Basin) -->
-          <polygon points="18,105 182,105 174,142 26,142" fill="#2E7D32"/>
-          
-          <!-- Central Cascading Waterway -->
-          <polygon points="86,52 114,52 118,105 82,105" fill="#4DD0E1" opacity="0.85"/>
-          <line x1="84" y1="72" x2="116" y2="72" stroke="#FFFFFF" stroke-width="2"/>
-          <line x1="82" y1="102" x2="118" y2="102" stroke="#FFFFFF" stroke-width="2.5"/>
-
-          <!-- Fountain Pool Basin -->
-          <ellipse cx="100" cy="126" rx="42" ry="12" fill="#00838F"/>
-          <ellipse cx="100" cy="125" rx="38" ry="10" fill="#26C6DA"/>
-
-          <!-- Symmetrical Manicured Miniature Cypress Trees -->
-          <polygon points="48,70 52,60 56,70" fill="#1B5E20"/>
-          <polygon points="144,70 148,60 152,70" fill="#1B5E20"/>
-          <polygon points="42,98 47,84 52,98" fill="#1B5E20"/>
-          <polygon points="148,98 153,84 158,98" fill="#1B5E20"/>
-
-          <!-- Spectacular Dancing Musical Fountain Jets -->
-          <!-- Center Vertical Geyser Jet -->
-          <path d="M 100,125 Q 98,80 100,68 Q 102,80 100,125" fill="url(#bg-fountain)"/>
-          
-          <!-- Left Arched Jet -->
-          <path d="M 100,124 Q 78,92 76,118" fill="none" stroke="#E0F7FA" stroke-width="2" stroke-linecap="round"/>
-          <path d="M 100,124 Q 68,98 64,124" fill="none" stroke="#80DEEA" stroke-width="1.8" stroke-linecap="round"/>
-
-          <!-- Right Arched Jet -->
-          <path d="M 100,124 Q 122,92 124,118" fill="none" stroke="#E0F7FA" stroke-width="2" stroke-linecap="round"/>
-          <path d="M 100,124 Q 132,98 136,124" fill="none" stroke="#80DEEA" stroke-width="1.8" stroke-linecap="round"/>
-
-          <!-- Illuminated Golden Fountain Droplets -->
-          <circle cx="100" cy="66" r="2.5" fill="#FFE082"/>
-          <circle cx="76" cy="116" r="1.5" fill="#F4C95D"/>
-          <circle cx="124" cy="116" r="1.5" fill="#F4C95D"/>
-        </svg>
-      </div>
-    </div>
-  `;
-}
-
-/**
- * Registry mapping place IDs to their respective 3D model generator
- */
-export const modelRegistry = {
-  'mysore-palace': getMysorePalaceModel,
-  'jaganmohan-palace': getJaganmohanPalaceModel,
-  'st-philomenas-church': getStPhilomenasChurchModel,
-  'devaraja-market': getDevarajaMarketModel,
-  'karanji-lake': getKaranjiLakeModel,
-  'mysore-zoo': getMysoreZooModel,
-  'railway-museum': getRailwayMuseumModel,
-  'lalitha-mahal-palace': getLalithaMahalPalaceModel,
-  'chamundi-hills': getChamundiHillsModel,
-  'brindavan-gardens': getBrindavanGardensModel
-};
-
-/**
- * Returns the HTML string for any given place ID
- */
-export function getModelForPlace(placeId) {
-  const generator = modelRegistry[placeId];
-  if (typeof generator === 'function') {
-    return generator();
+// Mysuru's Heritage Trail - 3D Stylized Heritage Models Engine
+// Built with Three.js r128 (Classic Script, zero build tools, zero external assets)
+// Performance Architecture: ONE shared WebGLRenderer copying to per-stop 2D canvases via drawImage
+
+(function () {
+  'use strict';
+
+  // Check if WebGL is available
+  function isWebGLAvailable() {
+    try {
+      var canvas = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
+    } catch (e) {
+      return false;
+    }
   }
-  // Fallback to Mysore Palace model if id is unknown
-  return getMysorePalaceModel();
-}
+
+  // Emoji fallback map
+  var FALLBACK_EMOJIS = {
+    'mysore-palace': '🏰',
+    'jaganmohan-palace': '🏛️',
+    'st-philomenas-church': '⛪',
+    'devaraja-market': '🏮',
+    'karanji-lake': '🛶',
+    'mysore-zoo': '🐘',
+    'railway-museum': '🚂',
+    'lalitha-mahal-palace': '🏛️',
+    'chamundi-hills': '🛕',
+    'brindavan-gardens': '⛲'
+  };
+
+  // Shared Engine State
+  var sharedRenderer = null;
+  var stopsMap = {};
+  var animationFrameId = null;
+  var clock = null;
+  var observer = null;
+  var isInitialized = false;
+
+  // Global material cache to reuse GPU shaders across models
+  var materials = {};
+
+  function getSharedMaterials() {
+    if (Object.keys(materials).length > 0) return materials;
+
+    materials = {
+      creamStone: new THREE.MeshStandardMaterial({ color: 0xFDF6E2, roughness: 0.72, flatShading: true }),
+      warmCream: new THREE.MeshStandardMaterial({ color: 0xF3E6C4, roughness: 0.7, flatShading: true }),
+      maroon: new THREE.MeshStandardMaterial({ color: 0x7B2D26, roughness: 0.55, flatShading: true }),
+      darkMaroon: new THREE.MeshStandardMaterial({ color: 0x541813, roughness: 0.65, flatShading: true }),
+      gold: new THREE.MeshStandardMaterial({ color: 0xF4C95D, metalness: 0.58, roughness: 0.34, flatShading: true }),
+      brightGold: new THREE.MeshStandardMaterial({ color: 0xFFD768, metalness: 0.68, roughness: 0.28, flatShading: true }),
+      stonePlinth: new THREE.MeshStandardMaterial({ color: 0xC8BCAF, roughness: 0.85, flatShading: true }),
+      stoneDark: new THREE.MeshStandardMaterial({ color: 0x8A8074, roughness: 0.9, flatShading: true }),
+      gothicGrey: new THREE.MeshStandardMaterial({ color: 0x99958D, roughness: 0.86, flatShading: true }),
+      gothicSlate: new THREE.MeshStandardMaterial({ color: 0x4E565E, roughness: 0.78, flatShading: true }),
+      roseTurquoise: new THREE.MeshStandardMaterial({ color: 0x3AAFA9, roughness: 0.35, emissive: 0x1A4D4A, emissiveIntensity: 0.4, flatShading: true }),
+      woodBrown: new THREE.MeshStandardMaterial({ color: 0x5C3A21, roughness: 0.85, flatShading: true }),
+      lakeWater: new THREE.MeshStandardMaterial({ color: 0x3298B8, roughness: 0.2, metalness: 0.12, emissive: 0x0A2E3D, emissiveIntensity: 0.18, flatShading: true }),
+      grassGreen: new THREE.MeshStandardMaterial({ color: 0x6E9854, roughness: 0.88, flatShading: true }),
+      produceOrange: new THREE.MeshStandardMaterial({ color: 0xEF6C00, roughness: 0.5, flatShading: true }),
+      produceMarigold: new THREE.MeshStandardMaterial({ color: 0xFBC02D, roughness: 0.55, flatShading: true }),
+      produceKumkum: new THREE.MeshStandardMaterial({ color: 0xC62828, roughness: 0.75, flatShading: true }),
+      produceTurmeric: new THREE.MeshStandardMaterial({ color: 0xFDD835, roughness: 0.75, flatShading: true }),
+      produceLime: new THREE.MeshStandardMaterial({ color: 0x7CB342, roughness: 0.55, flatShading: true }),
+      darkArch: new THREE.MeshStandardMaterial({ color: 0x2A1A14, roughness: 0.95, flatShading: true }),
+      saffronStripe: new THREE.MeshStandardMaterial({ color: 0xE67E22, roughness: 0.7, flatShading: true }),
+      zooGreen: new THREE.MeshStandardMaterial({ color: 0x2D6A3E, roughness: 0.75, flatShading: true }),
+      giraffeGold: new THREE.MeshStandardMaterial({ color: 0xF2B233, roughness: 0.7, flatShading: true }),
+      giraffeSpot: new THREE.MeshStandardMaterial({ color: 0x693F1E, roughness: 0.8, flatShading: true }),
+      elephantGrey: new THREE.MeshStandardMaterial({ color: 0x7A7872, roughness: 0.85, flatShading: true }),
+      earPink: new THREE.MeshStandardMaterial({ color: 0xD89A94, roughness: 0.8, flatShading: true }),
+      pureWhite: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.6, flatShading: true }),
+      steelSilver: new THREE.MeshStandardMaterial({ color: 0xB8B5B0, metalness: 0.5, roughness: 0.4, flatShading: true }),
+      ironDark: new THREE.MeshStandardMaterial({ color: 0x2B2826, roughness: 0.7, flatShading: true }),
+      nandiGranite: new THREE.MeshStandardMaterial({ color: 0x4E4B46, roughness: 0.85, flatShading: true }),
+      hillGreen: new THREE.MeshStandardMaterial({ color: 0x5D8C46, roughness: 0.9, flatShading: true }),
+      waterFoam: new THREE.MeshStandardMaterial({ color: 0xD4F4FA, roughness: 0.3, emissive: 0x4FA3B8, emissiveIntensity: 0.35, flatShading: true }),
+      rosePink: new THREE.MeshStandardMaterial({ color: 0xD85C7D, roughness: 0.7, flatShading: true }),
+      steamWhite: new THREE.MeshStandardMaterial({ color: 0xFAF6F0, roughness: 0.9, flatShading: true })
+    };
+
+    return materials;
+  }
+
+  // Create standard round stone plinth with soft shadow
+  // Top face of plinth sits exactly at y = -0.36
+  function createPlinthWithShadow() {
+    var mats = getSharedMaterials();
+    var plinthGroup = new THREE.Group();
+
+    // 1. Soft Shadow Disc
+    var shadowGeo = new THREE.CircleGeometry(2.38, 28);
+    var shadowMat = new THREE.MeshBasicMaterial({
+      color: 0x38271C,
+      transparent: true,
+      opacity: 0.22,
+      depthWrite: false
+    });
+    var shadowMesh = new THREE.Mesh(shadowGeo, shadowMat);
+    shadowMesh.rotation.x = -Math.PI / 2;
+    shadowMesh.position.y = -0.74;
+    plinthGroup.add(shadowMesh);
+
+    // 2. Base Stone Tier
+    var baseGeo = new THREE.CylinderGeometry(2.18, 2.3, 0.16, 28);
+    var baseMesh = new THREE.Mesh(baseGeo, mats.stonePlinth);
+    baseMesh.position.y = -0.66;
+    plinthGroup.add(baseMesh);
+
+    // 3. Gold Trim Ring
+    var ringGeo = new THREE.TorusGeometry(2.17, 0.05, 8, 32);
+    var ringMesh = new THREE.Mesh(ringGeo, mats.gold);
+    ringMesh.rotation.x = Math.PI / 2;
+    ringMesh.position.y = -0.58;
+    plinthGroup.add(ringMesh);
+
+    // 4. Upper Plinth Stone Top (from -0.58 to -0.36)
+    var topGeo = new THREE.CylinderGeometry(2.02, 2.1, 0.22, 28);
+    var topMesh = new THREE.Mesh(topGeo, mats.stonePlinth);
+    topMesh.position.y = -0.47;
+    plinthGroup.add(topMesh);
+
+    return plinthGroup;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 1: Mysore Palace
+  // Wide Indo-Saracenic facade, tall central tower with golden dome,
+  // smaller domes, rows of arches. Local y = 0 sits cleanly atop plinth (-0.36).
+  // --------------------------------------------------------------------------
+  function buildMysorePalaceModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // Main 1st floor lower wing (height 0.68 -> center y = 0.34)
+    var lowerWing = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.68, 1.25), mats.maroon);
+    lowerWing.position.y = 0.34;
+    group.add(lowerWing);
+
+    // Cream floor terrace band
+    var band1 = new THREE.Mesh(new THREE.BoxGeometry(3.08, 0.08, 1.32), mats.gold);
+    band1.position.y = 0.68;
+    group.add(band1);
+
+    // 2nd floor terrace (height 0.52 -> center y = 0.96)
+    var upperWing = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.52, 1.05), mats.warmCream);
+    upperWing.position.y = 0.96;
+    group.add(upperWing);
+
+    // Lower rows of arches along front & back facade
+    var archOffsets = [-1.0, -0.5, 0, 0.5, 1.0];
+    archOffsets.forEach(function (x) {
+      var arch = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.42, 0.08), mats.darkArch);
+      arch.position.set(x, 0.28, 0.63);
+      group.add(arch);
+
+      var pL = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.44, 8), mats.creamStone);
+      pL.position.set(x - 0.16, 0.28, 0.64);
+      group.add(pL);
+      var pR = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.44, 8), mats.creamStone);
+      pR.position.set(x + 0.16, 0.28, 0.64);
+      group.add(pR);
+    });
+
+    // Upper rows of arched windows
+    var upperArchOffsets = [-0.85, -0.42, 0, 0.42, 0.85];
+    upperArchOffsets.forEach(function (x) {
+      var uArch = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.3, 0.06), mats.maroon);
+      uArch.position.set(x, 0.96, 0.53);
+      group.add(uArch);
+    });
+
+    // Tall Central Tower
+    var towerBase = new THREE.Mesh(new THREE.BoxGeometry(0.72, 1.15, 0.72), mats.maroon);
+    towerBase.position.set(0, 1.55, 0.04);
+    group.add(towerBase);
+
+    // Tower gold balcony band
+    var balcony = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.1, 0.84), mats.gold);
+    balcony.position.set(0, 2.08, 0.04);
+    group.add(balcony);
+
+    // Tower upper drum
+    var drum = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.42, 0.28, 14), mats.creamStone);
+    drum.position.set(0, 2.26, 0.04);
+    group.add(drum);
+
+    // Grand Central Golden Dome
+    var dome = new THREE.Mesh(new THREE.SphereGeometry(0.48, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.62), mats.gold);
+    dome.position.set(0, 2.36, 0.04);
+    group.add(dome);
+
+    // Golden Kalasa Spire
+    var spire = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.46, 8), mats.brightGold);
+    spire.position.set(0, 2.98, 0.04);
+    group.add(spire);
+
+    // 4 Corner Chhatri Pavilions (Smaller domes)
+    var cornerCoords = [
+      { x: -1.25, z: 0.45 },
+      { x: 1.25, z: 0.45 },
+      { x: -1.25, z: -0.45 },
+      { x: 1.25, z: -0.45 }
+    ];
+
+    cornerCoords.forEach(function (pt) {
+      var cornerTower = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.78, 0.36), mats.darkMaroon);
+      cornerTower.position.set(pt.x, 0.72, pt.z);
+      group.add(cornerTower);
+
+      var miniDome = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), mats.gold);
+      miniDome.position.set(pt.x, 1.15, pt.z);
+      group.add(miniDome);
+
+      var miniSpire = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.24, 6), mats.brightGold);
+      miniSpire.position.set(pt.x, 1.46, pt.z);
+      group.add(miniSpire);
+    });
+
+    group.scale.set(0.84, 0.84, 0.84);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 2: Jaganmohan Palace
+  // Cream and maroon palace with pillared porch and cupola. Local y = 0 at plinth.
+  // --------------------------------------------------------------------------
+  function buildJaganmohanPalaceModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // Base plinth step
+    var plinthStep = new THREE.Mesh(new THREE.BoxGeometry(2.65, 0.12, 1.48), mats.maroon);
+    plinthStep.position.y = 0.06;
+    group.add(plinthStep);
+
+    // Main 2-story cream facade
+    var lowerBody = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.75, 1.32), mats.creamStone);
+    lowerBody.position.y = 0.48;
+    group.add(lowerBody);
+
+    var waistBand = new THREE.Mesh(new THREE.BoxGeometry(2.56, 0.08, 1.38), mats.maroon);
+    waistBand.position.y = 0.86;
+    group.add(waistBand);
+
+    var upperBody = new THREE.Mesh(new THREE.BoxGeometry(2.38, 0.68, 1.24), mats.creamStone);
+    upperBody.position.y = 1.22;
+    group.add(upperBody);
+
+    var roofCornice = new THREE.Mesh(new THREE.BoxGeometry(2.46, 0.1, 1.3), mats.maroon);
+    roofCornice.position.y = 1.58;
+    group.add(roofCornice);
+
+    // Grand Pillared Front Porch (Portico)
+    var porchFloor = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 0.7), mats.stonePlinth);
+    porchFloor.position.set(0, 0.07, 0.82);
+    group.add(porchFloor);
+
+    // 4 Classical Columns supporting portico
+    var colX = [-0.52, -0.18, 0.18, 0.52];
+    colX.forEach(function (x) {
+      var col = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.068, 0.8, 10), mats.creamStone);
+      col.position.set(x, 0.54, 1.05);
+      group.add(col);
+    });
+
+    // Porch Entablature & Triangular Classical Pediment
+    var entablature = new THREE.Mesh(new THREE.BoxGeometry(1.44, 0.12, 0.72), mats.maroon);
+    entablature.position.set(0, 0.98, 0.82);
+    group.add(entablature);
+
+    var pediment = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.72, 0.18, 3), mats.creamStone);
+    pediment.rotation.z = Math.PI;
+    pediment.rotation.x = Math.PI / 2;
+    pediment.position.set(0, 1.2, 1.06);
+    group.add(pediment);
+
+    // Grand entrance doors inside porch
+    var door = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.62, 0.06), mats.woodBrown);
+    door.position.set(0, 0.45, 0.68);
+    group.add(door);
+
+    // Symmetrical upper gallery windows in maroon frames
+    var winX = [-0.88, -0.48, 0.48, 0.88];
+    winX.forEach(function (x) {
+      var win = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.38, 0.06), mats.maroon);
+      win.position.set(x, 1.24, 0.63);
+      group.add(win);
+    });
+
+    // Central Crowning Cupola
+    var cupolaBase = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.22, 0.7), mats.maroon);
+    cupolaBase.position.set(0, 1.72, 0);
+    group.add(cupolaBase);
+
+    var cupolaDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.38, 0.26, 12), mats.creamStone);
+    cupolaDrum.position.set(0, 1.94, 0);
+    group.add(cupolaDrum);
+
+    var cupolaDome = new THREE.Mesh(new THREE.SphereGeometry(0.44, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.56), mats.gold);
+    cupolaDome.position.set(0, 2.04, 0);
+    group.add(cupolaDome);
+
+    var cupolaSpire = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.4, 8), mats.brightGold);
+    cupolaSpire.position.set(0, 2.58, 0);
+    group.add(cupolaSpire);
+
+    group.scale.set(0.86, 0.86, 0.86);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 3: St. Philomena's Church
+  // Grey neo-Gothic church with twin spires and a rose window
+  // --------------------------------------------------------------------------
+  function buildStPhilomenasChurchModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // Central Nave Body (height 1.3 -> center y = 0.65)
+    var nave = new THREE.Mesh(new THREE.BoxGeometry(1.25, 1.3, 1.85), mats.gothicGrey);
+    nave.position.set(0, 0.65, -0.15);
+    group.add(nave);
+
+    // High Peaked Gothic Roof
+    var roofLeft = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.09, 1.9), mats.gothicSlate);
+    roofLeft.rotation.z = Math.PI / 4.1;
+    roofLeft.position.set(-0.35, 1.54, -0.15);
+    group.add(roofLeft);
+
+    var roofRight = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.09, 1.9), mats.gothicSlate);
+    roofRight.rotation.z = -Math.PI / 4.1;
+    roofRight.position.set(0.35, 1.54, -0.15);
+    group.add(roofRight);
+
+    // Front Recessed Gothic Portal
+    var portalArch = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.62, 0.12), mats.darkArch);
+    portalArch.position.set(0, 0.31, 0.78);
+    group.add(portalArch);
+
+    var portalGable = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.36, 3), mats.gothicGrey);
+    portalGable.rotation.y = Math.PI / 2;
+    portalGable.position.set(0, 0.74, 0.78);
+    group.add(portalGable);
+
+    // Rose Window (Circular Stained-Glass Window)
+    var roseRing = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.06, 8, 22), mats.gold);
+    roseRing.position.set(0, 1.24, 0.8);
+    group.add(roseRing);
+
+    var roseGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 16), mats.roseTurquoise);
+    roseGlass.rotation.x = Math.PI / 2;
+    roseGlass.position.set(0, 1.24, 0.79);
+    group.add(roseGlass);
+
+    // Ornate Rose Window Radial Spokes
+    var spoke1 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.035, 0.03), mats.gold);
+    spoke1.position.set(0, 1.24, 0.81);
+    group.add(spoke1);
+
+    var spoke2 = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.6, 0.03), mats.gold);
+    spoke2.position.set(0, 1.24, 0.81);
+    group.add(spoke2);
+
+    // Twin Soaring Gothic Spires (Left & Right Towers)
+    var towerX = [-0.76, 0.76];
+    towerX.forEach(function (x) {
+      // Square base
+      var tBase = new THREE.Mesh(new THREE.BoxGeometry(0.58, 1.45, 0.58), mats.gothicGrey);
+      tBase.position.set(x, 0.725, 0.55);
+      group.add(tBase);
+
+      // Middle belfry
+      var tBelfry = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.52, 0.52), mats.stoneDark);
+      tBelfry.position.set(x, 1.68, 0.55);
+      group.add(tBelfry);
+
+      // Transition cap
+      var tCap = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.14, 8), mats.gothicGrey);
+      tCap.position.set(x, 2.0, 0.55);
+      group.add(tCap);
+
+      // Soaring Gothic Needle Spire
+      var spire = new THREE.Mesh(new THREE.ConeGeometry(0.32, 1.65, 8), mats.gothicGrey);
+      spire.position.set(x, 2.86, 0.55);
+      group.add(spire);
+
+      // Crowning Golden Cross
+      var crossV = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.28, 0.045), mats.gold);
+      crossV.position.set(x, 3.8, 0.55);
+      group.add(crossV);
+
+      var crossH = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.045, 0.045), mats.gold);
+      crossH.position.set(x, 3.84, 0.55);
+      group.add(crossH);
+    });
+
+    // Scaled slightly down so towering twin crosses fit cleanly inside frame with headroom
+    group.scale.set(0.68, 0.68, 0.68);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 4: Devaraja Market
+  // Stalls with striped awnings and heaps of coloured spheres
+  // --------------------------------------------------------------------------
+  function buildDevarajaMarketModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // Market sandstone floor (height 0.14 -> bottom at 0, top at 0.14)
+    var floor = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.14, 2.05), mats.stonePlinth);
+    floor.position.y = 0.07;
+    group.add(floor);
+
+    // Central Main Stall Counter (height 0.48 -> from 0.14 to 0.62)
+    var counter = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.48, 0.82), mats.woodBrown);
+    counter.position.set(0, 0.38, 0.0);
+    group.add(counter);
+
+    // Corner timber awning poles
+    var poles = [
+      { x: -0.68, z: 0.38 },
+      { x: 0.68, z: 0.38 },
+      { x: -0.68, z: -0.38 },
+      { x: 0.68, z: -0.38 }
+    ];
+    poles.forEach(function (pt) {
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 1.32, 8), mats.woodBrown);
+      pole.position.set(pt.x, 0.8, pt.z);
+      group.add(pole);
+    });
+
+    // Main Striped Sloping Awning (Maroon & Cream slats)
+    var awningGroup = new THREE.Group();
+    awningGroup.position.set(0, 1.46, 0);
+    awningGroup.rotation.x = 0.25;
+
+    var numSlats = 8;
+    var slatWidth = 1.62 / numSlats;
+    for (var s = 0; s < numSlats; s++) {
+      var slatMat = (s % 2 === 0) ? mats.maroon : mats.creamStone;
+      var slat = new THREE.Mesh(new THREE.BoxGeometry(slatWidth, 0.05, 1.15), slatMat);
+      slat.position.x = -0.76 + (s * slatWidth) + (slatWidth / 2);
+      awningGroup.add(slat);
+    }
+    group.add(awningGroup);
+
+    // Secondary Side Awning Left (Saffron & Cream stripes)
+    var sideAwningL = new THREE.Group();
+    sideAwningL.position.set(-1.05, 1.05, 0.05);
+    sideAwningL.rotation.z = 0.32;
+    for (var sl = 0; sl < 4; sl++) {
+      var m = (sl % 2 === 0) ? mats.saffronStripe : mats.creamStone;
+      var strip = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.04, 0.26), m);
+      strip.position.z = -0.39 + (sl * 0.26);
+      sideAwningL.add(strip);
+    }
+    group.add(sideAwningL);
+
+    // Support post for left awning
+    var lPost = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.92, 8), mats.woodBrown);
+    lPost.position.set(-1.25, 0.56, 0.45);
+    group.add(lPost);
+
+    // Heaps of Coloured Produce Spheres atop Main Counter (y = 0.62)
+    // Mound 1: Bright Mysuru Oranges
+    var orangeCoords = [
+      { x: -0.45, y: 0.70, z: 0.20 }, { x: -0.28, y: 0.70, z: 0.20 },
+      { x: -0.45, y: 0.70, z: 0.04 }, { x: -0.28, y: 0.70, z: 0.04 },
+      { x: -0.45, y: 0.70, z: -0.12 }, { x: -0.28, y: 0.70, z: -0.12 },
+      { x: -0.36, y: 0.83, z: 0.12 }, { x: -0.36, y: 0.83, z: -0.04 },
+      { x: -0.36, y: 0.94, z: 0.04 }
+    ];
+    orangeCoords.forEach(function (pt) {
+      var orange = new THREE.Mesh(new THREE.SphereGeometry(0.088, 8, 8), mats.produceOrange);
+      orange.position.set(pt.x, pt.y, pt.z);
+      group.add(orange);
+    });
+
+    // Mound 2: Golden Marigolds
+    var yellowCoords = [
+      { x: 0.28, y: 0.70, z: 0.20 }, { x: 0.45, y: 0.70, z: 0.20 },
+      { x: 0.28, y: 0.70, z: 0.04 }, { x: 0.45, y: 0.70, z: 0.04 },
+      { x: 0.28, y: 0.70, z: -0.12 }, { x: 0.45, y: 0.70, z: -0.12 },
+      { x: 0.36, y: 0.83, z: 0.12 }, { x: 0.36, y: 0.83, z: -0.04 },
+      { x: 0.36, y: 0.94, z: 0.04 }
+    ];
+    yellowCoords.forEach(function (pt) {
+      var flower = new THREE.Mesh(new THREE.SphereGeometry(0.085, 8, 8), mats.produceMarigold);
+      flower.position.set(pt.x, pt.y, pt.z);
+      group.add(flower);
+    });
+
+    // Mound 3: Lime Greens in Center
+    var limeCoords = [
+      { x: -0.06, y: 0.69, z: 0.22 }, { x: 0.08, y: 0.69, z: 0.22 },
+      { x: -0.06, y: 0.69, z: 0.08 }, { x: 0.08, y: 0.69, z: 0.08 },
+      { x: 0.01, y: 0.81, z: 0.15 }
+    ];
+    limeCoords.forEach(function (pt) {
+      var lime = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 8), mats.produceLime);
+      lime.position.set(pt.x, pt.y, pt.z);
+      group.add(lime);
+    });
+
+    // Left Stall Display: Cones of Sacred Crimson Kumkum & Bright Yellow Turmeric
+    var k1 = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.38, 12), mats.produceKumkum);
+    k1.position.set(-1.0, 0.33, 0.22);
+    group.add(k1);
+
+    var k2 = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.38, 12), mats.produceTurmeric);
+    k2.position.set(-1.0, 0.33, -0.22);
+    group.add(k2);
+
+    // Right Stall Basket overflowing with Marigold Spheres
+    var b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.22, 0.2, 12), mats.woodBrown);
+    b1.position.set(1.0, 0.24, 0.14);
+    group.add(b1);
+
+    var basketFlowers = [
+      { x: 0.92, y: 0.38, z: 0.18 }, { x: 1.08, y: 0.38, z: 0.18 },
+      { x: 1.0, y: 0.44, z: 0.1 }
+    ];
+    basketFlowers.forEach(function (pt) {
+      var fs = new THREE.Mesh(new THREE.SphereGeometry(0.095, 8, 8), mats.produceMarigold);
+      fs.position.set(pt.x, pt.y, pt.z);
+      group.add(fs);
+    });
+
+    // Hanging Brass Market Lantern
+    var lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.05, 0.18, 8), mats.gold);
+    lantern.position.set(0, 1.15, 0.12);
+    group.add(lantern);
+
+    group.scale.set(0.88, 0.88, 0.88);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 5: Karanji Lake
+  // A round blue lake with a floating pavilion and a tiny boat
+  // --------------------------------------------------------------------------
+  function buildKaranjiLakeModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // Round Blue Lake Surface (height 0.16 -> bottom at 0, top surface at 0.16)
+    var lake = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.75, 0.16, 32), mats.lakeWater);
+    lake.position.y = 0.08;
+    group.add(lake);
+
+    // Lush Grassy & Pebble Shoreline Rim
+    var rim = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.14, 8, 32), mats.grassGreen);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = 0.09;
+    group.add(rim);
+
+    // Floating Lily Pads & Lotus Flowers on Water Surface (y = 0.16)
+    var padCoords = [
+      { x: -0.95, z: 0.65 },
+      { x: 0.95, z: -0.75 },
+      { x: -0.75, z: -0.92 },
+      { x: 1.08, z: 0.45 }
+    ];
+    padCoords.forEach(function (pt) {
+      var pad = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.025, 10), mats.grassGreen);
+      pad.position.set(pt.x, 0.17, pt.z);
+      group.add(pad);
+
+      var lotus = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 6), mats.produceKumkum);
+      lotus.position.set(pt.x, 0.21, pt.z);
+      group.add(lotus);
+    });
+
+    // Central Stone Island for Floating Pavilion
+    var island = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.7, 0.24, 14), mats.stonePlinth);
+    island.position.set(-0.22, 0.18, -0.15);
+    group.add(island);
+
+    // Cream Gazebo Foundation Steps
+    var pavStep = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.58, 0.08, 12), mats.creamStone);
+    pavStep.position.set(-0.22, 0.34, -0.15);
+    group.add(pavStep);
+
+    // Open Gazebo Pavilion Pillars
+    var numPillars = 6;
+    for (var p = 0; p < numPillars; p++) {
+      var angle = (p / numPillars) * Math.PI * 2;
+      var px = -0.22 + Math.cos(angle) * 0.42;
+      var pz = -0.15 + Math.sin(angle) * 0.42;
+
+      var pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.72, 8), mats.maroon);
+      pillar.position.set(px, 0.74, pz);
+      group.add(pillar);
+    }
+
+    // Pavilion Cornice
+    var cornice = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.48, 0.09, 12), mats.creamStone);
+    cornice.position.set(-0.22, 1.12, -0.15);
+    group.add(cornice);
+
+    // Radiant Golden Dome
+    var pDome = new THREE.Mesh(new THREE.SphereGeometry(0.46, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.56), mats.gold);
+    pDome.position.set(-0.22, 1.16, -0.15);
+    group.add(pDome);
+
+    var pSpire = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.4, 8), mats.brightGold);
+    pSpire.position.set(-0.22, 1.72, -0.15);
+    group.add(pSpire);
+
+    // Wooden Pier / Jetty extending into the blue water
+    var jetty = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.06, 0.72), mats.woodBrown);
+    jetty.position.set(0.36, 0.2, 0.35);
+    jetty.rotation.y = -0.58;
+    group.add(jetty);
+
+    // Tiny Rowing Boat Floating in Lake near Jetty
+    var boat = new THREE.Group();
+    boat.position.set(0.75, 0.21, 0.78);
+    boat.rotation.y = 0.92;
+
+    var hull = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.7), mats.woodBrown);
+    hull.position.y = 0;
+    boat.add(hull);
+
+    var prow = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.25, 4), mats.woodBrown);
+    prow.rotation.x = Math.PI / 2;
+    prow.rotation.y = Math.PI / 4;
+    prow.position.z = 0.42;
+    boat.add(prow);
+
+    var seat = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.05, 0.16), mats.creamStone);
+    seat.position.y = 0.07;
+    boat.add(seat);
+
+    var oar1 = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.42, 6), mats.maroon);
+    oar1.rotation.z = Math.PI / 3;
+    oar1.position.set(-0.18, 0.09, 0);
+    boat.add(oar1);
+
+    var oar2 = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.42, 6), mats.maroon);
+    oar2.rotation.z = -Math.PI / 3;
+    oar2.position.set(0.18, 0.09, 0);
+    boat.add(oar2);
+
+    group.add(boat);
+
+    group.scale.set(0.92, 0.92, 0.92);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 6: Mysore Zoo
+  // A green gate arch with a low-poly elephant and giraffe
+  // --------------------------------------------------------------------------
+  function buildMysoreZooModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // Lush Grassy Park Mound
+    var mound = new THREE.Mesh(new THREE.CylinderGeometry(1.72, 1.8, 0.12, 24), mats.grassGreen);
+    mound.position.y = 0.06;
+    group.add(mound);
+
+    // 1. Green Zoo Gate Arch (Center-Back)
+    var gateZ = -0.35;
+    [-0.95, 0.95].forEach(function (x) {
+      var pillar = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.38, 0.28), mats.zooGreen);
+      pillar.position.set(x, 0.75, gateZ);
+      group.add(pillar);
+
+      var band = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.1, 0.32), mats.creamStone);
+      band.position.set(x, 1.32, gateZ);
+      group.add(band);
+
+      var finial = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 8), mats.gold);
+      finial.position.set(x, 1.56, gateZ);
+      group.add(finial);
+    });
+
+    // Arch Span Beam
+    var archBeam = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.28, 0.26), mats.zooGreen);
+    archBeam.position.set(0, 1.48, gateZ);
+    group.add(archBeam);
+
+    var archCrest = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.22, 0.3), mats.gold);
+    archCrest.position.set(0, 1.66, gateZ);
+    group.add(archCrest);
+
+    // 2. Low-Poly Elephant (Front-Left)
+    var elephant = new THREE.Group();
+    elephant.position.set(-0.6, 0.12, 0.35);
+    elephant.rotation.y = 0.35;
+
+    // Torso
+    var eBody = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.56, 0.48), mats.elephantGrey);
+    eBody.position.set(0, 0.54, 0);
+    elephant.add(eBody);
+
+    // 4 Legs
+    [
+      { x: -0.24, z: 0.15 }, { x: 0.24, z: 0.15 },
+      { x: -0.24, z: -0.15 }, { x: 0.24, z: -0.15 }
+    ].forEach(function (pt) {
+      var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.38, 8), mats.elephantGrey);
+      leg.position.set(pt.x, 0.19, pt.z);
+      elephant.add(leg);
+    });
+
+    // Head & Ears
+    var eHead = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.42), mats.elephantGrey);
+    eHead.position.set(0.42, 0.66, 0);
+    elephant.add(eHead);
+
+    [-0.24, 0.24].forEach(function (z) {
+      var ear = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.36, 0.32), mats.elephantGrey);
+      ear.position.set(0.32, 0.68, z);
+      ear.rotation.y = z > 0 ? -0.35 : 0.35;
+      elephant.add(ear);
+    });
+
+    // Trunk & Twin Ivory Tusks
+    var trunk1 = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.055, 0.45, 8), mats.elephantGrey);
+    trunk1.rotation.z = -Math.PI / 4;
+    trunk1.position.set(0.7, 0.5, 0);
+    elephant.add(trunk1);
+
+    var trunkTip = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.04, 0.22, 8), mats.elephantGrey);
+    trunkTip.rotation.z = Math.PI / 4;
+    trunkTip.position.set(0.84, 0.45, 0);
+    elephant.add(trunkTip);
+
+    [-0.1, 0.1].forEach(function (z) {
+      var tusk = new THREE.Mesh(new THREE.ConeGeometry(0.036, 0.24, 6), mats.creamStone);
+      tusk.rotation.z = -Math.PI / 2.6;
+      tusk.position.set(0.66, 0.48, z);
+      elephant.add(tusk);
+    });
+
+    group.add(elephant);
+
+    // 3. Low-Poly Giraffe (Front-Right)
+    var giraffe = new THREE.Group();
+    giraffe.position.set(0.65, 0.12, 0.28);
+    giraffe.rotation.y = -0.45;
+
+    // Body
+    var gBody = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.34, 0.3), mats.giraffeGold);
+    gBody.position.set(0, 0.68, 0);
+    giraffe.add(gBody);
+
+    // 4 Tall Legs
+    [
+      { x: -0.18, z: 0.1 }, { x: 0.18, z: 0.1 },
+      { x: -0.18, z: -0.1 }, { x: 0.18, z: -0.1 }
+    ].forEach(function (pt) {
+      var leg = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.038, 0.58, 6), mats.giraffeGold);
+      leg.position.set(pt.x, 0.29, pt.z);
+      giraffe.add(leg);
+    });
+
+    // Long Slender Angled Neck
+    var gNeck = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.105, 0.92, 8), mats.giraffeGold);
+    gNeck.rotation.z = -0.15;
+    gNeck.position.set(0.24, 1.24, 0);
+    giraffe.add(gNeck);
+
+    // Giraffe Head & Muzzle
+    var gHead = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.15, 0.15), mats.giraffeGold);
+    gHead.position.set(0.36, 1.72, 0);
+    giraffe.add(gHead);
+
+    // Ossicones (Horns)
+    [-0.045, 0.045].forEach(function (z) {
+      var horn = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.018, 0.12, 6), mats.giraffeSpot);
+      horn.position.set(0.3, 1.84, z);
+      giraffe.add(horn);
+    });
+
+    // Brown Spots on Neck & Body
+    [
+      { x: -0.08, y: 0.72, z: 0.15 },
+      { x: 0.08, y: 0.65, z: -0.15 },
+      { x: 0.21, y: 1.08, z: 0.08 },
+      { x: 0.26, y: 1.38, z: -0.07 }
+    ].forEach(function (sp) {
+      var spot = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.09, 0.04), mats.giraffeSpot);
+      spot.position.set(sp.x, sp.y, sp.z);
+      giraffe.add(spot);
+    });
+
+    group.add(giraffe);
+
+    group.scale.set(0.86, 0.86, 0.86);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 7: Railway Museum
+  // A vintage steam locomotive on a short track
+  // --------------------------------------------------------------------------
+  function buildRailwayMuseumModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // 1. Short Track Bed & Ballast
+    var ballast = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.1, 0.96), mats.stoneDark);
+    ballast.position.y = 0.05;
+    group.add(ballast);
+
+    // Wooden Railway Sleepers / Cross-ties
+    for (var t = -1.2; t <= 1.25; t += 0.3) {
+      var tie = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.05, 0.84), mats.woodBrown);
+      tie.position.set(t, 0.12, 0);
+      group.add(tie);
+    }
+
+    // Parallel Metallic Steel Rails
+    [-0.25, 0.25].forEach(function (z) {
+      var rail = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.055, 0.055), mats.steelSilver);
+      rail.position.set(0, 0.17, z);
+      group.add(rail);
+    });
+
+    // 2. Vintage Steam Locomotive (Facing Left -X)
+    var loco = new THREE.Group();
+    loco.position.y = 0.2;
+
+    // Undercarriage Frame
+    var chassis = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.12, 0.56), mats.ironDark);
+    chassis.position.set(0, 0.18, 0);
+    loco.add(chassis);
+
+    // 6 Wheels (Drive wheels + Front bogie)
+    [-0.78, -0.32, 0.2, 0.72].forEach(function (x, idx) {
+      var radius = (idx >= 2) ? 0.22 : 0.15;
+      [-0.28, 0.28].forEach(function (z) {
+        var wheel = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 0.06, 14), mats.maroon);
+        wheel.rotation.x = Math.PI / 2;
+        wheel.position.set(x, radius, z);
+        loco.add(wheel);
+
+        var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.08, 8), mats.gold);
+        hub.rotation.x = Math.PI / 2;
+        hub.position.set(x, radius, z);
+        loco.add(hub);
+      });
+    });
+
+    // Cylindrical Royal Maroon Boiler
+    var boiler = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 1.15, 16), mats.maroon);
+    boiler.rotation.z = Math.PI / 2;
+    boiler.position.set(-0.22, 0.62, 0);
+    loco.add(boiler);
+
+    // Brass Boiler Bands
+    [-0.55, -0.15, 0.25].forEach(function (x) {
+      var ring = new THREE.Mesh(new THREE.TorusGeometry(0.355, 0.025, 6, 18), mats.gold);
+      ring.rotation.y = Math.PI / 2;
+      ring.position.set(x, 0.62, 0);
+      loco.add(ring);
+    });
+
+    // Charcoal Smokebox Front & Headlight
+    var smokebox = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.34, 16), mats.ironDark);
+    smokebox.rotation.z = Math.PI / 2;
+    smokebox.position.set(-0.88, 0.62, 0);
+    loco.add(smokebox);
+
+    var headlight = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 0.14, 10), mats.brightGold);
+    headlight.rotation.z = Math.PI / 2;
+    headlight.position.set(-1.08, 0.72, 0);
+    loco.add(headlight);
+
+    // Front Cowcatcher
+    var cowcatcher = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.35, 4), mats.maroon);
+    cowcatcher.rotation.z = Math.PI / 2;
+    cowcatcher.rotation.x = Math.PI / 4;
+    cowcatcher.position.set(-1.16, 0.16, 0);
+    loco.add(cowcatcher);
+
+    // Steam Dome & Flared Chimney Smokestack
+    var steamDome = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), mats.gold);
+    steamDome.position.set(-0.22, 0.96, 0);
+    loco.add(steamDome);
+
+    var chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.08, 0.48, 12), mats.ironDark);
+    chimney.position.set(-0.86, 1.15, 0);
+    loco.add(chimney);
+
+    var chimneyRim = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.03, 6, 12), mats.gold);
+    chimneyRim.rotation.x = Math.PI / 2;
+    chimneyRim.position.set(-0.86, 1.38, 0);
+    loco.add(chimneyRim);
+
+    // Ascending Fluffy White Steam Puffs
+    var puffs = [];
+    [
+      { x: -0.82, y: 1.56, r: 0.12 },
+      { x: -0.68, y: 1.76, r: 0.16 },
+      { x: -0.48, y: 1.92, r: 0.2 }
+    ].forEach(function (pf, idx) {
+      var puff = new THREE.Mesh(new THREE.SphereGeometry(pf.r, 8, 8), mats.steamWhite);
+      puff.position.set(pf.x, pf.y, 0);
+      loco.add(puff);
+      puffs.push({ mesh: puff, baseX: pf.x, baseY: pf.y, idx: idx });
+    });
+
+    // Engineer's Cab at Rear
+    var cab = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.94, 0.72), mats.darkMaroon);
+    cab.position.set(0.68, 0.72, 0);
+    loco.add(cab);
+
+    // Cab Window Insets
+    [-0.365, 0.365].forEach(function (z) {
+      var win = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.34, 0.03), mats.creamStone);
+      win.position.set(0.68, 0.85, z);
+      loco.add(win);
+    });
+
+    // Cab Canopy Roof
+    var cabRoof = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.09, 0.84), mats.gold);
+    cabRoof.position.set(0.68, 1.22, 0);
+    loco.add(cabRoof);
+
+    group.add(loco);
+
+    // Animate gently drifting steam puffs
+    group.userData.updateAnimation = function (time) {
+      puffs.forEach(function (p) {
+        p.mesh.position.y = p.baseY + Math.sin(time * 3.0 + p.idx * 1.1) * 0.06;
+        p.mesh.position.x = p.baseX + Math.cos(time * 2.2 + p.idx) * 0.03;
+      });
+    };
+
+    group.scale.set(0.86, 0.86, 0.86);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 8: Lalitha Mahal Palace
+  // A white palace with a big central dome and symmetrical wings
+  // --------------------------------------------------------------------------
+  function buildLalithaMahalPalaceModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // Wide Stepped White Terrace Foundation
+    var foundation = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.14, 1.4), mats.creamStone);
+    foundation.position.y = 0.07;
+    group.add(foundation);
+
+    // Grand Ceremonial Front Steps
+    var steps = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.14, 0.55), mats.pureWhite);
+    steps.position.set(0, 0.07, 0.85);
+    group.add(steps);
+
+    // Main Symmetrical White Palace Wings
+    var wings = new THREE.Mesh(new THREE.BoxGeometry(3.05, 0.72, 1.05), mats.pureWhite);
+    wings.position.y = 0.5;
+    group.add(wings);
+
+    // Soft Gold Cornice Belt
+    var belt = new THREE.Mesh(new THREE.BoxGeometry(3.12, 0.07, 1.12), mats.gold);
+    belt.position.y = 0.86;
+    group.add(belt);
+
+    // Symmetrical Window Bays along Front Facade
+    [-1.15, -0.82, -0.48, 0.48, 0.82, 1.15].forEach(function (x) {
+      var bay = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.44, 0.06), mats.stoneDark);
+      bay.position.set(x, 0.48, 0.53);
+      group.add(bay);
+    });
+
+    // Projecting Symmetrical Left & Right Corner Pavilions
+    [-1.32, 1.32].forEach(function (x) {
+      var pavilion = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.82, 1.22), mats.pureWhite);
+      pavilion.position.set(x, 0.54, 0);
+      group.add(pavilion);
+
+      var cornerDome = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), mats.pureWhite);
+      cornerDome.position.set(x, 1.0, 0);
+      group.add(cornerDome);
+
+      var cornerFinial = new THREE.Mesh(new THREE.ConeGeometry(0.04, 0.22, 6), mats.gold);
+      cornerFinial.position.set(x, 1.28, 0);
+      group.add(cornerFinial);
+    });
+
+    // Central White Portico Porch
+    [-0.36, -0.12, 0.12, 0.36].forEach(function (x) {
+      var col = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.054, 0.7, 10), mats.pureWhite);
+      col.position.set(x, 0.48, 0.82);
+      group.add(col);
+    });
+
+    var porticoRoof = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.12, 0.58), mats.pureWhite);
+    porticoRoof.position.set(0, 0.86, 0.72);
+    group.add(porticoRoof);
+
+    // Elevated Central Block
+    var centerBlock = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.44, 1.12), mats.pureWhite);
+    centerBlock.position.set(0, 1.08, 0);
+    group.add(centerBlock);
+
+    // Tall Cylindrical Drum supporting Big Central Dome
+    var drum = new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.52, 0.4, 16), mats.pureWhite);
+    drum.position.set(0, 1.48, 0);
+    group.add(drum);
+
+    var drumRing = new THREE.Mesh(new THREE.TorusGeometry(0.51, 0.035, 6, 20), mats.gold);
+    drumRing.rotation.x = Math.PI / 2;
+    drumRing.position.set(0, 1.66, 0);
+    group.add(drumRing);
+
+    // Big Pure White Central Dome
+    var bigDome = new THREE.Mesh(new THREE.SphereGeometry(0.54, 16, 12, 0, Math.PI * 2, 0, Math.PI * 0.62), mats.pureWhite);
+    bigDome.position.set(0, 1.66, 0);
+    group.add(bigDome);
+
+    // Golden Lantern Turret & Spire
+    var lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.18, 8), mats.gold);
+    lantern.position.set(0, 2.25, 0);
+    group.add(lantern);
+
+    var spire = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.36, 8), mats.brightGold);
+    spire.position.set(0, 2.48, 0);
+    group.add(spire);
+
+    group.scale.set(0.84, 0.84, 0.84);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 9: Chamundi Hills
+  // A green hill with a winding stair path, Nandi bull halfway up,
+  // and a golden-topped gopuram temple at the top
+  // --------------------------------------------------------------------------
+  function buildChamundiHillsModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // 1. Multi-Tiered Lush Green Hill
+    var hillBase = new THREE.Mesh(new THREE.CylinderGeometry(1.48, 1.88, 0.72, 18), mats.hillGreen);
+    hillBase.position.y = 0.36;
+    group.add(hillBase);
+
+    var hillMid = new THREE.Mesh(new THREE.CylinderGeometry(1.04, 1.46, 0.56, 16), mats.grassGreen);
+    hillMid.position.y = 0.98;
+    group.add(hillMid);
+
+    var hillTop = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 1.0, 0.44, 14), mats.hillGreen);
+    hillTop.position.y = 1.46;
+    group.add(hillTop);
+
+    // 2. Winding Stone Stair Path Spiralling up the Hillside
+    var stairSteps = [
+      { x: 0.42, y: 0.08, z: 1.65, ry: 0.1 },
+      { x: 0.25, y: 0.22, z: 1.56, ry: 0.25 },
+      { x: 0.05, y: 0.36, z: 1.48, ry: 0.35 },
+      { x: -0.15, y: 0.5, z: 1.4, ry: 0.25 },
+      { x: -0.25, y: 0.64, z: 1.32, ry: 0.1 },
+      { x: -0.1, y: 0.78, z: 1.24, ry: -0.2 },
+      { x: 0.15, y: 0.94, z: 1.15, ry: -0.35 },
+      { x: 0.32, y: 1.1, z: 1.02, ry: -0.25 },
+      { x: 0.28, y: 1.25, z: 0.88, ry: 0.1 },
+      { x: 0.12, y: 1.4, z: 0.78, ry: 0.25 },
+      { x: 0.0, y: 1.56, z: 0.68, ry: 0.0 }
+    ];
+    stairSteps.forEach(function (st) {
+      var step = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 0.22), mats.creamStone);
+      step.position.set(st.x, st.y, st.z);
+      step.rotation.y = st.ry;
+      group.add(step);
+    });
+
+    // 3. Monolithic Granite Nandi Bull Halfway Up
+    var nandiGroup = new THREE.Group();
+    nandiGroup.position.set(-0.62, 0.85, 0.96);
+    nandiGroup.rotation.y = 0.45;
+    nandiGroup.scale.set(1.28, 1.28, 1.28);
+
+    var pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.38, 0.14, 12), mats.stonePlinth);
+    pedestal.position.y = 0.0;
+    nandiGroup.add(pedestal);
+
+    var nTorso = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.22, 0.2), mats.nandiGranite);
+    nTorso.position.set(0, 0.18, 0);
+    nandiGroup.add(nTorso);
+
+    var nHump = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), mats.nandiGranite);
+    nHump.position.set(0.08, 0.3, 0);
+    nandiGroup.add(nHump);
+
+    var nHead = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.15, 0.14), mats.nandiGranite);
+    nHead.position.set(0.2, 0.28, 0);
+    nandiGroup.add(nHead);
+
+    // Horns & Golden Bell Garland
+    [-0.05, 0.05].forEach(function (z) {
+      var horn = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.12, 6), mats.nandiGranite);
+      horn.rotation.z = -0.35;
+      horn.position.set(0.22, 0.39, z);
+      nandiGroup.add(horn);
+    });
+
+    var garland = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.025, 6, 12), mats.gold);
+    garland.rotation.y = Math.PI / 2;
+    garland.position.set(0.12, 0.22, 0);
+    nandiGroup.add(garland);
+
+    group.add(nandiGroup);
+
+    // 4. Golden-Topped Dravidian Gopuram Temple at the Top (Summit y = 1.68)
+    var templeGroup = new THREE.Group();
+    templeGroup.position.set(0, 1.68, 0);
+
+    // Temple Mandapam Hall
+    var hall = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.28, 0.72), mats.creamStone);
+    hall.position.y = 0.14;
+    templeGroup.add(hall);
+
+    // 4-Tiered Sculpted Gopuram Pyramid
+    var tiers = [
+      { w: 0.64, h: 0.2, d: 0.44, y: 0.38, mat: mats.maroon },
+      { w: 0.54, h: 0.18, d: 0.38, y: 0.56, mat: mats.creamStone },
+      { w: 0.44, h: 0.16, d: 0.32, y: 0.72, mat: mats.maroon },
+      { w: 0.34, h: 0.14, d: 0.26, y: 0.86, mat: mats.gold }
+    ];
+    tiers.forEach(function (tr) {
+      var tierMesh = new THREE.Mesh(new THREE.BoxGeometry(tr.w, tr.h, tr.d), tr.mat);
+      tierMesh.position.y = tr.y;
+      templeGroup.add(tierMesh);
+    });
+
+    // Golden Barrel Vault Crest (Shikhara)
+    var shikhara = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.36, 8), mats.brightGold);
+    shikhara.rotation.z = Math.PI / 2;
+    shikhara.position.y = 1.0;
+    templeGroup.add(shikhara);
+
+    // 5 Golden Kalasa Finials across the Peak
+    [-0.12, -0.06, 0, 0.06, 0.12].forEach(function (x) {
+      var kalasa = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.12, 6), mats.brightGold);
+      kalasa.position.set(x, 1.14, 0);
+      templeGroup.add(kalasa);
+    });
+
+    group.add(templeGroup);
+
+    group.scale.set(0.76, 0.76, 0.76);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // --------------------------------------------------------------------------
+  // MODEL 10: Brindavan Gardens
+  // Terraced garden levels with a central fountain with animated water
+  // particles and a small dam wall behind
+  // --------------------------------------------------------------------------
+  function buildBrindavanGardensModel() {
+    var mats = getSharedMaterials();
+    var group = new THREE.Group();
+
+    // 1. Small KRS Dam Wall Behind (z = -1.05)
+    var damWall = new THREE.Mesh(new THREE.BoxGeometry(2.85, 1.05, 0.36), mats.gothicGrey);
+    damWall.position.set(0, 0.52, -1.08);
+    group.add(damWall);
+
+    // Dam Roadway Crest & Gold Rail
+    var damTop = new THREE.Mesh(new THREE.BoxGeometry(2.94, 0.12, 0.44), mats.creamStone);
+    damTop.position.set(0, 1.08, -1.08);
+    group.add(damTop);
+
+    var damRail = new THREE.Mesh(new THREE.BoxGeometry(2.94, 0.06, 0.06), mats.maroon);
+    damRail.position.set(0, 1.17, -0.9);
+    group.add(damRail);
+
+    // Dam Arched Spillway Sluice Bays along front face
+    [-0.9, -0.45, 0, 0.45, 0.9].forEach(function (x) {
+      var bay = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.56, 0.08), mats.stoneDark);
+      bay.position.set(x, 0.38, -0.9);
+      group.add(bay);
+    });
+
+    // Small Blue Reservoir Strip Behind Dam Wall
+    var reservoir = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.65, 0.25), mats.lakeWater);
+    reservoir.position.set(0, 0.32, -1.38);
+    group.add(reservoir);
+
+    // 2. Stepped Terraced Garden Levels
+    // Upper Terrace
+    var upperGarden = new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.36, 0.78), mats.grassGreen);
+    upperGarden.position.set(0, 0.18, -0.52);
+    group.add(upperGarden);
+
+    var upperWall = new THREE.Mesh(new THREE.BoxGeometry(2.74, 0.08, 0.06), mats.creamStone);
+    upperWall.position.set(0, 0.34, -0.13);
+    group.add(upperWall);
+
+    // Middle & Lower Garden Terrace Lawn
+    var mainLawn = new THREE.Mesh(new THREE.CylinderGeometry(1.68, 1.74, 0.16, 28), mats.grassGreen);
+    mainLawn.position.set(0, 0.08, 0.12);
+    group.add(mainLawn);
+
+    // Colorful Geometric Flowerbeds on Left and Right Terraces
+    [-1.05, 1.05].forEach(function (x) {
+      var bed1 = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.08, 0.45), mats.produceKumkum);
+      bed1.position.set(x, 0.4, -0.52);
+      group.add(bed1);
+
+      var bed2 = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.08, 0.65), mats.produceMarigold);
+      bed2.position.set(x, 0.18, 0.42);
+      group.add(bed2);
+
+      var bed3 = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.08, 0.32), mats.rosePink);
+      bed3.position.set(x * 0.65, 0.18, 0.85);
+      group.add(bed3);
+    });
+
+    // Illuminated Golden Garden Lamps
+    [-0.75, 0.75].forEach(function (x) {
+      var post = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.35, 6), mats.maroon);
+      post.position.set(x, 0.34, 0.3);
+      group.add(post);
+
+      var globe = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 6), mats.brightGold);
+      globe.position.set(x, 0.54, 0.3);
+      group.add(globe);
+    });
+
+    // 3. Central Musical Fountain
+    var fountainX = 0;
+    var fountainZ = 0.42;
+
+    var poolRim = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.66, 0.18, 24), mats.creamStone);
+    poolRim.position.set(fountainX, 0.22, fountainZ);
+    group.add(poolRim);
+
+    var poolWater = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.19, 24), mats.lakeWater);
+    poolWater.position.set(fountainX, 0.23, fountainZ);
+    group.add(poolWater);
+
+    var innerTier = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.34, 14), mats.creamStone);
+    innerTier.position.set(fountainX, 0.4, fountainZ);
+    group.add(innerTier);
+
+    var nozzleRing = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.035, 6, 16), mats.gold);
+    nozzleRing.rotation.x = Math.PI / 2;
+    nozzleRing.position.set(fountainX, 0.58, fountainZ);
+    group.add(nozzleRing);
+
+    // 4. Animated Fountain Water Particles
+    var waterParticles = [];
+    var numParticles = 20;
+    var dropletGeo = new THREE.SphereGeometry(0.048, 6, 6);
+
+    for (var i = 0; i < numParticles; i++) {
+      var droplet = new THREE.Mesh(dropletGeo, mats.waterFoam);
+      group.add(droplet);
+      waterParticles.push({
+        mesh: droplet,
+        angle: (i / numParticles) * Math.PI * 2 + (i % 3) * 0.4,
+        phase: (i / numParticles),
+        maxH: 0.48 + (i % 4) * 0.1,
+        radius: 0.42 + (i % 2) * 0.08
+      });
+    }
+
+    // Smooth parabolic particle animation updated per visible frame
+    group.userData.updateAnimation = function (time) {
+      waterParticles.forEach(function (p) {
+        var t = (time * 1.15 + p.phase) % 1;
+        var parabola = 4 * p.maxH * t * (1 - t); // peaks smoothly at t = 0.5
+        var r = p.radius * t;
+
+        p.mesh.position.x = fountainX + Math.cos(p.angle) * r;
+        p.mesh.position.z = fountainZ + Math.sin(p.angle) * r;
+        p.mesh.position.y = 0.58 + parabola;
+
+        var s = Math.max(0.25, Math.sin(t * Math.PI));
+        p.mesh.scale.set(s, s, s);
+      });
+    };
+
+    group.scale.set(0.86, 0.86, 0.86);
+    group.position.y = -0.36;
+    return group;
+  }
+
+  // Factory selector
+  function getModelForPlaceId(placeId) {
+    switch (placeId) {
+      case 'mysore-palace':
+        return buildMysorePalaceModel();
+      case 'jaganmohan-palace':
+        return buildJaganmohanPalaceModel();
+      case 'st-philomenas-church':
+        return buildStPhilomenasChurchModel();
+      case 'devaraja-market':
+        return buildDevarajaMarketModel();
+      case 'karanji-lake':
+        return buildKaranjiLakeModel();
+      case 'mysore-zoo':
+        return buildMysoreZooModel();
+      case 'railway-museum':
+        return buildRailwayMuseumModel();
+      case 'lalitha-mahal-palace':
+        return buildLalithaMahalPalaceModel();
+      case 'chamundi-hills':
+        return buildChamundiHillsModel();
+      case 'brindavan-gardens':
+        return buildBrindavanGardensModel();
+      default:
+        return buildMysorePalaceModel();
+    }
+  }
+
+  // --------------------------------------------------------------------------
+  // Main Engine Initialization
+  // --------------------------------------------------------------------------
+  function initTrailModels() {
+    if (typeof THREE === 'undefined') {
+      setTimeout(initTrailModels, 100);
+      return;
+    }
+
+    var stages = document.querySelectorAll('.place-model-stage');
+    if (!stages || !stages.length) return;
+
+    if (!isWebGLAvailable()) {
+      stages.forEach(function (stage) {
+        var pId = stage.getAttribute('data-place-id');
+        var canvas = stage.querySelector('.model-canvas');
+        var shimmer = stage.querySelector('.model-shimmer');
+        var fallback = stage.querySelector('.model-fallback');
+        if (canvas) canvas.style.display = 'none';
+        if (shimmer) shimmer.style.display = 'none';
+        if (fallback) {
+          fallback.style.display = 'flex';
+          var emojiEl = fallback.querySelector('.fallback-emoji');
+          if (emojiEl) emojiEl.textContent = FALLBACK_EMOJIS[pId] || '🏛️';
+        }
+      });
+      return;
+    }
+
+    var RENDER_WIDTH = 400;
+    var RENDER_HEIGHT = 320;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    if (!sharedRenderer) {
+      sharedRenderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      sharedRenderer.setPixelRatio(dpr);
+      sharedRenderer.setSize(RENDER_WIDTH, RENDER_HEIGHT, false);
+      sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      sharedRenderer.toneMappingExposure = 1.05;
+    }
+
+    clock = new THREE.Clock();
+
+    if (!observer) {
+      observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var pId = entry.target.getAttribute('data-place-id');
+          if (stopsMap[pId]) {
+            stopsMap[pId].isVisible = entry.isIntersecting;
+          }
+        });
+      }, {
+        threshold: 0.05,
+        rootMargin: '120px 0px 120px 0px'
+      });
+    }
+
+    stages.forEach(function (stage, index) {
+      var placeId = stage.getAttribute('data-place-id');
+      if (stopsMap[placeId]) return;
+
+      var canvas = stage.querySelector('.model-canvas');
+      var shimmer = stage.querySelector('.model-shimmer');
+      if (!canvas) return;
+
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      // Small THREE.Scene per stop
+      var scene = new THREE.Scene();
+
+      // Framed camera with comfortable margins around plinth and tallest spires
+      var camera = new THREE.PerspectiveCamera(36, RENDER_WIDTH / RENDER_HEIGHT, 0.1, 100);
+      camera.position.set(0, 2.35, 7.6);
+      camera.lookAt(0, 0.55, 0);
+
+      // Warm lighting setup
+      var ambLight = new THREE.AmbientLight(0xFFF3D8, 0.58);
+      scene.add(ambLight);
+
+      var dirLight = new THREE.DirectionalLight(0xFFE8B5, 1.08);
+      dirLight.position.set(4.5, 7.5, 5.5);
+      scene.add(dirLight);
+
+      var fillLight = new THREE.DirectionalLight(0xB2D7E5, 0.35);
+      fillLight.position.set(-4.5, 3.0, -3.5);
+      scene.add(fillLight);
+
+      // Model + plinth holder
+      var modelHolder = new THREE.Group();
+      var plinth = createPlinthWithShadow();
+      var model = getModelForPlaceId(placeId);
+
+      // Give each model a slight front-facing 3/4 isometric angle
+      modelHolder.rotation.y = 0.25;
+
+      modelHolder.add(plinth);
+      modelHolder.add(model);
+      scene.add(modelHolder);
+
+      var stopData = {
+        placeId: placeId,
+        index: index,
+        stageEl: stage,
+        canvas: canvas,
+        ctx: ctx,
+        shimmerEl: shimmer,
+        scene: scene,
+        camera: camera,
+        model: model,
+        modelHolder: modelHolder,
+        isVisible: false,
+        isLoaded: false,
+        targetTiltX: 0,
+        targetTiltZ: 0
+      };
+
+      // Initialize custom particle/secondary animations at t=0
+      if (model.userData && typeof model.userData.updateAnimation === 'function') {
+        model.userData.updateAnimation(0);
+      }
+
+      // Hover tilt interaction
+      stage.addEventListener('mousemove', function (e) {
+        var rect = stage.getBoundingClientRect();
+        var nx = (e.clientX - rect.left) / rect.width - 0.5;
+        var ny = (e.clientY - rect.top) / rect.height - 0.5;
+        stopData.targetTiltZ = -nx * 0.35;
+        stopData.targetTiltX = ny * 0.25;
+      });
+
+      stage.addEventListener('mouseleave', function () {
+        stopData.targetTiltX = 0;
+        stopData.targetTiltZ = 0;
+      });
+
+      // Synchronous check for immediately visible stages
+      var stageRect = stage.getBoundingClientRect();
+      var winHeight = window.innerHeight || document.documentElement.clientHeight;
+      if (stageRect.top < winHeight + 150 && stageRect.bottom > -150) {
+        stopData.isVisible = true;
+        sharedRenderer.render(stopData.scene, stopData.camera);
+        stopData.ctx.clearRect(0, 0, stopData.canvas.width, stopData.canvas.height);
+        stopData.ctx.drawImage(sharedRenderer.domElement, 0, 0, stopData.canvas.width, stopData.canvas.height);
+        stopData.isLoaded = true;
+        if (stopData.shimmerEl) {
+          stopData.shimmerEl.classList.add('loaded');
+          stopData.shimmerEl.style.display = 'none';
+        }
+      }
+
+      stopsMap[placeId] = stopData;
+      observer.observe(stage);
+    });
+
+    if (!isInitialized) {
+      isInitialized = true;
+      animate();
+    }
+  }
+
+  function animate() {
+    animationFrameId = requestAnimationFrame(animate);
+
+    if (!sharedRenderer || !clock) return;
+
+    var time = clock.getElapsedTime();
+
+    Object.keys(stopsMap).forEach(function (placeId) {
+      var stop = stopsMap[placeId];
+      if (!stop) return;
+
+      // Render ONLY stops currently visible in viewport
+      if (stop.isVisible) {
+        // Slowly rotate on stone plinth
+        stop.modelHolder.rotation.y += 0.01;
+
+        // Float gently
+        stop.modelHolder.position.y = Math.sin(time * 2.2 + stop.index * 0.75) * 0.065;
+
+        // Mouse hover tilt lerping
+        stop.modelHolder.rotation.x = THREE.MathUtils.lerp(stop.modelHolder.rotation.x, stop.targetTiltX, 0.08);
+        stop.modelHolder.rotation.z = THREE.MathUtils.lerp(stop.modelHolder.rotation.z, stop.targetTiltZ, 0.08);
+
+        // Run custom animated water particles / steam puffs if defined
+        if (stop.model && stop.model.userData && typeof stop.model.userData.updateAnimation === 'function') {
+          stop.model.userData.updateAnimation(time);
+        }
+
+        // Shared renderer draw -> 2D canvas drawImage
+        sharedRenderer.render(stop.scene, stop.camera);
+        stop.ctx.clearRect(0, 0, stop.canvas.width, stop.canvas.height);
+        stop.ctx.drawImage(sharedRenderer.domElement, 0, 0, stop.canvas.width, stop.canvas.height);
+
+        // Dismiss shimmer
+        if (!stop.isLoaded) {
+          stop.isLoaded = true;
+          if (stop.shimmerEl) {
+            stop.shimmerEl.classList.add('loaded');
+            stop.shimmerEl.style.display = 'none';
+          }
+        }
+      }
+    });
+  }
+
+  window.initTrailModels = initTrailModels;
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      setTimeout(initTrailModels, 80);
+    });
+  } else {
+    setTimeout(initTrailModels, 80);
+  }
+
+})();
