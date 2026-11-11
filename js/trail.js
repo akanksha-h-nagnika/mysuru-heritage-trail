@@ -33,8 +33,29 @@
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
+  // In-memory session fallback when localStorage is blocked/unavailable
+  var sessionStampsCache = {};
+  var storageAvailable = null;
+
+  function isStorageAvailable() {
+    if (storageAvailable !== null) return storageAvailable;
+    try {
+      var testKey = '__mht_test__';
+      localStorage.setItem(testKey, '1');
+      localStorage.removeItem(testKey);
+      storageAvailable = true;
+    } catch (e) {
+      storageAvailable = false;
+    }
+    return storageAvailable;
+  }
+
   // Canonical localStorage helper for "mysuruStamps": { placeId: "Nov 11, 2026" }
   function getStampsMap() {
+    if (!isStorageAvailable()) {
+      return Object.assign({}, sessionStampsCache);
+    }
+
     var result = {};
     try {
       var raw = localStorage.getItem('mysuruStamps');
@@ -58,8 +79,9 @@
           }
         });
       }
+      sessionStampsCache = Object.assign({}, result);
     } catch (e) {
-      // Safe silent fallback for restricted file:// environments
+      return Object.assign({}, sessionStampsCache);
     }
     return result;
   }
@@ -82,11 +104,14 @@
 
     var dateCollected = formatStampDate(new Date());
     stamps[placeId] = dateCollected;
+    sessionStampsCache[placeId] = dateCollected;
 
-    try {
-      localStorage.setItem('mysuruStamps', JSON.stringify(stamps));
-    } catch (e) {
-      // Handle storage quota or privacy block gracefully
+    if (isStorageAvailable()) {
+      try {
+        localStorage.setItem('mysuruStamps', JSON.stringify(stamps));
+      } catch (e) {
+        // Continue smoothly using session memory fallback
+      }
     }
 
     var stampedCount = placesList.filter(function (p) { return Boolean(stamps[p.id]); }).length;
@@ -118,11 +143,11 @@
   // Build the 280px tall 3D model stage container with shimmer & fallback
   function createModelPlaceholderHtml(place, index) {
     return [
-      '<div class="model-placeholder-box place-model-stage" data-place-id="' + place.id + '" data-place-index="' + index + '" aria-label="3D Heritage Model: ' + place.name + '">',
+      '<div class="model-placeholder-box place-model-stage" role="button" tabindex="0" data-place-id="' + place.id + '" data-place-index="' + index + '" aria-label="Explore 3D Heritage Model for ' + place.name + '">',
       '  <div class="model-shimmer" id="shimmer-' + place.id + '"></div>',
-      '  <canvas class="model-canvas" id="canvas-' + place.id + '" width="400" height="320"></canvas>',
+      '  <canvas class="model-canvas" id="canvas-' + place.id + '" width="400" height="320" aria-hidden="true"></canvas>',
       '  <div class="model-fallback" id="fallback-' + place.id + '" style="display: none;">',
-      '    <span class="fallback-emoji">🏛️</span>',
+      '    <span class="fallback-emoji" aria-hidden="true">🏛️</span>',
       '    <h5 class="fallback-name">' + place.name + '</h5>',
       '    <small class="text-muted">3D Preview Offline</small>',
       '  </div>',
@@ -133,9 +158,9 @@
   // Build Status Label Pill HTML
   function buildStatusPillHtml(stampDate) {
     if (stampDate) {
-      return '<span class="badge stamp-pill-status badge-stamped-date px-2 py-1"><i class="bi bi-patch-check-fill me-1"></i> Stamped on ' + stampDate + '</span>';
+      return '<span class="badge stamp-pill-status badge-stamped-date px-2 py-1"><i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i> Stamped on ' + stampDate + '</span>';
     }
-    return '<span class="badge bg-secondary-subtle text-secondary px-2 py-1 stamp-pill-status"><i class="bi bi-circle me-1"></i> Unexplored</span>';
+    return '<span class="badge bg-secondary-subtle text-dark px-2 py-1 stamp-pill-status"><i class="bi bi-circle me-1" aria-hidden="true"></i> Unexplored</span>';
   }
 
   // Build the Description Card
@@ -162,11 +187,11 @@
       '  <p class="place-tagline text-muted small mb-2 fst-italic">' + place.shortTagline + '</p>',
       '  <p class="place-short-desc mb-3">' + shortDesc + '</p>',
       '  <div class="d-flex flex-wrap gap-2 pt-2 border-top border-light-subtle">',
-      '    <button type="button" class="btn btn-sm btn-outline-maroon rounded-pill px-3 py-2 btn-explore" data-place-id="' + place.id + '">',
-      '      <i class="bi bi-info-circle me-1"></i> Explore',
+      '    <button type="button" class="btn btn-sm btn-outline-maroon rounded-pill px-3 py-2 btn-explore" data-place-id="' + place.id + '" aria-label="Explore details for ' + place.name + '">',
+      '      <i class="bi bi-info-circle me-1" aria-hidden="true"></i> Explore',
       '    </button>',
-      '    <button type="button" class="btn btn-sm btn-gold rounded-pill px-3 py-2 btn-quiz" data-place-id="' + place.id + '">',
-      '      <i class="bi bi-patch-question me-1"></i> Take the Quiz',
+      '    <button type="button" class="btn btn-sm btn-gold rounded-pill px-3 py-2 btn-quiz" data-place-id="' + place.id + '" aria-label="Take the quiz for ' + place.name + '">',
+      '      <i class="bi bi-patch-question me-1" aria-hidden="true"></i> Take the Quiz',
       '    </button>',
       '  </div>',
       '</div>'
@@ -205,9 +230,9 @@
         '<div id="stop-' + place.id + '" class="trail-stop-row ' + (isEven ? 'stop-even' : 'stop-odd') + '" data-stop-index="' + index + '" data-place-id="' + place.id + '">',
         '  <!-- Round Numbered Milestone Marker Sitting on Road -->',
         '  <div class="stop-milestone-wrapper">',
-        '    <div class="milestone-marker ' + (isStamped ? 'is-stamped' : '') + '" data-place-id="' + place.id + '" title="' + place.name + '">',
+        '    <div class="milestone-marker ' + (isStamped ? 'is-stamped' : '') + '" role="button" tabindex="0" data-place-id="' + place.id + '" title="' + place.name + '" aria-label="Stop ' + stopNum + ': ' + place.name + '. Click to explore">',
         '      <span class="milestone-num">' + stopNum + '</span>',
-        '      ' + (isStamped ? '<span class="milestone-check" title="Stamped on ' + stampDate + '"><i class="bi bi-check-lg"></i></span>' : ''),
+        '      ' + (isStamped ? '<span class="milestone-check" title="Stamped on ' + stampDate + '" aria-hidden="true"><i class="bi bi-check-lg"></i></span>' : ''),
         '    </div>',
         '  </div>',
         '  <!-- Left Side Content -->',
@@ -446,6 +471,15 @@
     }
   }
 
+  function handleKeyboardActivate(el, fn) {
+    el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fn(e);
+      }
+    });
+  }
+
   // Bind interactive card and milestone actions
   function bindCardEvents(container) {
     container.querySelectorAll('.btn-explore').forEach(function (btn) {
@@ -456,10 +490,12 @@
     });
 
     container.querySelectorAll('.place-model-stage').forEach(function (stage) {
-      stage.addEventListener('click', function (e) {
+      var activate = function (e) {
         var placeId = e.currentTarget.getAttribute('data-place-id');
         openPlaceDetails(placeId);
-      });
+      };
+      stage.addEventListener('click', activate);
+      handleKeyboardActivate(stage, activate);
     });
 
     container.querySelectorAll('.btn-quiz').forEach(function (btn) {
@@ -472,10 +508,12 @@
     });
 
     container.querySelectorAll('.milestone-marker').forEach(function (marker) {
-      marker.addEventListener('click', function (e) {
+      var activate = function (e) {
         var placeId = e.currentTarget.getAttribute('data-place-id');
         if (placeId) openPlaceDetails(placeId);
-      });
+      };
+      marker.addEventListener('click', activate);
+      handleKeyboardActivate(marker, activate);
     });
   }
 
@@ -811,6 +849,7 @@
     window.renderTrail = renderTrail;
     window.celebrateStamp = celebrateStamp;
     window.updateRoadProgress = updateRoadProgress;
+    window.drawRoadPath = drawRoadPath;
     window.openPlaceDetails = openPlaceDetails;
   }
 

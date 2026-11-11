@@ -137,10 +137,10 @@
         '  <p class="text-muted mb-3">You answered <strong>' + activeQuiz.score + ' out of ' + totalQ + '</strong> questions correctly.</p>',
         '  ' + statusBadgeHtml,
         '  <div class="mt-4 d-flex justify-content-center gap-2">',
-        (!passed ? '<button type="button" id="btn-retry-quiz" class="btn btn-gold rounded-pill px-4">Try Again</button>' : ''),
+        (!passed ? '<button type="button" id="btn-retry-quiz" class="btn btn-gold rounded-pill px-4" aria-label="Try quiz again">Try Again</button>' : ''),
         (passed && stampResult && stampResult.awarded
-          ? '<button type="button" id="btn-claim-stamp" class="btn btn-gold rounded-pill px-4 fw-bold"><i class="bi bi-patch-check-fill me-1"></i> Stamp My Trail!</button>'
-          : '<button type="button" class="btn btn-outline-maroon rounded-pill px-4" data-bs-dismiss="modal">Continue Trail</button>'
+          ? '<button type="button" id="btn-claim-stamp" class="btn btn-gold rounded-pill px-4 fw-bold" aria-label="Claim stamp and celebrate"><i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i> Stamp My Trail!</button>'
+          : '<button type="button" class="btn btn-outline-maroon rounded-pill px-4" data-bs-dismiss="modal" aria-label="Continue exploring the trail">Continue Trail</button>'
         ),
         '  </div>',
         '</div>'
@@ -169,9 +169,10 @@
 
     var q = activeQuiz.questions[qIndex];
     var optionsHtml = q.options.map(function (opt, optIdx) {
+      var letter = String.fromCharCode(65 + optIdx);
       return [
-        '<button type="button" class="btn btn-outline-secondary w-100 text-start p-3 rounded-3 mb-2 quiz-opt-btn" data-opt-idx="' + optIdx + '">',
-        '  <span class="fw-bold me-2 text-maroon">' + String.fromCharCode(65 + optIdx) + '.</span> ' + opt,
+        '<button type="button" class="btn btn-outline-secondary w-100 text-start p-3 rounded-3 mb-2 quiz-opt-btn" data-opt-idx="' + optIdx + '" aria-label="Option ' + letter + ': ' + opt.replace(/"/g, '&quot;') + '">',
+        '  <span class="fw-bold me-2 text-maroon">' + letter + '.</span> ' + opt,
         '</button>'
       ].join('');
     }).join('\n');
@@ -224,8 +225,8 @@
       '  <strong>' + (isCorrect ? 'Correct!' : 'Not quite.') + '</strong> ' + (questionObj.explanation || ''),
       '</div>',
       '<div class="text-end">',
-      '  <button type="button" id="btn-next-quiz-q" class="btn btn-gold rounded-pill px-4">',
-      (activeQuiz.currentQuestionIndex + 1 >= activeQuiz.questions.length ? 'See Results' : 'Next Question') + ' <i class="bi bi-arrow-right ms-1"></i>',
+      '  <button type="button" id="btn-next-quiz-q" class="btn btn-gold rounded-pill px-4" aria-label="' + (activeQuiz.currentQuestionIndex + 1 >= activeQuiz.questions.length ? 'See quiz results' : 'Go to next question') + '">',
+      (activeQuiz.currentQuestionIndex + 1 >= activeQuiz.questions.length ? 'See Results' : 'Next Question') + ' <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>',
       '  </button>',
       '</div>'
     ].join('\n');

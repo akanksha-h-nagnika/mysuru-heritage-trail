@@ -5,13 +5,43 @@
 (function () {
   'use strict';
 
-  // Check if WebGL is available
+  // Check if WebGL is available (with optional test override)
   function isWebGLAvailable() {
+    if (typeof window !== 'undefined' && window.__forceNoWebGL) return false;
     try {
       var canvas = document.createElement('canvas');
       return !!(window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl')));
     } catch (e) {
       return false;
+    }
+  }
+
+  function prefersReducedMotion() {
+    return typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  function activateNonWebGLFallback() {
+    if (typeof document !== 'undefined' && document.body) {
+      document.body.classList.add('no-webgl');
+    }
+    var stages = document.querySelectorAll('.place-model-stage');
+    stages.forEach(function (stage) {
+      var pId = stage.getAttribute('data-place-id');
+      var canvas = stage.querySelector('.model-canvas');
+      var shimmer = stage.querySelector('.model-shimmer');
+      var fallback = stage.querySelector('.model-fallback');
+      if (canvas) canvas.style.display = 'none';
+      if (shimmer) shimmer.style.display = 'none';
+      if (fallback) {
+        fallback.style.display = 'flex';
+        var emojiEl = fallback.querySelector('.fallback-emoji');
+        if (emojiEl) emojiEl.textContent = FALLBACK_EMOJIS[pId] || '🏛️';
+      }
+    });
+    if (typeof window.drawRoadPath === 'function') {
+      setTimeout(window.drawRoadPath, 40);
     }
   }
 
@@ -36,6 +66,7 @@
   var clock = null;
   var observer = null;
   var isInitialized = false;
+  var initRetries = 0;
 
   // Global material cache to reuse GPU shaders across models
   var materials = {};
@@ -1331,7 +1362,12 @@
   // --------------------------------------------------------------------------
   function initTrailModels() {
     if (typeof THREE === 'undefined') {
-      setTimeout(initTrailModels, 100);
+      if (initRetries < 15 && !window.__threeLoadFailed) {
+        initRetries++;
+        setTimeout(initTrailModels, 100);
+      } else {
+        activateNonWebGLFallback();
+      }
       return;
     }
 
@@ -1339,19 +1375,7 @@
     if (!stages || !stages.length) return;
 
     if (!isWebGLAvailable()) {
-      stages.forEach(function (stage) {
-        var pId = stage.getAttribute('data-place-id');
-        var canvas = stage.querySelector('.model-canvas');
-        var shimmer = stage.querySelector('.model-shimmer');
-        var fallback = stage.querySelector('.model-fallback');
-        if (canvas) canvas.style.display = 'none';
-        if (shimmer) shimmer.style.display = 'none';
-        if (fallback) {
-          fallback.style.display = 'flex';
-          var emojiEl = fallback.querySelector('.fallback-emoji');
-          if (emojiEl) emojiEl.textContent = FALLBACK_EMOJIS[pId] || '🏛️';
-        }
-      });
+      activateNonWebGLFallback();
       return;
     }
 
@@ -1360,15 +1384,21 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     if (!sharedRenderer) {
-      sharedRenderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance'
-      });
-      sharedRenderer.setPixelRatio(dpr);
-      sharedRenderer.setSize(RENDER_WIDTH, RENDER_HEIGHT, false);
-      sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      sharedRenderer.toneMappingExposure = 1.05;
+      try {
+        sharedRenderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        sharedRenderer.setPixelRatio(dpr);
+        sharedRenderer.setSize(RENDER_WIDTH, RENDER_HEIGHT, false);
+        sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        sharedRenderer.toneMappingExposure = 1.05;
+      } catch (e) {
+        sharedRenderer = null;
+        activateNonWebGLFallback();
+        return;
+      }
     }
 
     clock = new THREE.Clock();
@@ -1521,21 +1551,25 @@
   };
 
   function startModalModel(placeId) {
-    if (typeof THREE === 'undefined') return;
-
     var stage = document.getElementById('modal-model-stage');
     var canvas = document.getElementById('modal-model-canvas');
     var shimmer = document.getElementById('modal-model-shimmer');
     var fallback = document.getElementById('modal-model-fallback');
     if (!stage || !canvas) return;
 
-    if (!isWebGLAvailable()) {
+    if (typeof THREE === 'undefined' || !isWebGLAvailable()) {
       canvas.style.display = 'none';
       if (shimmer) shimmer.style.display = 'none';
       if (fallback) {
         fallback.style.display = 'flex';
         var emojiEl = fallback.querySelector('.fallback-emoji');
         if (emojiEl) emojiEl.textContent = FALLBACK_EMOJIS[placeId] || '🏛️';
+        var nameEl = fallback.querySelector('.fallback-name');
+        if (nameEl) {
+          var placesList = (typeof window !== 'undefined' && Array.isArray(window.places)) ? window.places : [];
+          var found = placesList.find(function (p) { return p.id === placeId; });
+          nameEl.textContent = found ? found.name : 'Heritage Landmark';
+        }
       }
       return;
     }
@@ -1547,14 +1581,21 @@
     if (!ctx) return;
 
     if (!sharedRenderer) {
-      sharedRenderer = new THREE.WebGLRenderer({
-        antialias: true,
-        alpha: true,
-        powerPreference: 'high-performance'
-      });
-      sharedRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
-      sharedRenderer.toneMappingExposure = 1.05;
+      try {
+        sharedRenderer = new THREE.WebGLRenderer({
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        sharedRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+        sharedRenderer.toneMappingExposure = 1.05;
+      } catch (e) {
+        canvas.style.display = 'none';
+        if (shimmer) shimmer.style.display = 'none';
+        if (fallback) fallback.style.display = 'flex';
+        return;
+      }
     }
 
     if (!clock) clock = new THREE.Clock();
@@ -1605,8 +1646,9 @@
     modalState.targetTiltX = 0;
     modalState.targetTiltZ = 0;
 
-    // Hover mouse tilt inside modal stage
+    // Hover mouse tilt inside modal stage (disabled under reduced motion)
     stage.onmousemove = function (e) {
+      if (prefersReducedMotion()) return;
       var rect = stage.getBoundingClientRect();
       var nx = (e.clientX - rect.left) / rect.width - 0.5;
       var ny = (e.clientY - rect.top) / rect.height - 0.5;
@@ -1649,17 +1691,20 @@
     if (!sharedRenderer || !clock) return;
 
     var time = clock.getElapsedTime();
+    var reduced = prefersReducedMotion();
 
     // If modal showcase is open, prioritize smooth 60fps large model rendering
     if (modalState.active && modalState.scene && modalState.camera && modalState.ctx) {
       ensureRendererSize(600, 380);
-      modalState.modelHolder.rotation.y += 0.011;
-      modalState.modelHolder.position.y = Math.sin(time * 2.0) * 0.06;
-      modalState.modelHolder.rotation.x = THREE.MathUtils.lerp(modalState.modelHolder.rotation.x, modalState.targetTiltX, 0.08);
-      modalState.modelHolder.rotation.z = THREE.MathUtils.lerp(modalState.modelHolder.rotation.z, modalState.targetTiltZ, 0.08);
+      if (!reduced) {
+        modalState.modelHolder.rotation.y += 0.011;
+        modalState.modelHolder.position.y = Math.sin(time * 2.0) * 0.06;
+        modalState.modelHolder.rotation.x = THREE.MathUtils.lerp(modalState.modelHolder.rotation.x, modalState.targetTiltX, 0.08);
+        modalState.modelHolder.rotation.z = THREE.MathUtils.lerp(modalState.modelHolder.rotation.z, modalState.targetTiltZ, 0.08);
 
-      if (modalState.model && modalState.model.userData && typeof modalState.model.userData.updateAnimation === 'function') {
-        modalState.model.userData.updateAnimation(time);
+        if (modalState.model && modalState.model.userData && typeof modalState.model.userData.updateAnimation === 'function') {
+          modalState.model.userData.updateAnimation(time);
+        }
       }
 
       sharedRenderer.render(modalState.scene, modalState.camera);
@@ -1676,19 +1721,18 @@
 
       // Render ONLY stops currently visible in viewport
       if (stop.isVisible) {
-        // Slowly rotate on stone plinth
-        stop.modelHolder.rotation.y += 0.01;
+        // Under reduced motion, draw once cleanly without spinning/bobbing
+        if (reduced && stop.isLoaded) return;
 
-        // Float gently
-        stop.modelHolder.position.y = Math.sin(time * 2.2 + stop.index * 0.75) * 0.065;
+        if (!reduced) {
+          stop.modelHolder.rotation.y += 0.01;
+          stop.modelHolder.position.y = Math.sin(time * 2.2 + stop.index * 0.75) * 0.065;
+          stop.modelHolder.rotation.x = THREE.MathUtils.lerp(stop.modelHolder.rotation.x, stop.targetTiltX, 0.08);
+          stop.modelHolder.rotation.z = THREE.MathUtils.lerp(stop.modelHolder.rotation.z, stop.targetTiltZ, 0.08);
 
-        // Mouse hover tilt lerping
-        stop.modelHolder.rotation.x = THREE.MathUtils.lerp(stop.modelHolder.rotation.x, stop.targetTiltX, 0.08);
-        stop.modelHolder.rotation.z = THREE.MathUtils.lerp(stop.modelHolder.rotation.z, stop.targetTiltZ, 0.08);
-
-        // Run custom animated water particles / steam puffs if defined
-        if (stop.model && stop.model.userData && typeof stop.model.userData.updateAnimation === 'function') {
-          stop.model.userData.updateAnimation(time);
+          if (stop.model && stop.model.userData && typeof stop.model.userData.updateAnimation === 'function') {
+            stop.model.userData.updateAnimation(time);
+          }
         }
 
         // Shared renderer draw -> 2D canvas drawImage
@@ -1711,6 +1755,7 @@
   window.initTrailModels = initTrailModels;
   window.startModalModel = startModalModel;
   window.stopModalModel = stopModalModel;
+  window.isWebGLAvailable = isWebGLAvailable;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {

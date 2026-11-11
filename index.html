@@ -105,8 +105,8 @@
       </div>
 
       <div class="hero-actions">
-        <a href="trail.html" class="btn-begin-trail">Begin the Trail</a>
-        <a href="passport.html" class="btn-my-stamps">
+        <a href="trail.html" class="btn-begin-trail" aria-label="Begin exploring Mysuru's Heritage Trail">Begin the Trail</a>
+        <a href="passport.html" class="btn-my-stamps" aria-label="View your collected passport stamps">
           <span>My Stamps</span>
           <span id="stamps-count-badge" class="stamps-badge">0/10</span>
         </a>
@@ -120,13 +120,13 @@
     // 1. Safe localStorage Stamp Counter
     (function initStampBadge() {
       try {
-        const badge = document.getElementById('stamps-count-badge');
+        var badge = document.getElementById('stamps-count-badge');
         if (!badge) return;
 
-        let count = 0;
-        const raw = localStorage.getItem('mysuruStamps');
+        var count = 0;
+        var raw = localStorage.getItem('mysuruStamps');
         if (raw) {
-          const parsed = JSON.parse(raw);
+          var parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) {
             count = parsed.length;
           } else if (typeof parsed === 'object' && parsed !== null) {
@@ -137,41 +137,44 @@
         }
         badge.textContent = count + '/10';
       } catch (err) {
-        console.warn('Unable to retrieve mysuruStamps from localStorage:', err);
-        const badge = document.getElementById('stamps-count-badge');
-        if (badge) badge.textContent = '0/10';
+        var badgeFallback = document.getElementById('stamps-count-badge');
+        if (badgeFallback) badgeFallback.textContent = '0/10';
       }
     })();
 
-    // 2. Safe Photo Crossfade
+    // 2. Safe Photo Crossfade (Paused under prefers-reduced-motion)
     (function initPhotoCrossfade() {
       try {
-        const swapTiles = document.querySelectorAll('.swap-tile');
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+
+        var swapTiles = document.querySelectorAll('.swap-tile');
         if (!swapTiles || !swapTiles.length) return;
 
         setInterval(function() {
           try {
             swapTiles.forEach(function(tile) {
-              const images = tile.querySelectorAll('.tile-img');
+              var images = tile.querySelectorAll('.tile-img');
               if (!images || images.length < 2) return;
 
-              let currentIndex = -1;
+              var currentIndex = -1;
               images.forEach(function(img, idx) {
                 if (img.classList.contains('active')) currentIndex = idx;
               });
 
               if (currentIndex !== -1) {
                 images[currentIndex].classList.remove('active');
-                const nextIndex = (currentIndex + 1) % images.length;
+                var nextIndex = (currentIndex + 1) % images.length;
                 images[nextIndex].classList.add('active');
               }
             });
           } catch (e) {
-            console.warn('Photo swap interval tick error:', e);
+            // Silent catch
           }
         }, 6000);
       } catch (err) {
-        console.warn('Photo crossfade initialization error:', err);
+        // Silent catch
       }
     })();
   </script>
