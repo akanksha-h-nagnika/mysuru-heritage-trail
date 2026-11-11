@@ -106,18 +106,33 @@
     var col = createEl('div', 'col-12 col-md-6 col-lg-4 d-flex');
 
     var card = createEl('article', 'eatery-card w-100 d-flex flex-column');
+    card.setAttribute('data-eatery-id', eatery.id);
     card.style.setProperty('--eatery-delay', (Math.min(index, 4) * 20) + 'ms');
 
     var media = createEl('div', 'eatery-media');
     media.appendChild(createEl('span', 'eatery-category-badge', eatery.category));
 
     if (eatery && eatery.image) {
+      var bgImg = null;
+      if (eatery.id === 'mysore-mylari') {
+        bgImg = createEl('img', 'eatery-card-bg');
+        bgImg.src = eatery.image;
+        bgImg.alt = '';
+        bgImg.loading = 'lazy';
+        bgImg.decoding = 'async';
+        bgImg.setAttribute('aria-hidden', 'true');
+        media.appendChild(bgImg);
+      }
+
       var img = createEl('img', 'eatery-card-img');
       img.src = eatery.image;
       img.alt = getAltText(eatery);
       img.loading = 'lazy';
       img.decoding = 'async';
       img.addEventListener('error', function () {
+        if (bgImg && bgImg.parentNode === media) {
+          media.removeChild(bgImg);
+        }
         if (img.parentNode === media) {
           media.replaceChild(createFallbackMedia(eatery), img);
         }

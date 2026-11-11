@@ -1580,7 +1580,7 @@ body.passport-page {
     rgba(244, 201, 93, 0.16) 88%,
     rgba(255, 251, 240, 0.55) 100%
   );
-  z-index: 1;
+  z-index: 2;
 }
 
 .eatery-card-img {
@@ -1593,6 +1593,28 @@ body.passport-page {
 
 .eatery-card:hover .eatery-card-img {
   transform: scale(1.06);
+}
+
+.eatery-card[data-eatery-id="mysore-mylari"] .eatery-card-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(20px);
+  transform: scale(1.2);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.eatery-card[data-eatery-id="mysore-mylari"] .eatery-card-img {
+  position: relative;
+  z-index: 1;
+  object-fit: contain;
+}
+
+.eatery-card[data-eatery-id="mysore-mylari"]:hover .eatery-card-img {
+  transform: scale(1.03);
 }
 
 .eatery-media-fallback {
@@ -1617,7 +1639,7 @@ body.passport-page {
   position: absolute;
   top: 0.85rem;
   left: 0.85rem;
-  z-index: 2;
+  z-index: 3;
   display: inline-block;
   font-size: 0.72rem;
   font-weight: 600;
@@ -1699,6 +1721,7 @@ body.passport-page {
   .eatery-card,
   .eatery-card-img,
   .eatery-card:hover .eatery-card-img,
+  .eatery-card[data-eatery-id="mysore-mylari"]:hover .eatery-card-img,
   .filter-chip,
   .eatery-maps-btn {
     animation: none !important;
