@@ -8,7 +8,9 @@
     placeId: null,
     currentQuestionIndex: 0,
     score: 0,
-    questions: []
+    questions: [],
+    pendingCelebrationResult: null,
+    autoTimer: null
   };
 
   function getPlacesList() {
@@ -21,42 +23,75 @@
     return [];
   }
 
-  function awardQuizStamp(placeId) {
+  function safeAwardStamp(placeId) {
+    if (typeof window.awardStamp === 'function') {
+      return window.awardStamp(placeId);
+    }
+
+    // Standalone fallback if loaded outside trail.html
+    var dateStr = '';
     try {
+      dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       var raw = localStorage.getItem('mysuruStamps');
-      var data = {};
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          parsed.forEach(function (id) { data[id] = true; });
-        } else if (typeof parsed === 'object' && parsed !== null) {
-          data = Object.assign({}, parsed);
-        }
+      var data = raw ? JSON.parse(raw) : {};
+      if (typeof data !== 'object' || data === null || Array.isArray(data)) data = {};
+
+      if (data[placeId]) {
+        return { awarded: false, alreadyStamped: true, date: data[placeId], total: Object.keys(data).length, allComplete: false };
       }
 
-      data[placeId] = true;
+      data[placeId] = dateStr;
       localStorage.setItem('mysuruStamps', JSON.stringify(data));
-
-      // Notify trail controller to re-render progress & visited badges
-      if (typeof window.renderTrail === 'function') {
-        window.renderTrail();
-      }
+      var count = Object.keys(data).filter(function (k) { return Boolean(data[k]); }).length;
+      var total = getPlacesList().length || 10;
+      return { awarded: true, alreadyStamped: false, date: dateStr, total: count, allComplete: count >= total };
     } catch (e) {
-      console.error('Error saving stamp from quiz:', e);
+      return { awarded: false, alreadyStamped: false, date: dateStr, total: 0, allComplete: false };
+    }
+  }
+
+  function triggerPendingCelebration() {
+    if (activeQuiz.autoTimer) {
+      clearTimeout(activeQuiz.autoTimer);
+      activeQuiz.autoTimer = null;
+    }
+
+    var res = activeQuiz.pendingCelebrationResult;
+    var pId = activeQuiz.placeId;
+    activeQuiz.pendingCelebrationResult = null;
+
+    if (!res || !res.awarded || !pId) return;
+
+    var modalEl = document.getElementById('quizModal');
+    var modalInst = (modalEl && window.bootstrap) ? bootstrap.Modal.getInstance(modalEl) : null;
+
+    if (modalInst && modalEl.classList.contains('show')) {
+      modalEl.addEventListener('hidden.bs.modal', function onHidden() {
+        if (typeof window.celebrateStamp === 'function') {
+          window.celebrateStamp(pId, res);
+        }
+      }, { once: true });
+      modalInst.hide();
+    } else if (typeof window.celebrateStamp === 'function') {
+      window.celebrateStamp(pId, res);
     }
   }
 
   function openPlaceQuiz(placeId) {
     var list = getPlacesList();
     var place = list.find(function (p) { return p.id === placeId; });
-    if (!place || !place.quiz || !place.quiz.length) {
-      return;
+    if (!place || !place.quiz || !place.quiz.length) return;
+
+    if (activeQuiz.autoTimer) {
+      clearTimeout(activeQuiz.autoTimer);
+      activeQuiz.autoTimer = null;
     }
 
     activeQuiz.placeId = place.id;
     activeQuiz.currentQuestionIndex = 0;
     activeQuiz.score = 0;
     activeQuiz.questions = place.quiz;
+    activeQuiz.pendingCelebrationResult = null;
 
     var modalEl = document.getElementById('quizModal');
     if (!modalEl) return;
@@ -83,8 +118,16 @@
 
     if (qIndex >= totalQ) {
       var passed = (activeQuiz.score >= 2);
-      if (passed) {
-        awardQuizStamp(activeQuiz.placeId);
+      var stampResult = passed ? safeAwardStamp(activeQuiz.placeId) : null;
+      var statusBadgeHtml = '';
+
+      if (!passed) {
+        statusBadgeHtml = '<div class="alert alert-warning d-inline-block px-4 py-2 rounded-pill">Score at least 2/' + totalQ + ' to earn this stamp. Explore the landmark details and try again!</div>';
+      } else if (stampResult && stampResult.alreadyStamped) {
+        statusBadgeHtml = '<div class="alert alert-info d-inline-block px-4 py-2 rounded-pill"><i class="bi bi-patch-check-fill me-1"></i> Already Stamped on ' + stampResult.date + ' (No duplicate awarded)</div>';
+      } else if (stampResult && stampResult.awarded) {
+        statusBadgeHtml = '<div class="alert alert-success d-inline-block px-4 py-2 rounded-pill shadow-sm"><i class="bi bi-patch-check-fill me-1"></i> Stamp Earned! (' + stampResult.date + ')</div>';
+        activeQuiz.pendingCelebrationResult = stampResult;
       }
 
       container.innerHTML = [
@@ -92,13 +135,13 @@
         '  <div class="mb-3 fs-1">' + (passed ? '🏆' : '📚') + '</div>',
         '  <h4 class="text-maroon fw-bold mb-2">' + (passed ? 'Congratulations, Heritage Explorer!' : 'Nice Attempt!') + '</h4>',
         '  <p class="text-muted mb-3">You answered <strong>' + activeQuiz.score + ' out of ' + totalQ + '</strong> questions correctly.</p>',
-        '  ' + (passed
-          ? '<div class="alert alert-success d-inline-block px-4 py-2 rounded-pill shadow-sm"><i class="bi bi-patch-check-fill me-1"></i> Official Passport Stamp Earned!</div>'
-          : '<div class="alert alert-warning d-inline-block px-4 py-2 rounded-pill">Score at least 2/' + totalQ + ' to earn this stamp. Explore the landmark details and try again!</div>'
-        ),
+        '  ' + statusBadgeHtml,
         '  <div class="mt-4 d-flex justify-content-center gap-2">',
         (!passed ? '<button type="button" id="btn-retry-quiz" class="btn btn-gold rounded-pill px-4">Try Again</button>' : ''),
-        '    <button type="button" class="btn btn-outline-maroon rounded-pill px-4" data-bs-dismiss="modal">Continue Trail</button>',
+        (passed && stampResult && stampResult.awarded
+          ? '<button type="button" id="btn-claim-stamp" class="btn btn-gold rounded-pill px-4 fw-bold"><i class="bi bi-patch-check-fill me-1"></i> Stamp My Trail!</button>'
+          : '<button type="button" class="btn btn-outline-maroon rounded-pill px-4" data-bs-dismiss="modal">Continue Trail</button>'
+        ),
         '  </div>',
         '</div>'
       ].join('\n');
@@ -110,6 +153,16 @@
           activeQuiz.score = 0;
           renderQuizQuestion();
         });
+      }
+
+      var claimBtn = document.getElementById('btn-claim-stamp');
+      if (claimBtn) {
+        claimBtn.addEventListener('click', triggerPendingCelebration);
+      }
+
+      // Automatically proceed into the ink-stamp celebration after a short beat on pass
+      if (passed && stampResult && stampResult.awarded) {
+        activeQuiz.autoTimer = setTimeout(triggerPendingCelebration, 900);
       }
       return;
     }
@@ -187,7 +240,14 @@
   }
 
   function initQuiz() {
-    // Ready for triggers via window.openPlaceQuiz
+    var modalEl = document.getElementById('quizModal');
+    if (modalEl) {
+      modalEl.addEventListener('hidden.bs.modal', function () {
+        if (activeQuiz.pendingCelebrationResult) {
+          triggerPendingCelebration();
+        }
+      });
+    }
   }
 
   window.initQuiz = initQuiz;

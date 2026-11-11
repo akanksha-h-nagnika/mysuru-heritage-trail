@@ -1,10 +1,9 @@
-// Mysuru's Heritage Trail - Vertically Scrolling Milestone Trail Controller
+// Mysuru's Heritage Trail - Vertically Scrolling Milestone Trail & Celebration Controller
 // Classic script for seamless execution via file:// and HTTP servers
 
 (function () {
   'use strict';
 
-  // Fallback places array if js/data.js hasn't finished loading yet
   function getPlacesData() {
     if (typeof window !== 'undefined' && Array.isArray(window.places)) {
       return window.places;
@@ -15,74 +14,108 @@
     return [];
   }
 
-  // Retrieve set of stamped place IDs from localStorage
-  function getStampedPlaceIds() {
+  function formatStampDate(dateObj) {
+    try {
+      var d = dateObj || new Date();
+      return d.toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    } catch (e) {
+      return 'Visited';
+    }
+  }
+
+  function prefersReducedMotion() {
+    return typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
+
+  // Canonical localStorage helper for "mysuruStamps": { placeId: "Nov 11, 2026" }
+  function getStampsMap() {
+    var result = {};
     try {
       var raw = localStorage.getItem('mysuruStamps');
-      if (!raw) return new Set();
+      if (!raw) return result;
       var parsed = JSON.parse(raw);
+
       if (Array.isArray(parsed)) {
-        return new Set(parsed);
+        var fallbackDate = formatStampDate(new Date());
+        parsed.forEach(function (id) {
+          if (typeof id === 'string' && id) {
+            result[id] = fallbackDate;
+          }
+        });
       } else if (typeof parsed === 'object' && parsed !== null) {
-        return new Set(Object.keys(parsed).filter(function (k) { return Boolean(parsed[k]); }));
+        Object.keys(parsed).forEach(function (k) {
+          var val = parsed[k];
+          if (typeof val === 'string' && val.trim() !== '') {
+            result[k] = val;
+          } else if (val === true) {
+            result[k] = formatStampDate(new Date());
+          }
+        });
       }
-      return new Set();
     } catch (e) {
-      console.warn('Could not parse mysuruStamps from localStorage:', e);
-      return new Set();
+      // Safe silent fallback for restricted file:// environments
     }
+    return result;
   }
 
-  // Toggle stamp for a place
-  function togglePlaceStamp(placeId) {
+  // Award a stamp without duplicating existing stamps
+  function awardStamp(placeId) {
+    var placesList = getPlacesData();
+    var stamps = getStampsMap();
+
+    if (stamps[placeId]) {
+      var existingCount = placesList.filter(function (p) { return Boolean(stamps[p.id]); }).length;
+      return {
+        awarded: false,
+        alreadyStamped: true,
+        date: stamps[placeId],
+        total: existingCount,
+        allComplete: existingCount >= placesList.length && placesList.length > 0
+      };
+    }
+
+    var dateCollected = formatStampDate(new Date());
+    stamps[placeId] = dateCollected;
+
     try {
-      var raw = localStorage.getItem('mysuruStamps');
-      var data = {};
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          parsed.forEach(function (id) { data[id] = true; });
-        } else if (typeof parsed === 'object' && parsed !== null) {
-          data = Object.assign({}, parsed);
-        }
-      }
-
-      if (data[placeId]) {
-        delete data[placeId];
-      } else {
-        data[placeId] = true;
-      }
-
-      localStorage.setItem('mysuruStamps', JSON.stringify(data));
-      renderTrail();
+      localStorage.setItem('mysuruStamps', JSON.stringify(stamps));
     } catch (e) {
-      console.error('Error toggling stamp:', e);
+      // Handle storage quota or privacy block gracefully
     }
+
+    var stampedCount = placesList.filter(function (p) { return Boolean(stamps[p.id]); }).length;
+    return {
+      awarded: true,
+      alreadyStamped: false,
+      date: dateCollected,
+      total: stampedCount,
+      allComplete: stampedCount >= placesList.length && placesList.length > 0
+    };
   }
 
-  // Award a stamp (mark as completed)
-  function awardPlaceStamp(placeId) {
-    try {
-      var raw = localStorage.getItem('mysuruStamps');
-      var data = {};
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) {
-          parsed.forEach(function (id) { data[id] = true; });
-        } else if (typeof parsed === 'object' && parsed !== null) {
-          data = Object.assign({}, parsed);
-        }
-      }
-
-      data[placeId] = true;
-      localStorage.setItem('mysuruStamps', JSON.stringify(data));
-      renderTrail();
-    } catch (e) {
-      console.error('Error awarding stamp:', e);
-    }
+  // Build Circular Maroon Ink Stamp HTML
+  function createInkStampHtml(placeName, stampDate, isSlamming) {
+    return [
+      '<div class="ink-stamp-seal ' + (isSlamming ? 'is-slamming' : 'is-settled') + '" aria-hidden="true">',
+      '  <div class="ink-stamp-outer">',
+      '    <div class="ink-stamp-inner">',
+      '      <span class="ink-stamp-top">★ MYSURU TRAIL ★</span>',
+      '      <span class="ink-stamp-place">' + placeName + '</span>',
+      '      <span class="ink-stamp-date">' + stampDate + '</span>',
+      '      <span class="ink-stamp-bottom">HERITAGE VERIFIED</span>',
+      '    </div>',
+      '  </div>',
+      '</div>'
+    ].join('\n');
   }
 
-  // Build the 280px tall 3D model container with shimmer & fallback
+  // Build the 280px tall 3D model stage container with shimmer & fallback
   function createModelPlaceholderHtml(place, index) {
     return [
       '<div class="model-placeholder-box place-model-stage" data-place-id="' + place.id + '" data-place-index="' + index + '" aria-label="3D Heritage Model: ' + place.name + '">',
@@ -97,11 +130,19 @@
     ].join('\n');
   }
 
-  // Build the Description Card
-  function createDescCardHtml(place, index, isStamped) {
-    var stopNum = String(index + 1).padStart(2, '0');
+  // Build Status Label Pill HTML
+  function buildStatusPillHtml(stampDate) {
+    if (stampDate) {
+      return '<span class="badge stamp-pill-status badge-stamped-date px-2 py-1"><i class="bi bi-patch-check-fill me-1"></i> Stamped on ' + stampDate + '</span>';
+    }
+    return '<span class="badge bg-secondary-subtle text-secondary px-2 py-1 stamp-pill-status"><i class="bi bi-circle me-1"></i> Unexplored</span>';
+  }
 
-    // Extract a concise 2-3 line description snippet
+  // Build the Description Card
+  function createDescCardHtml(place, index, stampDate) {
+    var stopNum = String(index + 1).padStart(2, '0');
+    var isStamped = Boolean(stampDate);
+
     var shortDesc = place.description || '';
     if (shortDesc.length > 210) {
       var trimmed = shortDesc.substring(0, 205);
@@ -110,14 +151,12 @@
 
     return [
       '<div class="card trail-desc-card shadow-sm p-4 ' + (isStamped ? 'card-stamped' : '') + '">',
-      '  <div class="d-flex align-items-center justify-content-between mb-2">',
+      (isStamped ? createInkStampHtml(place.name, stampDate, false) : ''),
+      '  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">',
       '    <span class="badge bg-cream-subtle text-maroon fw-bold px-3 py-1 stop-counter-pill">',
       '      STOP #' + stopNum,
       '    </span>',
-      '    ' + (isStamped
-        ? '<span class="badge bg-success text-white px-2 py-1 stamp-pill-status"><i class="bi bi-check-circle-fill me-1"></i> Stamped</span>'
-        : '<span class="badge bg-secondary-subtle text-secondary px-2 py-1 stamp-pill-status"><i class="bi bi-circle me-1"></i> Unexplored</span>'
-      ),
+      '    ' + buildStatusPillHtml(stampDate),
       '  </div>',
       '  <h3 class="place-name mb-1">' + place.name + '</h3>',
       '  <p class="place-tagline text-muted small mb-2 fst-italic">' + place.shortTagline + '</p>',
@@ -134,7 +173,7 @@
     ].join('\n');
   }
 
-  // Render the 10 Milestone Stops
+  // Initial Full Render of the 10 Milestone Stops
   function renderTrail() {
     var container = document.getElementById('trail-stops-wrapper');
     if (!container) return;
@@ -142,35 +181,33 @@
     var placesList = getPlacesData();
     if (!placesList || !placesList.length) return;
 
-    var stampedSet = getStampedPlaceIds();
-    var stampedCount = placesList.filter(function (p) { return stampedSet.has(p.id); }).length;
+    var stampsMap = getStampsMap();
+    var stampedCount = placesList.filter(function (p) { return Boolean(stampsMap[p.id]); }).length;
     var totalCount = placesList.length;
 
-    // Update Header progress card & Navbar badge
     updateProgressUI(stampedCount, totalCount);
 
     var htmlBuffer = [];
 
     placesList.forEach(function (place, index) {
       var isEven = (index % 2 === 0);
-      var isStamped = stampedSet.has(place.id);
+      var stampDate = stampsMap[place.id] || null;
+      var isStamped = Boolean(stampDate);
       var stopNum = index + 1;
 
       var modelHtml = createModelPlaceholderHtml(place, index);
-      var cardHtml = createDescCardHtml(place, index, isStamped);
+      var cardHtml = createDescCardHtml(place, index, stampDate);
 
-      // Even stops (1, 3, 5, 7, 9): Left = Model, Right = Card
-      // Odd stops (2, 4, 6, 8, 10): Left = Card, Right = Model
       var leftContent = isEven ? modelHtml : cardHtml;
       var rightContent = isEven ? cardHtml : modelHtml;
 
       var rowHtml = [
-        '<div id="stop-' + place.id + '" class="trail-stop-row ' + (isEven ? 'stop-even' : 'stop-odd') + '" data-stop-index="' + index + '">',
+        '<div id="stop-' + place.id + '" class="trail-stop-row ' + (isEven ? 'stop-even' : 'stop-odd') + '" data-stop-index="' + index + '" data-place-id="' + place.id + '">',
         '  <!-- Round Numbered Milestone Marker Sitting on Road -->',
         '  <div class="stop-milestone-wrapper">',
-        '    <div class="milestone-marker ' + (isStamped ? 'is-stamped' : '') + '" data-place-id="' + place.id + '" title="' + place.name + ' (Click to toggle stamp)">',
+        '    <div class="milestone-marker ' + (isStamped ? 'is-stamped' : '') + '" data-place-id="' + place.id + '" title="' + place.name + '">',
         '      <span class="milestone-num">' + stopNum + '</span>',
-        '      ' + (isStamped ? '<span class="milestone-check"><i class="bi bi-check-lg"></i></span>' : ''),
+        '      ' + (isStamped ? '<span class="milestone-check" title="Stamped on ' + stampDate + '"><i class="bi bi-check-lg"></i></span>' : ''),
         '    </div>',
         '  </div>',
         '  <!-- Left Side Content -->',
@@ -189,20 +226,16 @@
 
     container.innerHTML = htmlBuffer.join('\n');
 
-    // Initialize 3D models in model stages
     if (typeof window !== 'undefined' && typeof window.initTrailModels === 'function') {
       window.initTrailModels();
     }
 
-    // Attach button event listeners
     bindCardEvents(container);
 
-    // Run synchronously immediately so initial viewport stops are visible without flash
     initScrollAnimations();
     drawRoadPath();
     updateRoadProgress();
 
-    // Recalculate SVG road once fonts/CSS settle
     setTimeout(function () {
       drawRoadPath();
       initScrollAnimations();
@@ -210,9 +243,211 @@
     }, 60);
   }
 
+  // Update an individual stop's UI in-place (keeps 3D WebGL model canvas intact!)
+  function updateStopStampedUI(placeId, stampDate, animateSlam) {
+    var placesList = getPlacesData();
+    var place = placesList.find(function (p) { return p.id === placeId; });
+    if (!place) return;
+
+    var row = document.getElementById('stop-' + placeId);
+    if (!row) return;
+
+    // 1. Milestone green checkmark badge
+    var marker = row.querySelector('.milestone-marker');
+    if (marker) {
+      marker.classList.add('is-stamped');
+      if (!marker.querySelector('.milestone-check')) {
+        var checkSpan = document.createElement('span');
+        checkSpan.className = 'milestone-check';
+        checkSpan.title = 'Stamped on ' + stampDate;
+        checkSpan.innerHTML = '<i class="bi bi-check-lg"></i>';
+        marker.appendChild(checkSpan);
+      }
+    }
+
+    // 2. Card soft gold tint & label update
+    var card = row.querySelector('.trail-desc-card');
+    if (card) {
+      card.classList.add('card-stamped');
+
+      var statusBadge = card.querySelector('.stamp-pill-status');
+      if (statusBadge) {
+        statusBadge.outerHTML = buildStatusPillHtml(stampDate);
+      }
+
+      // Remove existing stamp seal if any
+      var oldSeal = card.querySelector('.ink-stamp-seal');
+      if (oldSeal) oldSeal.remove();
+
+      // Append fresh circular maroon ink stamp
+      var temp = document.createElement('div');
+      temp.innerHTML = createInkStampHtml(place.name, stampDate, Boolean(animateSlam));
+      var newSeal = temp.firstElementChild;
+      card.appendChild(newSeal);
+
+      // Settle stamp neatly to corner impression after slam animation plays
+      if (animateSlam && newSeal) {
+        setTimeout(function () {
+          if (newSeal && document.body.contains(newSeal)) {
+            newSeal.classList.remove('is-slamming');
+            newSeal.classList.add('is-settled');
+          }
+        }, 2200);
+      }
+    }
+
+    // 3. Refresh progress card, navbar badge & road fill
+    var stampsMap = getStampsMap();
+    var stampedCount = placesList.filter(function (p) { return Boolean(stampsMap[p.id]); }).length;
+    updateProgressUI(stampedCount, placesList.length);
+    updateRoadProgress();
+  }
+
+  // Golden Confetti Particle Burst (respects prefers-reduced-motion)
+  function launchGoldenConfetti(originEl) {
+    if (prefersReducedMotion()) return;
+
+    var canvas = document.createElement('canvas');
+    canvas.style.position = 'fixed';
+    canvas.style.inset = '0';
+    canvas.style.width = '100vw';
+    canvas.style.height = '100vh';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.zIndex = '99999';
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    document.body.appendChild(canvas);
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) {
+      canvas.remove();
+      return;
+    }
+
+    var startX = canvas.width / 2;
+    var startY = canvas.height * 0.45;
+    if (originEl) {
+      var rect = originEl.getBoundingClientRect();
+      startX = rect.left + (rect.width / 2);
+      startY = rect.top + (rect.height / 2);
+    }
+
+    var colors = ['#F4C95D', '#FFD768', '#E5A93B', '#7B2D26', '#FFF8E1', '#D4AF37'];
+    var particles = [];
+    for (var i = 0; i < 65; i++) {
+      var angle = Math.random() * Math.PI * 2;
+      var speed = 4 + Math.random() * 9;
+      particles.push({
+        x: startX,
+        y: startY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 4,
+        w: 7 + Math.random() * 6,
+        h: 4 + Math.random() * 5,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 14,
+        color: colors[i % colors.length],
+        alpha: 1
+      });
+    }
+
+    var startTime = performance.now();
+    var duration = 2400;
+
+    function tick(now) {
+      var elapsed = now - startTime;
+      if (elapsed >= duration) {
+        canvas.remove();
+        return;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28;
+        p.vx *= 0.985;
+        p.rot += p.vRot;
+
+        if (elapsed > duration - 600) {
+          p.alpha = Math.max(0, (duration - elapsed) / 600);
+        }
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  // Show Trail Complete Modal Celebration when all 10 are stamped
+  function showTrailCompleteCelebration() {
+    var modalEl = document.getElementById('trailCompleteModal');
+    if (modalEl && window.bootstrap && window.bootstrap.Modal) {
+      var modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+      modalInstance.show();
+    }
+    launchGoldenConfetti(null);
+  }
+
+  // Stamp Slam Celebration Sequence
+  function celebrateStamp(placeId, result) {
+    if (!result || !result.awarded) return;
+
+    var reduced = prefersReducedMotion();
+    var row = document.getElementById('stop-' + placeId);
+    var card = row ? row.querySelector('.trail-desc-card') : null;
+
+    if (row) {
+      row.classList.add('is-revealed');
+      row.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        block: 'center'
+      });
+    }
+
+    // Play slam-down ink stamp, card gold tint & update UI counters
+    updateStopStampedUI(placeId, result.date, true);
+
+    // Small screen shake & golden confetti burst at impact (skipped when reduced motion preferred)
+    if (!reduced) {
+      setTimeout(function () {
+        var mainEl = document.querySelector('.trail-main');
+        if (mainEl) {
+          mainEl.classList.remove('screen-shake');
+          void mainEl.offsetWidth; // trigger reflow
+          mainEl.classList.add('screen-shake');
+          setTimeout(function () {
+            mainEl.classList.remove('screen-shake');
+          }, 480);
+        }
+
+        launchGoldenConfetti(card || row);
+      }, 220);
+    }
+
+    // Sync gold fill on the road after smooth scroll settles
+    setTimeout(updateRoadProgress, reduced ? 30 : 480);
+
+    // If all 10 stops are stamped, launch Trail Complete celebration!
+    if (result.allComplete) {
+      setTimeout(function () {
+        showTrailCompleteCelebration();
+      }, reduced ? 200 : 1550);
+    }
+  }
+
   // Bind interactive card and milestone actions
   function bindCardEvents(container) {
-    // 1. Explore button -> Details Modal
     container.querySelectorAll('.btn-explore').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         var placeId = e.currentTarget.getAttribute('data-place-id');
@@ -220,7 +455,6 @@
       });
     });
 
-    // 2. Click on 3D model stage -> Details Modal
     container.querySelectorAll('.place-model-stage').forEach(function (stage) {
       stage.addEventListener('click', function (e) {
         var placeId = e.currentTarget.getAttribute('data-place-id');
@@ -228,7 +462,6 @@
       });
     });
 
-    // 3. Take the Quiz button -> Quiz Module (js/quiz.js)
     container.querySelectorAll('.btn-quiz').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         var placeId = e.currentTarget.getAttribute('data-place-id');
@@ -238,18 +471,17 @@
       });
     });
 
-    // 4. Click milestone marker -> Direct toggle / fast feedback
     container.querySelectorAll('.milestone-marker').forEach(function (marker) {
       marker.addEventListener('click', function (e) {
         var placeId = e.currentTarget.getAttribute('data-place-id');
-        if (placeId) togglePlaceStamp(placeId);
+        if (placeId) openPlaceDetails(placeId);
       });
     });
   }
 
-  // Update Progress Header and Navbar
+  // Update Progress Header and Navbar Badge
   function updateProgressUI(stampedCount, totalCount) {
-    var percent = Math.round((stampedCount / totalCount) * 100);
+    var percent = totalCount > 0 ? Math.round((stampedCount / totalCount) * 100) : 0;
 
     var navBadge = document.getElementById('nav-stamps-badge');
     if (navBadge) {
@@ -283,7 +515,6 @@
     var wrapperRect = wrapper.getBoundingClientRect();
     var isMobile = (window.innerWidth < 768);
 
-    // Sync SVG width and height to container
     svg.setAttribute('width', wrapperRect.width);
     svg.setAttribute('height', wrapperRect.height);
 
@@ -300,14 +531,11 @@
     var d = '';
 
     if (isMobile) {
-      // On mobile: Road moves to the left edge as a single continuous line
       var roadX = points[0].x;
       var startY = Math.max(0, points[0].y - 50);
       var endY = points[points.length - 1].y + 50;
-
       d = 'M ' + roadX + ' ' + startY + ' L ' + roadX + ' ' + endY;
     } else {
-      // On desktop: Winding road down the center as an S-curve, connecting all 10 markers
       var first = points[0];
       var last = points[points.length - 1];
 
@@ -317,8 +545,6 @@
         var prev = points[i - 1];
         var curr = points[i];
         var dy = curr.y - prev.y;
-
-        // Alternating S-curve swing
         var swing = (i % 2 === 1) ? 58 : -58;
 
         var cp1x = prev.x + swing;
@@ -332,13 +558,11 @@
       d += ' L ' + last.x + ' ' + (last.y + 65);
     }
 
-    // Apply geometry to all road layers
     if (pathEdge) pathEdge.setAttribute('d', d);
     if (pathAsphalt) pathAsphalt.setAttribute('d', d);
     if (pathGoldFill) pathGoldFill.setAttribute('d', d);
     if (pathDashedCenter) pathDashedCenter.setAttribute('d', d);
 
-    // Initialize stroke-dashoffset on the gold fill path
     if (pathGoldFill) {
       var len = pathGoldFill.getTotalLength();
       if (len && !isNaN(len)) {
@@ -363,7 +587,6 @@
     var lastRect = lastRow.getBoundingClientRect();
     var windowHeight = window.innerHeight;
 
-    // Viewport trigger line (center of screen)
     var triggerY = windowHeight * 0.52;
     var startY = firstRect.top + (firstRect.height / 2);
     var endY = lastRect.top + (lastRect.height / 2);
@@ -379,8 +602,6 @@
     }
 
     progress = Math.max(0, Math.min(1, progress));
-
-    // stroke-dashoffset: totalLength when progress=0, 0 when progress=1
     var offset = totalLength * (1 - progress);
     goldPath.style.strokeDashoffset = offset;
   }
@@ -390,7 +611,6 @@
     var rows = document.querySelectorAll('.trail-stop-row');
     if (!rows.length) return;
 
-    // Immediately reveal any rows already visible in viewport on initial render
     var winH = window.innerHeight || document.documentElement.clientHeight;
     rows.forEach(function (row) {
       var rect = row.getBoundingClientRect();
@@ -418,7 +638,6 @@
     rows.forEach(function (row) { observer.observe(row); });
   }
 
-  // Render helper for Google review stars
   function buildStarIconsHtml(rating) {
     var r = Math.round(Number(rating) || 0);
     var html = '';
@@ -443,16 +662,17 @@
 
     var stopIndex = placesList.indexOf(place);
     var stopNum = String(stopIndex + 1).padStart(2, '0');
-    var stampedSet = getStampedPlaceIds();
-    var isStamped = stampedSet.has(place.id);
+    var stampsMap = getStampsMap();
+    var stampDate = stampsMap[place.id] || null;
+    var isStamped = Boolean(stampDate);
 
-    // Populate modal header & badges
     var badgeEl = document.getElementById('modal-stop-badge');
     if (badgeEl) badgeEl.textContent = 'STOP #' + stopNum;
 
     var visitedBadge = document.getElementById('modal-visited-badge');
     if (visitedBadge) {
       visitedBadge.style.display = isStamped ? 'inline-flex' : 'none';
+      visitedBadge.title = isStamped ? ('Stamped on ' + stampDate) : '';
     }
 
     var titleEl = document.getElementById('modal-place-title');
@@ -464,7 +684,6 @@
     var descEl = document.getElementById('modal-place-description');
     if (descEl) descEl.textContent = place.description;
 
-    // Populate 3 Facts
     var factsListEl = document.getElementById('modal-place-facts');
     if (factsListEl) {
       factsListEl.innerHTML = (place.facts || []).map(function (f) {
@@ -472,7 +691,6 @@
       }).join('');
     }
 
-    // Populate Visiting Tips
     var tipsEl = document.getElementById('modal-place-tips');
     if (tipsEl) {
       tipsEl.innerHTML = (place.visitingTips || []).map(function (tip) {
@@ -480,7 +698,6 @@
       }).join('');
     }
 
-    // Populate Google Reviews Section (Strictly authentic data, never fabricated)
     var reviewsAvgEl = document.getElementById('modal-reviews-avg');
     var reviewsContainer = document.getElementById('modal-reviews-container');
     var reviewsList = Array.isArray(place.reviews) ? place.reviews : [];
@@ -524,19 +741,16 @@
       }
     }
 
-    // Google Maps Link
     var mapsLink = document.getElementById('modal-maps-link');
     if (mapsLink) {
       mapsLink.href = place.mapsUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + ' Mysuru'));
     }
 
-    // Modal "Take the Quiz" Button
     var quizBtn = document.getElementById('modal-take-quiz-btn');
     if (quizBtn) {
       quizBtn.setAttribute('data-place-id', place.id);
     }
 
-    // Launch modal & large rotating 3D model
     if (window.bootstrap && window.bootstrap.Modal) {
       var modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
       modalInstance.show();
@@ -547,7 +761,6 @@
     }
   }
 
-  // Setup modal button and lifecycle handlers
   function setupModalHandlers() {
     var modalEl = document.getElementById('placeDetailsModal');
     if (modalEl) {
@@ -581,12 +794,6 @@
     }
   }
 
-  // Expose renderTrail globally so js/quiz.js can refresh UI after stamp earned
-  if (typeof window !== 'undefined') {
-    window.renderTrail = renderTrail;
-  }
-
-  // Debounce helper
   function debounce(fn, wait) {
     var timer;
     return function () {
@@ -596,12 +803,21 @@
     };
   }
 
-  // Initialize on DOM Ready
+  // Expose public trail API for classic scripts (quiz.js, passport.js, tests)
+  if (typeof window !== 'undefined') {
+    window.getStampsMap = getStampsMap;
+    window.formatStampDate = formatStampDate;
+    window.awardStamp = awardStamp;
+    window.renderTrail = renderTrail;
+    window.celebrateStamp = celebrateStamp;
+    window.updateRoadProgress = updateRoadProgress;
+    window.openPlaceDetails = openPlaceDetails;
+  }
+
   function init() {
     renderTrail();
     setupModalHandlers();
 
-    // Scroll listener for road progress animation
     var ticking = false;
     window.addEventListener('scroll', function () {
       if (!ticking) {
@@ -613,7 +829,6 @@
       }
     }, { passive: true });
 
-    // Window resize
     window.addEventListener('resize', debounce(function () {
       drawRoadPath();
       updateRoadProgress();

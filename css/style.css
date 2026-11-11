@@ -743,6 +743,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Description Card */
 .trail-desc-card {
+  position: relative;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -750,7 +751,7 @@ h1, h2, h3, h4, h5, h6 {
   background-color: #ffffff;
   border: 1.5px solid rgba(244, 201, 93, 0.45) !important;
   border-radius: 20px !important;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease, background 0.35s ease;
 }
 
 .trail-desc-card:hover {
@@ -760,8 +761,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .trail-desc-card.card-stamped {
-  border-color: rgba(46, 125, 50, 0.45) !important;
-  background: linear-gradient(160deg, #ffffff 82%, #f1f9f2 100%);
+  border: 2px solid var(--soft-gold) !important;
+  background: linear-gradient(155deg, #fffdf4 0%, #fdefc3 100%) !important;
+  box-shadow: 0 10px 28px rgba(244, 201, 93, 0.25) !important;
 }
 
 .stop-counter-pill {
@@ -774,6 +776,11 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.75rem;
   font-weight: 600;
   border-radius: 999px;
+}
+
+.badge-stamped-date {
+  background-color: #2e7d32;
+  color: #ffffff;
 }
 
 .place-name {
@@ -1037,5 +1044,194 @@ h1, h2, h3, h4, h5, h6 {
 
   .modal-model-stage {
     height: 230px;
+  }
+}
+
+/* ==========================================================================
+   CIRCULAR MAROON INK STAMP, CELEBRATION ANIMATIONS & PASSPORT STAMPS
+   ========================================================================== */
+.ink-stamp-seal {
+  position: absolute;
+  pointer-events: none;
+  z-index: 25;
+  color: var(--deep-maroon);
+  user-select: none;
+  filter: drop-shadow(0 2px 5px rgba(123, 45, 38, 0.16));
+}
+
+.ink-stamp-seal.is-settled {
+  bottom: 14px;
+  right: 14px;
+  width: 96px;
+  height: 96px;
+  opacity: 0.25;
+  transform: rotate(-14deg);
+  transition: all 0.5s ease;
+}
+
+.ink-stamp-seal.is-slamming {
+  top: 50%;
+  left: 50%;
+  margin-top: -70px;
+  margin-left: -70px;
+  width: 140px;
+  height: 140px;
+  opacity: 0.94;
+  animation: stampSlamDown 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes stampSlamDown {
+  0% {
+    opacity: 0;
+    transform: scale(3.2) rotate(-28deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(0.9) rotate(-12deg);
+  }
+  78% {
+    transform: scale(1.06) rotate(-15deg);
+  }
+  100% {
+    opacity: 0.94;
+    transform: scale(1) rotate(-14deg);
+  }
+}
+
+.ink-stamp-outer {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3.5px solid #7B2D26;
+  padding: 5px;
+  box-sizing: border-box;
+  background: radial-gradient(circle, rgba(255, 248, 225, 0.55) 0%, rgba(123, 45, 38, 0.08) 100%);
+}
+
+.ink-stamp-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1.5px dashed #7B2D26;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  box-sizing: border-box;
+  line-height: 1.15;
+}
+
+.ink-stamp-top,
+.ink-stamp-bottom {
+  font-size: 0.46rem;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #7B2D26;
+}
+
+.ink-stamp-place {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #7B2D26;
+  margin: 3px 0 2px;
+  max-width: 96%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.ink-stamp-date {
+  font-size: 0.56rem;
+  font-weight: 700;
+  color: #7B2D26;
+  border-top: 1px solid rgba(123, 45, 38, 0.55);
+  border-bottom: 1px solid rgba(123, 45, 38, 0.55);
+  padding: 1px 6px;
+  margin: 2px 0;
+}
+
+.ink-stamp-seal.is-settled .ink-stamp-top,
+.ink-stamp-seal.is-settled .ink-stamp-bottom {
+  font-size: 0.36rem;
+}
+
+.ink-stamp-seal.is-settled .ink-stamp-place {
+  font-size: 0.56rem;
+}
+
+.ink-stamp-seal.is-settled .ink-stamp-date {
+  font-size: 0.44rem;
+}
+
+/* Small Screen Shake Animation on Stamp Slam */
+@keyframes smallScreenShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  15% { transform: translate3d(-5px, 3px, 0); }
+  30% { transform: translate3d(5px, -3px, 0); }
+  45% { transform: translate3d(-4px, -2px, 0); }
+  60% { transform: translate3d(4px, 2px, 0); }
+  75% { transform: translate3d(-2px, 1px, 0); }
+}
+
+.screen-shake {
+  animation: smallScreenShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Trail Complete Seal & Modal */
+.trail-complete-trophy-seal {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff2b8, #F4C95D 70%, #d4a332);
+  border: 4px solid var(--deep-maroon);
+  box-shadow: 0 8px 26px rgba(123, 45, 38, 0.3);
+  display: flex;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+}
+
+/* Passport Stamp Grid Card */
+.passport-stamp-card {
+  background: #fffef8;
+  border: 1.5px solid var(--soft-gold);
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.passport-stamp-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(123, 45, 38, 0.1);
+}
+
+.passport-stamp-card .ink-stamp-seal.passport-preview {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: 132px;
+  height: 132px;
+  opacity: 0.92;
+  transform: rotate(-10deg);
+  margin: 0 auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-stamp-seal.is-slamming {
+    animation: none !important;
+    transform: rotate(-14deg) !important;
+    opacity: 0.92 !important;
+  }
+  .screen-shake {
+    animation: none !important;
+    transform: none !important;
   }
 }
