@@ -1323,6 +1323,42 @@ body.passport-page {
   color: var(--deep-maroon);
 }
 
+.passport-edit-name-link {
+  --bs-btn-color: var(--deep-maroon);
+  --bs-btn-hover-color: var(--maroon-hover);
+  --bs-btn-active-color: var(--maroon-hover);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--deep-maroon);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.passport-edit-name-link:hover,
+.passport-edit-name-link:focus-visible {
+  color: var(--maroon-hover);
+}
+
+.passport-name-form-wrap {
+  max-width: 440px;
+  background-color: rgba(255, 248, 225, 0.9);
+  border: 1px dashed rgba(123, 45, 38, 0.35);
+  border-radius: 0.9rem;
+  padding: 0.9rem 1rem;
+}
+
+.passport-name-input {
+  max-width: 240px;
+  border-color: rgba(123, 45, 38, 0.3);
+  background-color: #ffffff;
+  color: var(--warm-brown);
+}
+
+.passport-name-input:focus {
+  border-color: var(--deep-maroon);
+  box-shadow: 0 0 0 0.2rem rgba(244, 201, 93, 0.45);
+}
+
 .passport-controls-card {
   background-color: #ffffff;
   border: 1.5px solid rgba(244, 201, 93, 0.75);

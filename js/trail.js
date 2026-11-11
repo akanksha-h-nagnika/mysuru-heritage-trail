@@ -417,8 +417,36 @@
     requestAnimationFrame(tick);
   }
 
+  function getSavedTravellerName() {
+    try {
+      var raw = localStorage.getItem('mysuruTravellerName');
+      if (!raw) return '';
+      var cleaned = String(raw).trim().replace(/\s+/g, ' ').replace(/[^\p{L} .,'-]/gu, '').trim();
+      if (cleaned.length > 30) {
+        cleaned = cleaned.slice(0, 30).trim();
+      }
+      return /\p{L}/u.test(cleaned) ? cleaned : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
   // Show Trail Complete Modal Celebration when all 10 are stamped
   function showTrailCompleteCelebration() {
+    var name = getSavedTravellerName();
+    var headingEl = document.getElementById('trail-complete-heading');
+    var msgEl = document.getElementById('trail-complete-message');
+    if (headingEl) {
+      headingEl.textContent = name
+        ? 'Royal Explorer of Mysuru: ' + name
+        : 'Royal Explorer of Mysuru';
+    }
+    if (msgEl) {
+      msgEl.textContent = name
+        ? 'Congratulations, ' + name + "! You have journeyed across every palace, shrine, bazaar, lake, and garden on Mysuru's Heritage Trail and completed your passport."
+        : "Congratulations! You have journeyed across every palace, shrine, bazaar, lake, and garden on Mysuru's Heritage Trail and completed your passport.";
+    }
+
     var modalEl = document.getElementById('trailCompleteModal');
     if (modalEl && window.bootstrap && window.bootstrap.Modal) {
       var modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);

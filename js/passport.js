@@ -5,7 +5,65 @@
   'use strict';
 
   var STAMP_ROTATIONS = [-14, 9, -8, 13, -11, 7, -15, 10, -7, 12];
+  var TRAVELLER_NAME_KEY = 'mysuruTravellerName';
   var memoryCleared = false;
+  var memoryTravellerName = '';
+  var isEditingName = false;
+
+  function sanitizeTravellerName(raw) {
+    var collapsed = String(raw || '').trim().replace(/\s+/g, ' ');
+    if (!collapsed) return '';
+    var cleaned = collapsed.replace(/[^\p{L} .,'-]/gu, '').trim().replace(/\s+/g, ' ');
+    if (cleaned.length > 30) {
+      cleaned = cleaned.slice(0, 30).trim();
+    }
+    return /\p{L}/u.test(cleaned) ? cleaned : '';
+  }
+
+  function validateTravellerNameInput(raw) {
+    var collapsed = String(raw || '').trim().replace(/\s+/g, ' ');
+    if (!collapsed) {
+      return { valid: false, value: '', error: 'Please enter your name.' };
+    }
+    if (collapsed.length > 30) {
+      return { valid: false, value: '', error: 'Name must be 30 characters or fewer.' };
+    }
+    if (!/^[\p{L} .,'-]+$/u.test(collapsed)) {
+      return { valid: false, value: '', error: "Use letters, spaces, and basic punctuation (.'-,) only." };
+    }
+    if (!/\p{L}/u.test(collapsed)) {
+      return { valid: false, value: '', error: 'Please include at least one letter.' };
+    }
+    return { valid: true, value: collapsed, error: '' };
+  }
+
+  function getTravellerName() {
+    if (memoryTravellerName) {
+      return memoryTravellerName;
+    }
+    try {
+      var stored = localStorage.getItem(TRAVELLER_NAME_KEY);
+      if (stored) {
+        var clean = sanitizeTravellerName(stored);
+        if (clean) {
+          memoryTravellerName = clean;
+          return clean;
+        }
+      }
+    } catch (e) {
+      // Safe fallback when localStorage is unavailable
+    }
+    return '';
+  }
+
+  function saveTravellerName(name) {
+    memoryTravellerName = name;
+    try {
+      localStorage.setItem(TRAVELLER_NAME_KEY, name);
+    } catch (e) {
+      // Continue cleanly using in-memory fallback
+    }
+  }
 
   function getPlacesData() {
     if (typeof window !== 'undefined' && Array.isArray(window.places)) {
@@ -167,8 +225,18 @@
       resetBtn.disabled = (stampedCount === 0);
     }
 
+    // Personalised heading, Edit name link & inline name form
+    renderTravellerHeader();
+
     // All 10 Celebratory Banner + Confetti
     var completeBanner = document.getElementById('passport-complete-banner');
+    var completeHeading = document.getElementById('passport-complete-heading');
+    var travellerName = getTravellerName();
+    if (completeHeading) {
+      completeHeading.textContent = travellerName
+        ? 'Trail Complete — Congratulations, ' + travellerName + '!'
+        : 'Trail Complete — Congratulations, Royal Explorer!';
+    }
     if (completeBanner) {
       if (stampedCount === totalCount && totalCount > 0) {
         completeBanner.style.display = 'block';
@@ -258,10 +326,101 @@
     }
   }
 
+  function renderTravellerHeader() {
+    var headingEl = document.getElementById('passport-heading');
+    var editBtn = document.getElementById('btn-edit-name');
+    var formWrap = document.getElementById('traveller-name-form-wrap');
+    var inputEl = document.getElementById('traveller-name-input');
+    var cancelBtn = document.getElementById('btn-cancel-name');
+    var errorEl = document.getElementById('traveller-name-error');
+
+    var savedName = getTravellerName();
+
+    if (headingEl) {
+      headingEl.textContent = savedName
+        ? 'Passport of ' + savedName
+        : 'Your Heritage Passport';
+    }
+
+    if (editBtn) {
+      editBtn.style.display = (savedName && !isEditingName) ? 'inline-block' : 'none';
+    }
+
+    if (formWrap) {
+      var showForm = !savedName || isEditingName;
+      formWrap.style.display = showForm ? 'block' : 'none';
+      if (cancelBtn) {
+        cancelBtn.style.display = (savedName && isEditingName) ? 'inline-block' : 'none';
+      }
+      if (errorEl) {
+        errorEl.style.display = 'none';
+        errorEl.textContent = '';
+      }
+      if (inputEl && isEditingName) {
+        inputEl.value = savedName;
+      }
+    }
+  }
+
+  function setupNameFormHandlers() {
+    var form = document.getElementById('traveller-name-form');
+    var inputEl = document.getElementById('traveller-name-input');
+    var errorEl = document.getElementById('traveller-name-error');
+    var editBtn = document.getElementById('btn-edit-name');
+    var cancelBtn = document.getElementById('btn-cancel-name');
+
+    if (editBtn) {
+      editBtn.addEventListener('click', function () {
+        isEditingName = true;
+        renderTravellerHeader();
+        if (inputEl) {
+          inputEl.focus();
+          inputEl.select();
+        }
+      });
+    }
+
+    if (cancelBtn) {
+      cancelBtn.addEventListener('click', function () {
+        isEditingName = false;
+        renderTravellerHeader();
+      });
+    }
+
+    if (inputEl && errorEl) {
+      inputEl.addEventListener('input', function () {
+        if (errorEl.style.display !== 'none') {
+          errorEl.style.display = 'none';
+          errorEl.textContent = '';
+        }
+      });
+    }
+
+    if (form && inputEl) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var check = validateTravellerNameInput(inputEl.value);
+        if (!check.valid) {
+          if (errorEl) {
+            errorEl.textContent = check.error;
+            errorEl.style.display = 'block';
+          }
+          inputEl.focus();
+          return;
+        }
+        saveTravellerName(check.value);
+        isEditingName = false;
+        renderPassport();
+      });
+    }
+  }
+
   function initPassport() {
     memoryCleared = false;
+    isEditingName = false;
     renderPassport();
     setupResetHandlers();
+    setupNameFormHandlers();
   }
 
   window.initPassport = initPassport;

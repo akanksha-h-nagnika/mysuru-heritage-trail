@@ -71,16 +71,48 @@
           <p class="passport-doc-serial text-uppercase mb-1">
             Royal City of Mysuru • Official Travelogue • Series W-1912
           </p>
-          <h1 class="display-6 fw-bold text-maroon mb-2">Your Heritage Passport</h1>
+          <div class="d-inline-flex flex-wrap align-items-baseline justify-content-center gap-2 mb-2">
+            <h1 id="passport-heading" class="display-6 fw-bold text-maroon mb-0">Your Heritage Passport</h1>
+            <button type="button" id="btn-edit-name" class="btn btn-link passport-edit-name-link p-0" style="display: none;" aria-label="Edit traveller name">
+              Edit name
+            </button>
+          </div>
           <p class="text-muted small mb-0 mx-auto" style="max-width: 560px;">
             Collect all 10 official ink stamps by exploring each landmark and passing its quiz along the royal trail.
           </p>
+
+          <!-- Personalised Traveller Name Form -->
+          <div id="traveller-name-form-wrap" class="passport-name-form-wrap mx-auto mt-3" style="display: none;">
+            <form id="traveller-name-form" novalidate>
+              <label for="traveller-name-input" class="form-label small fw-semibold text-maroon mb-2">
+                Enter your name to personalise your passport
+              </label>
+              <div class="d-flex flex-wrap justify-content-center align-items-center gap-2">
+                <input
+                  type="text"
+                  id="traveller-name-input"
+                  class="form-control form-control-sm passport-name-input"
+                  maxlength="30"
+                  autocomplete="name"
+                  placeholder="e.g. Ananya Rao"
+                  aria-describedby="traveller-name-error"
+                >
+                <button type="submit" id="btn-save-name" class="btn btn-sm btn-gold rounded-pill px-3 fw-semibold">
+                  Save
+                </button>
+                <button type="button" id="btn-cancel-name" class="btn btn-sm btn-outline-maroon rounded-pill px-3" style="display: none;">
+                  Cancel
+                </button>
+              </div>
+              <p id="traveller-name-error" class="small text-danger mt-2 mb-0" style="display: none;" role="alert"></p>
+            </form>
+          </div>
         </header>
 
         <!-- Celebratory Banner when all 10 stamps collected -->
         <div id="passport-complete-banner" class="passport-complete-banner p-3 p-md-4 rounded-4 mb-4 text-center" style="display: none;" role="status">
           <div class="fs-2 mb-1" aria-hidden="true">👑</div>
-          <h2 class="h4 fw-bold text-maroon mb-1">Congratulations, Royal Explorer!</h2>
+          <h2 id="passport-complete-heading" class="h4 fw-bold text-maroon mb-1">Trail Complete — Congratulations, Royal Explorer!</h2>
           <p class="mb-0 small text-dark-brown">
             All 10 Mysuru heritage stamps are collected and verified in your passport booklet.
           </p>
