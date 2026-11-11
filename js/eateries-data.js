@@ -81,12 +81,12 @@ var eateries = [
     mapsUrl: buildMapsUrl("Bopy's")
   },
   {
-    id: 'the-aigiri-cafe',
-    name: 'The Aigiri Cafe',
-    category: 'Local Classics',
-    knownFor: 'South Indian vegetarian food made with pure Nandini ghee',
-    description: 'Authentic South Indian vegetarian food cooked in pure Nandini ghee, with a temple-inspired interior. In Saraswathipuram, popular for breakfast and evening snacks.',
-    mapsUrl: buildMapsUrl('The Aigiri Cafe')
+    id: 'the-green-hotel',
+    name: 'The Green Hotel',
+    category: 'Heritage Dining',
+    knownFor: 'A heritage palace turned eco-friendly hotel',
+    description: 'A heritage palace turned eco-friendly hotel in the peaceful Jayalakshmipuram neighbourhood, which donates all its profits to charity. Combines royal history, sustainable practices and lush garden dining.',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Green+Hotel+Mysuru'
   }
 ];
 

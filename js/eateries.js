@@ -9,8 +9,21 @@
     'Street Food': '🥟',
     'Ambience': '🌿',
     'Themed Dining': '🕯️',
+    'Heritage Dining': '🏛️',
     'Restaurant & Pub': '🍹'
   };
+
+  var CATEGORY_ORDER = [
+    'Local Classics',
+    'Sweets',
+    'Desserts',
+    'Views',
+    'Street Food',
+    'Ambience',
+    'Themed Dining',
+    'Heritage Dining',
+    'Restaurant & Pub'
+  ];
 
   var EATERY_ICONS = {
     'mysore-mylari': '🫓',
@@ -22,7 +35,7 @@
     'hotel-mahesh-prasad': '🍛',
     'gufha': '🕯️',
     'bopys': '🍹',
-    'the-aigiri-cafe': '☕'
+    'the-green-hotel': '🏛️'
   };
 
   var fadeTimerId = null;
@@ -47,13 +60,29 @@
 
   function getCategories(list) {
     var categories = ['All'];
-    var seen = { All: true };
+    var present = {};
+    var added = {};
 
     for (var i = 0; i < list.length; i++) {
       var category = list[i] && list[i].category;
-      if (category && !seen[category]) {
-        seen[category] = true;
-        categories.push(category);
+      if (category) {
+        present[category] = true;
+      }
+    }
+
+    for (var j = 0; j < CATEGORY_ORDER.length; j++) {
+      var orderedCat = CATEGORY_ORDER[j];
+      if (present[orderedCat] && !added[orderedCat]) {
+        added[orderedCat] = true;
+        categories.push(orderedCat);
+      }
+    }
+
+    for (var k = 0; k < list.length; k++) {
+      var extraCat = list[k] && list[k].category;
+      if (extraCat && !added[extraCat]) {
+        added[extraCat] = true;
+        categories.push(extraCat);
       }
     }
 
