@@ -1491,12 +1491,184 @@
     }
   }
 
+  // Shared renderer size tracker
+  var currentRenderW = 400;
+  var currentRenderH = 320;
+
+  function ensureRendererSize(w, h) {
+    if (!sharedRenderer) return;
+    if (currentRenderW !== w || currentRenderH !== h) {
+      sharedRenderer.setSize(w, h, false);
+      currentRenderW = w;
+      currentRenderH = h;
+    }
+  }
+
+  // Dedicated Large Modal Model Showcase State
+  var modalState = {
+    active: false,
+    placeId: null,
+    stageEl: null,
+    canvas: null,
+    ctx: null,
+    shimmerEl: null,
+    scene: null,
+    camera: null,
+    model: null,
+    modelHolder: null,
+    targetTiltX: 0,
+    targetTiltZ: 0
+  };
+
+  function startModalModel(placeId) {
+    if (typeof THREE === 'undefined') return;
+
+    var stage = document.getElementById('modal-model-stage');
+    var canvas = document.getElementById('modal-model-canvas');
+    var shimmer = document.getElementById('modal-model-shimmer');
+    var fallback = document.getElementById('modal-model-fallback');
+    if (!stage || !canvas) return;
+
+    if (!isWebGLAvailable()) {
+      canvas.style.display = 'none';
+      if (shimmer) shimmer.style.display = 'none';
+      if (fallback) {
+        fallback.style.display = 'flex';
+        var emojiEl = fallback.querySelector('.fallback-emoji');
+        if (emojiEl) emojiEl.textContent = FALLBACK_EMOJIS[placeId] || '🏛️';
+      }
+      return;
+    }
+
+    canvas.style.display = 'block';
+    if (fallback) fallback.style.display = 'none';
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    if (!sharedRenderer) {
+      sharedRenderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance'
+      });
+      sharedRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      sharedRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      sharedRenderer.toneMappingExposure = 1.05;
+    }
+
+    if (!clock) clock = new THREE.Clock();
+
+    var MODAL_W = 600;
+    var MODAL_H = 380;
+    ensureRendererSize(MODAL_W, MODAL_H);
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(34, MODAL_W / MODAL_H, 0.1, 100);
+    camera.position.set(0, 2.25, 6.75);
+    camera.lookAt(0, 0.55, 0);
+
+    var ambLight = new THREE.AmbientLight(0xFFF3D8, 0.58);
+    scene.add(ambLight);
+
+    var dirLight = new THREE.DirectionalLight(0xFFE8B5, 1.08);
+    dirLight.position.set(4.5, 7.5, 5.5);
+    scene.add(dirLight);
+
+    var fillLight = new THREE.DirectionalLight(0xB2D7E5, 0.35);
+    fillLight.position.set(-4.5, 3.0, -3.5);
+    scene.add(fillLight);
+
+    var modelHolder = new THREE.Group();
+    var plinth = createPlinthWithShadow();
+    var model = getModelForPlaceId(placeId);
+
+    modelHolder.rotation.y = 0.28;
+    modelHolder.add(plinth);
+    modelHolder.add(model);
+    scene.add(modelHolder);
+
+    if (model.userData && typeof model.userData.updateAnimation === 'function') {
+      model.userData.updateAnimation(0);
+    }
+
+    modalState.active = true;
+    modalState.placeId = placeId;
+    modalState.stageEl = stage;
+    modalState.canvas = canvas;
+    modalState.ctx = ctx;
+    modalState.shimmerEl = shimmer;
+    modalState.scene = scene;
+    modalState.camera = camera;
+    modalState.model = model;
+    modalState.modelHolder = modelHolder;
+    modalState.targetTiltX = 0;
+    modalState.targetTiltZ = 0;
+
+    // Hover mouse tilt inside modal stage
+    stage.onmousemove = function (e) {
+      var rect = stage.getBoundingClientRect();
+      var nx = (e.clientX - rect.left) / rect.width - 0.5;
+      var ny = (e.clientY - rect.top) / rect.height - 0.5;
+      modalState.targetTiltZ = -nx * 0.35;
+      modalState.targetTiltX = ny * 0.25;
+    };
+
+    stage.onmouseleave = function () {
+      modalState.targetTiltX = 0;
+      modalState.targetTiltZ = 0;
+    };
+
+    // Immediate first frame draw
+    sharedRenderer.render(scene, camera);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(sharedRenderer.domElement, 0, 0, canvas.width, canvas.height);
+
+    if (shimmer) {
+      shimmer.classList.add('loaded');
+      shimmer.style.display = 'none';
+    }
+
+    if (!isInitialized) {
+      isInitialized = true;
+      animate();
+    }
+  }
+
+  function stopModalModel() {
+    modalState.active = false;
+    modalState.scene = null;
+    modalState.camera = null;
+    modalState.model = null;
+    modalState.modelHolder = null;
+  }
+
   function animate() {
     animationFrameId = requestAnimationFrame(animate);
 
     if (!sharedRenderer || !clock) return;
 
     var time = clock.getElapsedTime();
+
+    // If modal showcase is open, prioritize smooth 60fps large model rendering
+    if (modalState.active && modalState.scene && modalState.camera && modalState.ctx) {
+      ensureRendererSize(600, 380);
+      modalState.modelHolder.rotation.y += 0.011;
+      modalState.modelHolder.position.y = Math.sin(time * 2.0) * 0.06;
+      modalState.modelHolder.rotation.x = THREE.MathUtils.lerp(modalState.modelHolder.rotation.x, modalState.targetTiltX, 0.08);
+      modalState.modelHolder.rotation.z = THREE.MathUtils.lerp(modalState.modelHolder.rotation.z, modalState.targetTiltZ, 0.08);
+
+      if (modalState.model && modalState.model.userData && typeof modalState.model.userData.updateAnimation === 'function') {
+        modalState.model.userData.updateAnimation(time);
+      }
+
+      sharedRenderer.render(modalState.scene, modalState.camera);
+      modalState.ctx.clearRect(0, 0, modalState.canvas.width, modalState.canvas.height);
+      modalState.ctx.drawImage(sharedRenderer.domElement, 0, 0, modalState.canvas.width, modalState.canvas.height);
+      return;
+    }
+
+    ensureRendererSize(400, 320);
 
     Object.keys(stopsMap).forEach(function (placeId) {
       var stop = stopsMap[placeId];
@@ -1537,6 +1709,8 @@
   }
 
   window.initTrailModels = initTrailModels;
+  window.startModalModel = startModalModel;
+  window.stopModalModel = stopModalModel;
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', function () {

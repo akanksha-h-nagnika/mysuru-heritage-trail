@@ -16,7 +16,7 @@ var places = [
       "Timings: 10:00 AM to 5:30 PM daily; illumination occurs on Sundays and public holidays from 7:00 PM to 7:45 PM.",
       "Best time: Late afternoon around 4:30 PM to tour the royal interiors before watching the twilight illumination."
     ],
-    mapsUrl: "https://maps.google.com/?q=Mysore+Palace",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mysore+Palace+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],
@@ -55,7 +55,7 @@ var places = [
       "Timings: 8:30 AM to 5:30 PM daily (ticket counter closes at 5:00 PM).",
       "Best time: Morning hours between 9:00 AM and 11:30 AM when natural gallery lighting illuminates the artwork."
     ],
-    mapsUrl: "https://maps.google.com/?q=Jaganmohan+Palace+Mysuru",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Jaganmohan+Palace+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],
@@ -94,7 +94,7 @@ var places = [
       "Timings: 5:00 AM to 6:00 PM daily for prayer and visitation.",
       "Best time: Midday when bright sunlight streams through the French stained-glass windows inside the nave."
     ],
-    mapsUrl: "https://maps.google.com/?q=St+Philomenas+Cathedral+Mysuru",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=St.+Philomena%27s+Church+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],
@@ -133,7 +133,7 @@ var places = [
       "Timings: 6:00 AM to 9:30 PM daily.",
       "Best time: Morning between 7:00 AM and 9:30 AM when fresh flowers, jasmine garlands, and seasonal fruits arrive."
     ],
-    mapsUrl: "https://maps.google.com/?q=Devaraja+Market+Mysuru",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Devaraja+Market+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],
@@ -172,7 +172,7 @@ var places = [
       "Timings: 8:30 AM to 5:30 PM (Closed on Tuesdays).",
       "Best time: Early morning around 9:00 AM or late afternoon for birdwatching and tranquil pedal-boating."
     ],
-    mapsUrl: "https://maps.google.com/?q=Karanji+Lake+Mysuru",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Karanji+Lake+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],
@@ -211,7 +211,7 @@ var places = [
       "Timings: 8:30 AM to 5:30 PM (Closed on Tuesdays).",
       "Best time: Morning at 8:45 AM when animals are most active and temperatures are mild; battery cars are available for seniors."
     ],
-    mapsUrl: "https://maps.google.com/?q=Mysore+Zoo",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Mysore+Zoo+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],
@@ -250,7 +250,7 @@ var places = [
       "Timings: 10:00 AM to 5:30 PM (Closed on Tuesdays).",
       "Best time: Late afternoon around 3:30 PM, especially delightful for families and vintage mechanical engineering enthusiasts."
     ],
-    mapsUrl: "https://maps.google.com/?q=Railway+Museum+Mysuru",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Railway+Museum+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],
@@ -289,7 +289,7 @@ var places = [
       "Timings: Open for dining guests and visitors; heritage tea service from 4:00 PM to 6:30 PM.",
       "Best time: Sunset tea on the terrace overlooking panoramic views of Chamundi Hills and the city basin."
     ],
-    mapsUrl: "https://maps.google.com/?q=Lalitha+Mahal+Palace+Hotel+Mysuru",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Lalitha+Mahal+Palace+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],
@@ -328,7 +328,7 @@ var places = [
       "Timings: Temple open 7:30 AM to 2:00 PM, 3:30 PM to 6:00 PM, and 7:30 PM to 9:00 PM.",
       "Best time: Early morning before 8:00 AM for stair climbing, or sunset at 6:00 PM to view the glittering city illumination below."
     ],
-    mapsUrl: "https://maps.google.com/?q=Chamundi+Hills+Mysuru",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Chamundi+Hills+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],
@@ -367,7 +367,7 @@ var places = [
       "Timings: 6:30 AM to 9:00 PM; musical fountain show from 6:30 PM to 7:30 PM (till 8:30 PM on weekends).",
       "Best time: Arrive around 5:30 PM to experience the garden terraces in daylight, take a Kaveri boat ride, and stay for the night illumination."
     ],
-    mapsUrl: "https://maps.google.com/?q=Brindavan+Gardens+KRS+Mysuru",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Brindavan+Gardens+Mysuru",
     reviews: [
       // Shape: { author: string, rating: number, text: string }
     ],

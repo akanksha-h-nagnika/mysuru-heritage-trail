@@ -212,7 +212,7 @@
 
   // Bind interactive card and milestone actions
   function bindCardEvents(container) {
-    // 1. Explore button -> Details Panel
+    // 1. Explore button -> Details Modal
     container.querySelectorAll('.btn-explore').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
         var placeId = e.currentTarget.getAttribute('data-place-id');
@@ -220,15 +220,25 @@
       });
     });
 
-    // 2. Take the Quiz button -> Quiz Modal
-    container.querySelectorAll('.btn-quiz').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
+    // 2. Click on 3D model stage -> Details Modal
+    container.querySelectorAll('.place-model-stage').forEach(function (stage) {
+      stage.addEventListener('click', function (e) {
         var placeId = e.currentTarget.getAttribute('data-place-id');
-        openPlaceQuiz(placeId);
+        openPlaceDetails(placeId);
       });
     });
 
-    // 3. Click milestone marker -> Direct toggle / fast feedback
+    // 3. Take the Quiz button -> Quiz Module (js/quiz.js)
+    container.querySelectorAll('.btn-quiz').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        var placeId = e.currentTarget.getAttribute('data-place-id');
+        if (typeof window.openPlaceQuiz === 'function') {
+          window.openPlaceQuiz(placeId);
+        }
+      });
+    });
+
+    // 4. Click milestone marker -> Direct toggle / fast feedback
     container.querySelectorAll('.milestone-marker').forEach(function (marker) {
       marker.addEventListener('click', function (e) {
         var placeId = e.currentTarget.getAttribute('data-place-id');
@@ -408,7 +418,21 @@
     rows.forEach(function (row) { observer.observe(row); });
   }
 
-  // Explore: Open Details Panel / Modal
+  // Render helper for Google review stars
+  function buildStarIconsHtml(rating) {
+    var r = Math.round(Number(rating) || 0);
+    var html = '';
+    for (var s = 1; s <= 5; s++) {
+      if (s <= r) {
+        html += '<i class="bi bi-star-fill text-warning me-1"></i>';
+      } else {
+        html += '<i class="bi bi-star text-muted opacity-50 me-1"></i>';
+      }
+    }
+    return html;
+  }
+
+  // Explore: Open Details Modal (Bottom Sheet on Mobile)
   function openPlaceDetails(placeId) {
     var placesList = getPlacesData();
     var place = placesList.find(function (p) { return p.id === placeId; });
@@ -422,9 +446,14 @@
     var stampedSet = getStampedPlaceIds();
     var isStamped = stampedSet.has(place.id);
 
-    // Populate modal contents
+    // Populate modal header & badges
     var badgeEl = document.getElementById('modal-stop-badge');
     if (badgeEl) badgeEl.textContent = 'STOP #' + stopNum;
+
+    var visitedBadge = document.getElementById('modal-visited-badge');
+    if (visitedBadge) {
+      visitedBadge.style.display = isStamped ? 'inline-flex' : 'none';
+    }
 
     var titleEl = document.getElementById('modal-place-title');
     if (titleEl) titleEl.textContent = place.name;
@@ -435,6 +464,7 @@
     var descEl = document.getElementById('modal-place-description');
     if (descEl) descEl.textContent = place.description;
 
+    // Populate 3 Facts
     var factsListEl = document.getElementById('modal-place-facts');
     if (factsListEl) {
       factsListEl.innerHTML = (place.facts || []).map(function (f) {
@@ -442,6 +472,7 @@
       }).join('');
     }
 
+    // Populate Visiting Tips
     var tipsEl = document.getElementById('modal-place-tips');
     if (tipsEl) {
       tipsEl.innerHTML = (place.visitingTips || []).map(function (tip) {
@@ -449,179 +480,110 @@
       }).join('');
     }
 
+    // Populate Google Reviews Section (Strictly authentic data, never fabricated)
+    var reviewsAvgEl = document.getElementById('modal-reviews-avg');
+    var reviewsContainer = document.getElementById('modal-reviews-container');
+    var reviewsList = Array.isArray(place.reviews) ? place.reviews : [];
+
+    if (reviewsList.length > 0) {
+      var sum = reviewsList.reduce(function (acc, item) { return acc + (Number(item.rating) || 0); }, 0);
+      var avg = (sum / reviewsList.length).toFixed(1);
+
+      if (reviewsAvgEl) {
+        reviewsAvgEl.innerHTML = '<span class="me-1">' + avg + '</span>' + buildStarIconsHtml(Math.round(Number(avg))) + '<span class="text-muted ms-1">(' + reviewsList.length + ')</span>';
+      }
+
+      if (reviewsContainer) {
+        reviewsContainer.innerHTML = reviewsList.map(function (rev) {
+          var authorName = rev.author || 'Traveler';
+          var initial = authorName.charAt(0).toUpperCase();
+          return [
+            '<div class="review-card p-3 rounded-3 bg-cream-subtle border border-warning-subtle mb-2">',
+            '  <div class="d-flex align-items-center gap-2 mb-2">',
+            '    <div class="review-avatar">' + initial + '</div>',
+            '    <div>',
+            '      <div class="fw-bold text-dark small">' + authorName + '</div>',
+            '      <div class="small lh-1">' + buildStarIconsHtml(rev.rating) + '</div>',
+            '    </div>',
+            '  </div>',
+            '  <p class="mb-0 small text-dark-brown">' + (rev.text || '') + '</p>',
+            '</div>'
+          ].join('\n');
+        }).join('\n');
+      }
+    } else {
+      if (reviewsAvgEl) reviewsAvgEl.innerHTML = '';
+      if (reviewsContainer) {
+        reviewsContainer.innerHTML = [
+          '<div class="empty-reviews-box p-3 rounded-3 bg-cream-subtle text-center border border-warning-subtle">',
+          '  <i class="bi bi-chat-heart text-maroon fs-4 d-block mb-1"></i>',
+          '  <p class="mb-0 fw-medium text-dark">Be the first to explore this place</p>',
+          '  <small class="text-muted">Read traveler stories and share your own experience on Google Maps.</small>',
+          '</div>'
+        ].join('\n');
+      }
+    }
+
+    // Google Maps Link
     var mapsLink = document.getElementById('modal-maps-link');
     if (mapsLink) {
-      mapsLink.href = place.mapsUrl || 'https://maps.google.com/?q=' + encodeURIComponent(place.name + ' Mysuru');
+      mapsLink.href = place.mapsUrl || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.name + ' Mysuru'));
     }
 
-    var stampBtn = document.getElementById('modal-stamp-toggle-btn');
-    if (stampBtn) {
-      stampBtn.setAttribute('data-place-id', place.id);
-      if (isStamped) {
-        stampBtn.className = 'btn btn-outline-success rounded-pill px-4';
-        stampBtn.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i> Stamp Collected';
-      } else {
-        stampBtn.className = 'btn btn-outline-maroon rounded-pill px-4';
-        stampBtn.innerHTML = '<i class="bi bi-patch-check me-1"></i> Collect Stamp';
-      }
+    // Modal "Take the Quiz" Button
+    var quizBtn = document.getElementById('modal-take-quiz-btn');
+    if (quizBtn) {
+      quizBtn.setAttribute('data-place-id', place.id);
     }
 
-    // Show modal via Bootstrap 5 API
+    // Launch modal & large rotating 3D model
     if (window.bootstrap && window.bootstrap.Modal) {
       var modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
       modalInstance.show();
     }
-  }
 
-  // Quiz Modal Engine
-  var activeQuiz = {
-    placeId: null,
-    currentQuestionIndex: 0,
-    score: 0,
-    questions: []
-  };
-
-  function openPlaceQuiz(placeId) {
-    var placesList = getPlacesData();
-    var place = placesList.find(function (p) { return p.id === placeId; });
-    if (!place || !place.quiz || !place.quiz.length) {
-      alert('Quiz for this landmark is coming soon!');
-      return;
-    }
-
-    activeQuiz.placeId = place.id;
-    activeQuiz.currentQuestionIndex = 0;
-    activeQuiz.score = 0;
-    activeQuiz.questions = place.quiz;
-
-    var modalEl = document.getElementById('quizModal');
-    if (!modalEl) return;
-
-    var titleEl = document.getElementById('quiz-place-title');
-    if (titleEl) titleEl.textContent = place.name + ' Quiz';
-
-    renderQuizQuestion();
-
-    if (window.bootstrap && window.bootstrap.Modal) {
-      var modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
-      modalInstance.show();
+    if (typeof window.startModalModel === 'function') {
+      window.startModalModel(place.id);
     }
   }
 
-  function renderQuizQuestion() {
-    var container = document.getElementById('quiz-content-area');
-    if (!container) return;
-
-    var qIndex = activeQuiz.currentQuestionIndex;
-    var totalQ = activeQuiz.questions.length;
-
-    if (qIndex >= totalQ) {
-      // Quiz completed!
-      var passed = (activeQuiz.score >= 2);
-      if (passed) {
-        awardPlaceStamp(activeQuiz.placeId);
-      }
-
-      container.innerHTML = [
-        '<div class="text-center py-4">',
-        '  <div class="mb-3 fs-1">' + (passed ? '🏆' : '📚') + '</div>',
-        '  <h4 class="text-maroon fw-bold mb-2">' + (passed ? 'Congratulations, Heritage Explorer!' : 'Nice Attempt!') + '</h4>',
-        '  <p class="text-muted mb-3">You answered ' + activeQuiz.score + ' out of ' + totalQ + ' questions correctly.</p>',
-        '  ' + (passed
-          ? '<div class="alert alert-success d-inline-block px-4 py-2 rounded-pill"><i class="bi bi-patch-check-fill me-1"></i> Official Passport Stamp Earned!</div>'
-          : '<div class="alert alert-warning d-inline-block px-4 py-2 rounded-pill">Explore the landmark details and try again to earn your stamp.</div>'
-        ),
-        '  <div class="mt-4">',
-        '    <button type="button" class="btn btn-maroon rounded-pill px-4" data-bs-dismiss="modal">Continue Trail</button>',
-        '  </div>',
-        '</div>'
-      ].join('\n');
-      return;
-    }
-
-    var q = activeQuiz.questions[qIndex];
-    var optionsHtml = q.options.map(function (opt, optIdx) {
-      return [
-        '<button type="button" class="btn btn-outline-secondary w-100 text-start p-3 rounded-3 mb-2 quiz-opt-btn" data-opt-idx="' + optIdx + '">',
-        '  <span class="fw-bold me-2">' + String.fromCharCode(65 + optIdx) + '.</span> ' + opt,
-        '</button>'
-      ].join('');
-    }).join('\n');
-
-    container.innerHTML = [
-      '<div class="quiz-step">',
-      '  <div class="d-flex justify-content-between align-items-center mb-3 small text-muted">',
-      '    <span>Question ' + (qIndex + 1) + ' of ' + totalQ + '</span>',
-      '    <span class="badge bg-cream-subtle text-maroon border">Score: ' + activeQuiz.score + '</span>',
-      '  </div>',
-      '  <h5 class="fw-bold text-dark mb-4">' + q.question + '</h5>',
-      '  <div class="quiz-options-group">' + optionsHtml + '</div>',
-      '  <div id="quiz-feedback" class="mt-3" style="display: none;"></div>',
-      '</div>'
-    ].join('\n');
-
-    // Attach answer click listener
-    container.querySelectorAll('.quiz-opt-btn').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        var chosenIdx = parseInt(e.currentTarget.getAttribute('data-opt-idx'), 10);
-        handleQuizAnswer(chosenIdx, q);
-      });
-    });
-  }
-
-  function handleQuizAnswer(chosenIdx, questionObj) {
-    var container = document.getElementById('quiz-content-area');
-    var feedbackEl = document.getElementById('quiz-feedback');
-    if (!container || !feedbackEl) return;
-
-    var buttons = container.querySelectorAll('.quiz-opt-btn');
-    buttons.forEach(function (b) { b.disabled = true; });
-
-    var isCorrect = (chosenIdx === questionObj.correctIndex);
-    if (isCorrect) {
-      activeQuiz.score++;
-      buttons[chosenIdx].classList.remove('btn-outline-secondary');
-      buttons[chosenIdx].classList.add('btn-success', 'text-white');
-    } else {
-      buttons[chosenIdx].classList.remove('btn-outline-secondary');
-      buttons[chosenIdx].classList.add('btn-danger', 'text-white');
-      if (buttons[questionObj.correctIndex]) {
-        buttons[questionObj.correctIndex].classList.remove('btn-outline-secondary');
-        buttons[questionObj.correctIndex].classList.add('btn-success', 'text-white');
-      }
-    }
-
-    feedbackEl.style.display = 'block';
-    feedbackEl.innerHTML = [
-      '<div class="p-3 rounded-3 ' + (isCorrect ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger') + ' mb-3">',
-      '  <strong>' + (isCorrect ? 'Correct!' : 'Incorrect.') + '</strong> ' + (questionObj.explanation || ''),
-      '</div>',
-      '<div class="text-end">',
-      '  <button type="button" id="btn-next-quiz-q" class="btn btn-gold rounded-pill px-4">Next Question <i class="bi bi-arrow-right ms-1"></i></button>',
-      '</div>'
-    ].join('\n');
-
-    var nextBtn = document.getElementById('btn-next-quiz-q');
-    if (nextBtn) {
-      nextBtn.addEventListener('click', function () {
-        activeQuiz.currentQuestionIndex++;
-        renderQuizQuestion();
-      });
-    }
-  }
-
-  // Setup modal button handlers on load
+  // Setup modal button and lifecycle handlers
   function setupModalHandlers() {
-    var modalStampBtn = document.getElementById('modal-stamp-toggle-btn');
-    if (modalStampBtn) {
-      modalStampBtn.addEventListener('click', function () {
-        var placeId = modalStampBtn.getAttribute('data-place-id');
-        if (placeId) {
-          togglePlaceStamp(placeId);
-          openPlaceDetails(placeId); // refresh modal state
+    var modalEl = document.getElementById('placeDetailsModal');
+    if (modalEl) {
+      modalEl.addEventListener('hidden.bs.modal', function () {
+        if (typeof window.stopModalModel === 'function') {
+          window.stopModalModel();
         }
       });
     }
+
+    var quizBtn = document.getElementById('modal-take-quiz-btn');
+    if (quizBtn) {
+      quizBtn.addEventListener('click', function () {
+        var placeId = quizBtn.getAttribute('data-place-id');
+        if (!placeId) return;
+
+        var detailsEl = document.getElementById('placeDetailsModal');
+        var detailsModal = (detailsEl && window.bootstrap) ? bootstrap.Modal.getInstance(detailsEl) : null;
+
+        if (detailsModal && detailsEl.classList.contains('show')) {
+          detailsEl.addEventListener('hidden.bs.modal', function onHidden() {
+            if (typeof window.openPlaceQuiz === 'function') {
+              window.openPlaceQuiz(placeId);
+            }
+          }, { once: true });
+          detailsModal.hide();
+        } else if (typeof window.openPlaceQuiz === 'function') {
+          window.openPlaceQuiz(placeId);
+        }
+      });
+    }
+  }
+
+  // Expose renderTrail globally so js/quiz.js can refresh UI after stamp earned
+  if (typeof window !== 'undefined') {
+    window.renderTrail = renderTrail;
   }
 
   // Debounce helper

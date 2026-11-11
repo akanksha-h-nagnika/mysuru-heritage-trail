@@ -669,12 +669,8 @@ h1, h2, h3, h4, h5, h6 {
   justify-content: center;
   overflow: hidden;
   user-select: none;
-  cursor: grab;
+  cursor: pointer;
   transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.model-placeholder-box:active {
-  cursor: grabbing;
 }
 
 .model-placeholder-box:hover {
@@ -948,4 +944,98 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--warm-brown);
   border-top: 1px solid var(--soft-gold);
   margin-top: auto;
+}
+
+/* ==========================================================================
+   EXPLORE MODAL & MOBILE BOTTOM SHEET (trail.html)
+   ========================================================================== */
+.bg-cream {
+  background-color: var(--cream-bg) !important;
+}
+
+.bg-cream-card {
+  background-color: var(--cream-card) !important;
+}
+
+.text-dark-brown {
+  color: var(--warm-brown);
+}
+
+.heritage-modal-content {
+  background-color: var(--cream-card);
+  border: 2px solid var(--soft-gold) !important;
+}
+
+.modal-model-stage {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  background: radial-gradient(circle at center, #FFFDF7 0%, #FAF0D6 100%);
+  border: 1.5px solid rgba(244, 201, 93, 0.75);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 24px rgba(244, 201, 93, 0.14);
+}
+
+.modal-model-canvas {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.review-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--deep-maroon), #9e3a31);
+  color: #FFF8E1;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 2px solid var(--soft-gold);
+}
+
+.bottom-sheet-handle {
+  width: 48px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: rgba(123, 45, 38, 0.25);
+}
+
+/* Mobile Bottom Sheet Behavior (< 768px) */
+@media (max-width: 767.98px) {
+  .explore-modal.modal.fade .modal-dialog {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .explore-modal.modal.show .modal-dialog {
+    transform: translateY(0);
+  }
+
+  .explore-modal .heritage-modal-content {
+    border-radius: 24px 24px 0 0 !important;
+    border-bottom: none !important;
+    max-height: 90vh;
+  }
+
+  .modal-model-stage {
+    height: 230px;
+  }
 }
