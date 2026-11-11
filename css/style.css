@@ -1544,7 +1544,8 @@ body.passport-page {
   background: linear-gradient(180deg, #FFFDF7 0%, #FFF8E6 100%);
   border: 1.5px solid rgba(212, 160, 23, 0.36);
   border-radius: 1.15rem;
-  padding: 1.5rem;
+  padding: 0;
+  overflow: hidden;
   box-shadow: 0 8px 24px rgba(74, 55, 40, 0.08);
   transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
   animation: eateryFadeUp 0.2s ease both;
@@ -1557,36 +1558,83 @@ body.passport-page {
   border-color: rgba(123, 45, 38, 0.42);
 }
 
-.eatery-icon-circle {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #FCE394 0%, #F4C95D 68%, #E5B23E 100%);
-  border: 2px solid rgba(123, 45, 38, 0.22);
-  box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.65),
-    0 4px 10px rgba(123, 45, 38, 0.12);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.eatery-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(1.15rem - 1.5px) calc(1.15rem - 1.5px) 0 0;
+  background: linear-gradient(135deg, #FFF8E1 0%, #FCE394 55%, #F4C95D 100%);
 }
 
-.eatery-icon-glyph {
-  font-size: 1.85rem;
+.eatery-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(74, 55, 40, 0.1) 0%,
+    rgba(74, 55, 40, 0) 32%,
+    rgba(255, 248, 225, 0) 70%,
+    rgba(244, 201, 93, 0.16) 88%,
+    rgba(255, 251, 240, 0.55) 100%
+  );
+  z-index: 1;
+}
+
+.eatery-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.eatery-card:hover .eatery-card-img {
+  transform: scale(1.06);
+}
+
+.eatery-media-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #FFF8E1 0%, #FCE394 52%, #F4C95D 100%);
+}
+
+.eatery-fallback-initial {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 3.75rem;
   line-height: 1;
+  color: #7B2D26;
   user-select: none;
 }
 
 .eatery-category-badge {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  z-index: 2;
   display: inline-block;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #7B2D26;
-  background-color: rgba(244, 201, 93, 0.34);
-  border: 1px solid rgba(123, 45, 38, 0.18);
+  background-color: rgba(255, 248, 225, 0.94);
+  border: 1px solid rgba(212, 160, 23, 0.65);
+  box-shadow: 0 2px 8px rgba(42, 24, 16, 0.16);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   border-radius: 999px;
-  padding: 0.2rem 0.65rem;
+  padding: 0.24rem 0.72rem;
+}
+
+.eatery-card-body {
+  padding: 1.25rem 1.5rem 1.5rem;
 }
 
 .eatery-name {
@@ -1623,17 +1671,12 @@ body.passport-page {
 }
 
 @media (max-width: 575.98px) {
-  .eatery-card {
-    padding: 1.25rem;
+  .eatery-card-body {
+    padding: 1.1rem 1.25rem 1.25rem;
   }
 
-  .eatery-icon-circle {
-    width: 56px;
-    height: 56px;
-  }
-
-  .eatery-icon-glyph {
-    font-size: 1.6rem;
+  .eatery-fallback-initial {
+    font-size: 3.15rem;
   }
 }
 
@@ -1654,6 +1697,8 @@ body.passport-page {
   .milestone-marker,
   .eateries-grid,
   .eatery-card,
+  .eatery-card-img,
+  .eatery-card:hover .eatery-card-img,
   .filter-chip,
   .eatery-maps-btn {
     animation: none !important;

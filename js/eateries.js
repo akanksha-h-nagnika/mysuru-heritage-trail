@@ -1,18 +1,6 @@
 (function () {
   'use strict';
 
-  var CATEGORY_ICONS = {
-    'Local Classics': '🍛',
-    'Sweets': '🍮',
-    'Desserts': '🍨',
-    'Views': '🌇',
-    'Street Food': '🥟',
-    'Ambience': '🌿',
-    'Themed Dining': '🕯️',
-    'Heritage Dining': '🏛️',
-    'Restaurant & Pub': '🍹'
-  };
-
   var CATEGORY_ORDER = [
     'Local Classics',
     'Sweets',
@@ -25,17 +13,17 @@
     'Restaurant & Pub'
   ];
 
-  var EATERY_ICONS = {
-    'mysore-mylari': '🫓',
-    'world-of-mysore-pak': '🍮',
-    'corner-house': '🍨',
-    'hotel-highpark': '🌇',
-    'hill-special-momos': '🥟',
-    'olive-garden': '🌿',
-    'hotel-mahesh-prasad': '🍛',
-    'gufha': '🕯️',
-    'bopys': '🍹',
-    'the-green-hotel': '🏛️'
+  var EATERY_ALTS = {
+    'mysore-mylari': 'Storefront exterior and signage of Mysore Mylari restaurant',
+    'world-of-mysore-pak': 'Entrance and facade of World of Mysore Pak sweet shop',
+    'corner-house': 'Corner House Ice Creams brand logo',
+    'hotel-highpark': 'Illuminated rotating rooftop pavilion and evening view at Hotel Highpark',
+    'hill-special-momos': 'Food stall signage at Hill Special Momos',
+    'olive-garden': 'Leafy open-air garden pathway and dining pavilions at Olive Garden',
+    'hotel-mahesh-prasad': 'Storefront facade of Hotel Mahesh Prasad',
+    'gufha': 'Dim-lit rocky cave-themed dining interior at Gufha',
+    'bopys': "Warm brick-walled dining interior and signage at Bopy's",
+    'the-green-hotel': 'White heritage palace building and flower gardens at The Green Hotel'
   };
 
   var fadeTimerId = null;
@@ -48,14 +36,28 @@
     );
   }
 
-  function getIconForEatery(eatery) {
-    if (eatery && EATERY_ICONS[eatery.id]) {
-      return EATERY_ICONS[eatery.id];
+  function getAltText(eatery) {
+    if (eatery && eatery.imageAlt) {
+      return eatery.imageAlt;
     }
-    if (eatery && CATEGORY_ICONS[eatery.category]) {
-      return CATEGORY_ICONS[eatery.category];
+    if (eatery && EATERY_ALTS[eatery.id]) {
+      return EATERY_ALTS[eatery.id];
     }
-    return '🍽️';
+    if (eatery && eatery.name) {
+      return eatery.knownFor ? (eatery.knownFor + ' at ' + eatery.name) : eatery.name;
+    }
+    return 'Mysuru eatery';
+  }
+
+  function createFallbackMedia(eatery) {
+    var fallback = createEl('div', 'eatery-media-fallback');
+    var initial = (eatery && eatery.name && eatery.name.trim())
+      ? eatery.name.trim().charAt(0).toUpperCase()
+      : 'M';
+    var letter = createEl('span', 'eatery-fallback-initial', initial);
+    letter.setAttribute('aria-hidden', 'true');
+    fallback.appendChild(letter);
+    return fallback;
   }
 
   function getCategories(list) {
@@ -106,18 +108,27 @@
     var card = createEl('article', 'eatery-card w-100 d-flex flex-column');
     card.style.setProperty('--eatery-delay', (Math.min(index, 4) * 20) + 'ms');
 
-    var header = createEl('div', 'd-flex align-items-center gap-3 mb-3');
+    var media = createEl('div', 'eatery-media');
+    media.appendChild(createEl('span', 'eatery-category-badge', eatery.category));
 
-    var iconCircle = createEl('div', 'eatery-icon-circle flex-shrink-0');
-    iconCircle.setAttribute('aria-hidden', 'true');
-    iconCircle.appendChild(createEl('span', 'eatery-icon-glyph', getIconForEatery(eatery)));
+    if (eatery && eatery.image) {
+      var img = createEl('img', 'eatery-card-img');
+      img.src = eatery.image;
+      img.alt = getAltText(eatery);
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', function () {
+        if (img.parentNode === media) {
+          media.replaceChild(createFallbackMedia(eatery), img);
+        }
+      });
+      media.appendChild(img);
+    } else {
+      media.appendChild(createFallbackMedia(eatery));
+    }
 
-    var titleWrap = createEl('div', 'min-w-0');
-    titleWrap.appendChild(createEl('span', 'eatery-category-badge', eatery.category));
-    titleWrap.appendChild(createEl('h2', 'eatery-name h4 fw-bold mt-1 mb-0', eatery.name));
-
-    header.appendChild(iconCircle);
-    header.appendChild(titleWrap);
+    var body = createEl('div', 'eatery-card-body d-flex flex-column flex-grow-1');
+    body.appendChild(createEl('h2', 'eatery-name h4 fw-bold mb-2', eatery.name));
 
     var knownFor = createEl('p', 'eatery-known-for mb-2');
     knownFor.appendChild(createEl('span', 'eatery-known-label', 'Known for: '));
@@ -149,10 +160,12 @@
     mapBtn.appendChild(extIcon);
     footer.appendChild(mapBtn);
 
-    card.appendChild(header);
-    card.appendChild(knownFor);
-    card.appendChild(desc);
-    card.appendChild(footer);
+    body.appendChild(knownFor);
+    body.appendChild(desc);
+    body.appendChild(footer);
+
+    card.appendChild(media);
+    card.appendChild(body);
 
     col.appendChild(card);
     return col;
