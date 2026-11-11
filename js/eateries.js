@@ -186,19 +186,19 @@
     return col;
   }
 
-  function updateCountLabel(countEl, count, category) {
+  function updateCountLabel(countEl, count, totalCount, category) {
     if (!countEl) {
       return;
     }
-    var noun = count === 1 ? 'spot' : 'spots';
+    var favNoun = totalCount === 1 ? 'local favourite' : 'local favourites';
     if (category === 'All') {
-      countEl.textContent = 'Showing all ' + count + ' food ' + noun + ' in Mysuru';
+      countEl.textContent = totalCount + ' ' + favNoun + ' to try';
     } else {
-      countEl.textContent = 'Showing ' + count + ' ' + noun + ' in ' + category;
+      countEl.textContent = 'Showing ' + count + ' of ' + totalCount + ' ' + favNoun;
     }
   }
 
-  function renderGrid(gridEl, countEl, items, category) {
+  function renderGrid(gridEl, countEl, items, totalCount, category) {
     if (!gridEl) {
       return;
     }
@@ -210,7 +210,7 @@
     }
 
     gridEl.appendChild(fragment);
-    updateCountLabel(countEl, items.length, category);
+    updateCountLabel(countEl, items.length, totalCount, category);
   }
 
   function filterEateries(allItems, category) {
@@ -261,13 +261,13 @@
 
       if (prefersReducedMotion()) {
         gridEl.classList.remove('is-fading');
-        renderGrid(gridEl, countEl, filtered, category);
+        renderGrid(gridEl, countEl, filtered, allItems.length, category);
         return;
       }
 
       gridEl.classList.add('is-fading');
       fadeTimerId = window.setTimeout(function () {
-        renderGrid(gridEl, countEl, filtered, category);
+        renderGrid(gridEl, countEl, filtered, allItems.length, category);
         gridEl.classList.remove('is-fading');
         fadeTimerId = null;
       }, 140);
@@ -282,7 +282,7 @@
         chip.setAttribute('aria-pressed', cat === 'All' ? 'true' : 'false');
         chip.setAttribute(
           'aria-label',
-          cat === 'All' ? 'Show all eateries' : 'Filter eateries by ' + cat
+          cat === 'All' ? 'Show all listed local favourites' : 'Filter eateries by ' + cat
         );
         if (cat === 'All') {
           chip.classList.add('active');
@@ -294,7 +294,7 @@
       })(categories[i]);
     }
 
-    renderGrid(gridEl, countEl, allItems, 'All');
+    renderGrid(gridEl, countEl, allItems, allItems.length, 'All');
   }
 
   if (document.readyState === 'loading') {
