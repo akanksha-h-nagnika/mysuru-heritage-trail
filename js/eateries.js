@@ -103,7 +103,7 @@
   }
 
   function createEateryCard(eatery, index) {
-    var col = createEl('div', 'col-12 col-md-6 col-lg-4 d-flex');
+    var col = createEl('div', 'col-12 col-md-6 d-flex');
 
     var card = createEl('article', 'eatery-card w-100 d-flex flex-column');
     card.setAttribute('data-eatery-id', eatery.id);
@@ -154,7 +154,7 @@
     var footer = createEl('div', 'mt-auto pt-2');
     var mapBtn = createEl(
       'a',
-      'btn btn-outline-maroon w-100 rounded-pill d-inline-flex align-items-center justify-content-center gap-2 eatery-maps-btn'
+      'btn btn-outline-maroon w-100 d-inline-flex align-items-center justify-content-center gap-2 eatery-maps-btn'
     );
     mapBtn.href = eatery.mapsUrl;
     mapBtn.target = '_blank';

@@ -5,11 +5,13 @@
   'use strict';
 
   var mapInstance = null;
+  var routeLayer = null;
   var stopsLayer = null;
   var eateriesLayer = null;
   var tileErrorCount = 0;
   var tileLoadedOnce = false;
   var currentViewMode = 'road';
+  var currentMapScope = 'all';
 
   function getPlacesList() {
     if (typeof window !== 'undefined' && Array.isArray(window.places)) {
@@ -102,16 +104,21 @@
   function populateStopMarkers() {
     if (!mapInstance || !stopsLayer || !window.L) return [];
 
+    if (routeLayer) {
+      routeLayer.clearLayers();
+    }
     stopsLayer.clearLayers();
     var placesList = getPlacesList();
     var stamps = getStampsSafe();
     var markers = [];
+    var routeCoords = [];
 
     for (var i = 0; i < placesList.length; i++) {
       var place = placesList[i];
       if (!place || typeof place.lat !== 'number' || typeof place.lng !== 'number') {
         continue;
       }
+      routeCoords.push([place.lat, place.lng]);
       var stopNum = i + 1;
       var isStamped = Boolean(stamps[place.id]);
       var marker = window.L.marker([place.lat, place.lng], {
@@ -119,6 +126,7 @@
         title: stopNum + '. ' + place.name + (isStamped ? ' (Visited)' : ''),
         alt: stopNum + '. ' + place.name
       });
+      marker.__placeId = place.id;
 
       marker.bindTooltip(
         stopNum + '. ' + place.name + (isStamped ? ' — Stamped' : ''),
@@ -135,6 +143,16 @@
 
       marker.addTo(stopsLayer);
       markers.push(marker);
+    }
+
+    if (routeLayer && routeCoords.length > 1) {
+      window.L.polyline(routeCoords, {
+        color: '#7B2D26',
+        weight: 2.5,
+        opacity: 0.62,
+        dashArray: '6 8',
+        interactive: false
+      }).addTo(routeLayer);
     }
 
     return markers;
@@ -168,19 +186,44 @@
     return markers;
   }
 
-  function fitAllVisibleMarkers() {
+  function fitMapToScope(scope) {
     if (!mapInstance || !window.L) return;
+    var activeScope = scope || currentMapScope || 'all';
     var layers = [];
+
     if (stopsLayer) {
-      stopsLayer.eachLayer(function (l) { layers.push(l); });
+      stopsLayer.eachLayer(function (l) {
+        if (activeScope === 'core') {
+          if (l.__placeId !== 'brindavan-gardens' && l.__placeId !== 'chamundi-hills') {
+            layers.push(l);
+          }
+        } else {
+          layers.push(l);
+        }
+      });
     }
-    if (eateriesLayer && mapInstance.hasLayer(eateriesLayer)) {
+    if (activeScope === 'all' && eateriesLayer && mapInstance.hasLayer(eateriesLayer)) {
       eateriesLayer.eachLayer(function (l) { layers.push(l); });
     }
     if (!layers.length) return;
 
     var group = window.L.featureGroup(layers);
     mapInstance.fitBounds(group.getBounds(), { padding: [36, 36] });
+  }
+
+  function setMapScope(scope) {
+    currentMapScope = scope === 'core' ? 'core' : 'all';
+    var allBtn = document.getElementById('btn-map-scope-all');
+    var coreBtn = document.getElementById('btn-map-scope-core');
+    if (allBtn) {
+      allBtn.classList.toggle('active', currentMapScope === 'all');
+      allBtn.setAttribute('aria-pressed', currentMapScope === 'all' ? 'true' : 'false');
+    }
+    if (coreBtn) {
+      coreBtn.classList.toggle('active', currentMapScope === 'core');
+      coreBtn.setAttribute('aria-pressed', currentMapScope === 'core' ? 'true' : 'false');
+    }
+    fitMapToScope(currentMapScope);
   }
 
   function syncEateriesVisibility() {
@@ -246,6 +289,7 @@
 
       tileLayer.addTo(mapInstance);
 
+      routeLayer = window.L.layerGroup().addTo(mapInstance);
       stopsLayer = window.L.layerGroup().addTo(mapInstance);
       eateriesLayer = window.L.layerGroup();
 
@@ -258,12 +302,12 @@
     syncEateriesVisibility();
 
     mapInstance.invalidateSize();
-    fitAllVisibleMarkers();
+    fitMapToScope(currentMapScope);
 
     window.setTimeout(function () {
       if (mapInstance && currentViewMode === 'map') {
         mapInstance.invalidateSize();
-        fitAllVisibleMarkers();
+        fitMapToScope(currentMapScope);
       }
     }, 80);
   }
@@ -336,6 +380,19 @@
         if (mapInstance) {
           syncEateriesVisibility();
         }
+      });
+    }
+
+    var allScopeBtn = document.getElementById('btn-map-scope-all');
+    var coreScopeBtn = document.getElementById('btn-map-scope-core');
+    if (allScopeBtn) {
+      allScopeBtn.addEventListener('click', function () {
+        setMapScope('all');
+      });
+    }
+    if (coreScopeBtn) {
+      coreScopeBtn.addEventListener('click', function () {
+        setMapScope('core');
       });
     }
 

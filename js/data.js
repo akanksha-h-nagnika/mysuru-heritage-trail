@@ -8,6 +8,7 @@ var places = [
     lat: 12.3051, // VERIFY
     lng: 76.6551, // VERIFY
     shortTagline: "The Crown Jewel of the Wadiyars",
+    cardSummary: "Designed by Henry Irwin and completed in 1912, Amba Vilas Palace blends Indo-Saracenic domes, carved colonnades, and the royal Durbar Hall as the historic seat of the Wadiyars.",
     description: "Commissioned after the old wooden palace was destroyed by fire during a royal wedding in 1897, the current Amba Vilas Palace was designed by British architect Henry Irwin. Completed in 1912 for Maharaja Krishnaraja Wadiyar IV, it stands as an enduring masterpiece of Indo-Saracenic architecture, seamlessly harmonizing Hindu, Mughal, Rajput, and Gothic architectural traditions. For generations, this palace served as the sovereign seat of the Wadiyar dynasty that ruled the Kingdom of Mysore.",
     facts: [
       "Illuminated by nearly 100,000 incandescent bulbs on Sundays, state holidays, and during the Dasara festival.",
@@ -49,6 +50,7 @@ var places = [
     lat: 12.3077, // VERIFY
     lng: 76.6500, // VERIFY
     shortTagline: "Royal Pavilion & Treasury of Classical Indian Art",
+    cardSummary: "Built in 1861 and opened as a public gallery in 1915, Jaganmohan Palace houses Raja Ravi Varma oils, S.L. Haldankar's Glow of Hope, and early Mysore assembly halls.",
     description: "Constructed in 1861 under Maharaja Mummadi Krishnaraja Wadiyar III, Jaganmohan Palace originally served as the alternate private residence for the royal family while the main palace was being rebuilt. In 1915, during the reign of Krishnaraja Wadiyar IV, this exquisite palace was converted into the Sri Jayachamarajendra Art Gallery. Beyond its regal residential history, the palace's grand central hall famously hosted the early legislative assembly sessions of Mysore, marking a milestone in Karnataka's democratic history.",
     facts: [
       "Houses one of the world's most significant original collections of oil paintings by celebrated royal artist Raja Ravi Varma.",
@@ -90,6 +92,7 @@ var places = [
     lat: 12.3210, // VERIFY
     lng: 76.6584, // VERIFY
     shortTagline: "Neo-Gothic Majesty with Twin Soaring Spires",
+    cardSummary: "Commissioned in 1936 and inspired by Germany's Cologne Cathedral, this Neo-Gothic church rises with 175-foot twin spires, French stained glass, and a subterranean crypt.",
     description: "Designed by French architect Franz Jansen, St. Philomena's Cathedral was commissioned in 1936 under the progressive patronage of Maharaja Krishnaraja Wadiyar IV for Mysore's Christian community. Drawing direct inspiration from the Cologne Cathedral in Germany, its majestic twin spires soar 175 feet high, dominating the city skyline. Below the main altar lies a sacred subterranean catacomb preserving a third-century relic of Saint Philomena, making it one of Asia's largest and most reverent cathedrals.",
     facts: [
       "The twin Gothic spires rise to a height of 175 feet (approximately 53 meters).",
@@ -131,6 +134,7 @@ var places = [
     lat: 12.3106, // VERIFY
     lng: 76.6524, // VERIFY
     shortTagline: "Centuries-Old Living Heritage Bazaar of Mysuru",
+    cardSummary: "Established in the late nineteenth century along Sayyaji Rao Road, Devaraja Market spans timber-roofed arcades brimming with Mysore Mallige jasmine, spices, kumkuma, and sandalwood.",
     description: "Established during the reign of Maharaja Chamaraja Wadiyar IX in the late nineteenth century, Devaraja Market is Mysuru's oldest and most vibrant municipal trading bazaar. Built with traditional open courtyard architecture, timber rafters, and covered arcades, this bustling marketplace continues to be the aromatic heartbeat of the city. For over a century, local vendors have gathered here to trade indigenous produce, traditional Mysore betel leaves, fragrances, and heritage handicrafts.",
     facts: [
       "Sprawls over 3 acres with more than 800 individual heritage stalls arranged in specialized rows.",
@@ -172,6 +176,7 @@ var places = [
     lat: 12.2995, // VERIFY
     lng: 76.6736, // VERIFY
     shortTagline: "Nature Sanctuary & Royal Aviary",
+    cardSummary: "Created beneath Chamundi Hills by Maharaja Chamaraja Wadiyar, this ninety-acre urban wetland now shelters a landscaped butterfly park and India's largest walk-through aviary.",
     description: "Constructed in the early twentieth century by Maharaja Chamaraja Wadiyar as a vital percolation lake for water management, Karanji Lake spans over ninety acres at the foot of Chamundi Hills. Flanked by the stately Lalitha Mahal Palace, it was transformed into a serene ecological sanctuary featuring landscaped butterfly parks and India's largest walk-through aviary. Today, it stands as an enduring testament to the Wadiyars' visionary urban wetlands and environmental foresight.",
     facts: [
       "Houses India's largest walk-through aviary, measuring 60 meters long, 40 meters wide, and 20 meters high.",
@@ -213,6 +218,7 @@ var places = [
     lat: 12.3022, // VERIFY
     lng: 76.6641, // VERIFY
     shortTagline: "One of the Oldest and Most Acclaimed Zoos in Asia",
+    cardSummary: "Founded in 1892 as a royal menagerie and opened to visitors in 1902, Sri Chamarajendra Zoological Gardens spans 157 acres known for naturalistic habitats and wildlife conservation.",
     description: "Created in 1892 by Maharaja Chamaraja Wadiyar X, the Sri Chamarajendra Zoological Gardens ranks among the oldest and most pioneering zoological gardens in the world. Originally envisioned as a private royal menagerie on ten acres of the summer palace grounds, it was expanded by German landscaper G.H. Krumbeigel. Opened to the general public in 1902, the zoo achieved global acclaim for masterminding ethical naturalized enclosures, conservation breeding, and animal adoption initiatives.",
     facts: [
       "Sprawls across 157 acres featuring lush heritage botanic flora alongside animal habitats.",
@@ -254,6 +260,7 @@ var places = [
     lat: 12.3168, // VERIFY
     lng: 76.6435, // VERIFY
     shortTagline: "Steam Heritage & Vintage Royal Saloons",
+    cardSummary: "Inaugurated in 1979 beside Mysuru Junction, India's second rail museum preserves vintage Mysore State Railway locomotives alongside the opulent 1899 Royal Dining Saloon.",
     description: "Inaugurated in 1979 by Indian Railways, the Mysuru Railway Museum was the second such rail museum established in the nation after New Delhi. Situated adjacent to Mysuru Junction railway station, this outdoor museum pays tribute to Karnataka's historic rail development under the Mysore State Railway. Its crown jewel is the 1899 Royal Dining Saloon of the Maharaja of Mysore, complete with vintage mahogany woodwork, royal crests, and century-old narrow-gauge steam locomotives.",
     facts: [
       "Houses the opulent 1899 Maharani's Saloon carriage with a Victorian kitchen and original telephone system.",
@@ -295,6 +302,7 @@ var places = [
     lat: 12.2974, // VERIFY
     lng: 76.6924, // VERIFY
     shortTagline: "Italianate Renaissance Masterpiece Beneath the Hills",
+    cardSummary: "Built in 1921 by architect E.W. Fritchley to host royal guests, this pure white palace pairs a St. Paul's-inspired central dome with sweeping Italian marble staircases.",
     description: "Commissioned in 1921 by Maharaja Krishnaraja Wadiyar IV, Lalitha Mahal was erected as an opulent guest palace for the Viceroy of India and esteemed royal visitors. Designed by Bombay architect E.W. Fritchley, its architecture is modeled after St. Paul's Cathedral in London, distinguished by a gleaming central dome and Italian marble colonnades. Situated on an elevated ridge near Chamundi Hills, this pure white palace now operates as an iconic heritage hotel.",
     facts: [
       "Designed with a monumental central cupola dome directly inspired by Sir Christopher Wren's St. Paul's Cathedral.",
@@ -336,6 +344,7 @@ var places = [
     lat: 12.2725, // VERIFY
     lng: 76.6708, // VERIFY
     shortTagline: "Sacred Peak and Spiritual Sentinel of Mysuru",
+    cardSummary: "Crowned by the Sri Chamundeshwari Temple over a thousand meters up, Chamundi Hills leads climbers past 1,008 stone steps and the carved monolithic Nandi bull.",
     description: "Rising over a thousand meters above sea level, Chamundi Hills is crowned by the ancient Sri Chamundeshwari Temple. Dedicated to the warrior goddess Durga who slew the demon Mahishasura, this sacred summit gave the city its original name, Mahishooru. In 1659, Maharaja Dodda Devaraja Wadiyar commissioned 1,008 stone steps scaling the hillside. Halfway along this climb rests the legendary monolithic Nandi bull, carved from a single black granite boulder.",
     facts: [
       "The monolithic Nandi statue sits at the 700th step, measuring over 15 feet high and 24 feet long.",
@@ -377,6 +386,7 @@ var places = [
     lat: 12.4216, // VERIFY
     lng: 76.5728, // VERIFY
     shortTagline: "Terraced Botanical Eden & Dancing Musical Fountains",
+    cardSummary: "Opened in 1932 below Sir M. Visvesvaraya's KRS Dam, sixty terraced garden acres stretch along the Kaveri River with illuminated cascades and musical fountains.",
     description: "Conceived in 1927 and formally opened in 1932 by Sir Mirza Ismail, the visionary Dewan of Mysore, Brindavan Gardens adjoins the monumental Krishnaraja Sagara (KRS) Dam. Engineered across the sacred Kaveri River by legendary statesman Bharat Ratna Sir M. Visvesvaraya, the complex blends engineering with aesthetic marvel. Modeled on Kashmir's Mughal Shalimar Gardens, its sixty terraced acres feature cascading waterways, lush horticultural parterres, and illuminated musical dancing fountains synchronized to classical melodies.",
     facts: [
       "Spans 60 acres across three tiered terraces right beneath the 2-kilometer-wide KRS Dam.",

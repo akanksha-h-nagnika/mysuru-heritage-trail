@@ -155,42 +155,37 @@
     ].join('\n');
   }
 
-  // Build Status Label Pill HTML
+  // Build Status Label HTML
   function buildStatusPillHtml(stampDate) {
     if (stampDate) {
-      return '<span class="badge stamp-pill-status badge-stamped-date px-2 py-1"><i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i> Stamped on ' + stampDate + '</span>';
+      return '<span class="stamp-pill-status badge-stamped-date px-2 py-1"><i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i> Stamped on ' + stampDate + '</span>';
     }
-    return '<span class="badge bg-secondary-subtle text-dark px-2 py-1 stamp-pill-status"><i class="bi bi-circle me-1" aria-hidden="true"></i> Unexplored</span>';
+    return '<span class="stamp-pill-status status-unexplored"><i class="bi bi-circle me-1" aria-hidden="true"></i> Unexplored</span>';
   }
 
   // Build the Description Card
   function createDescCardHtml(place, index, stampDate) {
     var stopNum = String(index + 1).padStart(2, '0');
     var isStamped = Boolean(stampDate);
-
-    var shortDesc = place.description || '';
-    if (shortDesc.length > 210) {
-      var trimmed = shortDesc.substring(0, 205);
-      shortDesc = trimmed.substring(0, trimmed.lastIndexOf(' ')) + '...';
-    }
+    var shortDesc = place.cardSummary || place.description || '';
 
     return [
-      '<div class="card trail-desc-card shadow-sm p-4 ' + (isStamped ? 'card-stamped' : '') + '">',
+      '<div class="card trail-desc-card p-4 ' + (isStamped ? 'card-stamped' : '') + '">',
       (isStamped ? createInkStampHtml(place.name, stampDate, false) : ''),
       '  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">',
-      '    <span class="badge bg-cream-subtle text-maroon fw-bold px-3 py-1 stop-counter-pill">',
-      '      STOP #' + stopNum,
+      '    <span class="stop-counter-pill">',
+      '      STOP ' + stopNum,
       '    </span>',
       '    ' + buildStatusPillHtml(stampDate),
       '  </div>',
       '  <h3 class="place-name mb-1">' + place.name + '</h3>',
-      '  <p class="place-tagline text-muted small mb-2 fst-italic">' + place.shortTagline + '</p>',
+      '  <p class="place-tagline small mb-2 fst-italic">' + place.shortTagline + '</p>',
       '  <p class="place-short-desc mb-3">' + shortDesc + '</p>',
-      '  <div class="d-flex flex-wrap gap-2 pt-2 border-top border-light-subtle">',
-      '    <button type="button" class="btn btn-sm btn-outline-maroon rounded-pill px-3 py-2 btn-explore" data-place-id="' + place.id + '" aria-label="Explore details for ' + place.name + '">',
+      '  <div class="d-flex flex-wrap gap-2 pt-3 border-top trail-card-actions">',
+      '    <button type="button" class="btn btn-sm btn-outline-maroon px-3 py-2 btn-explore" data-place-id="' + place.id + '" aria-label="Explore details for ' + place.name + '">',
       '      <i class="bi bi-info-circle me-1" aria-hidden="true"></i> Explore',
       '    </button>',
-      '    <button type="button" class="btn btn-sm btn-gold rounded-pill px-3 py-2 btn-quiz" data-place-id="' + place.id + '" aria-label="Take the quiz for ' + place.name + '">',
+      '    <button type="button" class="btn btn-sm btn-gold px-3 py-2 btn-quiz" data-place-id="' + place.id + '" aria-label="Take the quiz for ' + place.name + '">',
       '      <i class="bi bi-patch-question me-1" aria-hidden="true"></i> Take the Quiz',
       '    </button>',
       '  </div>',
@@ -459,10 +454,9 @@
       var modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
       modalInstance.show();
     }
-    launchGoldenConfetti(null);
   }
 
-  // Stamp Slam Celebration Sequence
+  // Tactile Ink-Press Stamp Sequence
   function celebrateStamp(placeId, result) {
     if (!result || !result.awarded) return;
 
@@ -478,34 +472,26 @@
       });
     }
 
-    // Play slam-down ink stamp, card gold tint & update UI counters
+    // Play ink stamp settle, card warm gold border pulse & update UI counters
     updateStopStampedUI(placeId, result.date, true);
 
-    // Small screen shake & golden confetti burst at impact (skipped when reduced motion preferred)
-    if (!reduced) {
+    if (!reduced && card) {
+      card.classList.remove('card-stamp-pulse');
+      void card.offsetWidth;
+      card.classList.add('card-stamp-pulse');
       setTimeout(function () {
-        var mainEl = document.querySelector('.trail-main');
-        if (mainEl) {
-          mainEl.classList.remove('screen-shake');
-          void mainEl.offsetWidth; // trigger reflow
-          mainEl.classList.add('screen-shake');
-          setTimeout(function () {
-            mainEl.classList.remove('screen-shake');
-          }, 480);
-        }
-
-        launchGoldenConfetti(card || row);
-      }, 220);
+        card.classList.remove('card-stamp-pulse');
+      }, 900);
     }
 
     // Sync gold fill on the road after smooth scroll settles
     setTimeout(updateRoadProgress, reduced ? 30 : 480);
 
-    // If all 10 stops are stamped, launch Trail Complete celebration!
+    // If all 10 stops are stamped, open Trail Complete celebration modal
     if (result.allComplete) {
       setTimeout(function () {
         showTrailCompleteCelebration();
-      }, reduced ? 200 : 1550);
+      }, reduced ? 200 : 1200);
     }
   }
 

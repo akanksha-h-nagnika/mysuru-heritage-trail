@@ -240,10 +240,7 @@
     if (completeBanner) {
       if (stampedCount === totalCount && totalCount > 0) {
         completeBanner.style.display = 'block';
-        if (!window._passportCelebrated) {
-          window._passportCelebrated = true;
-          launchPassportConfetti();
-        }
+        window._passportCelebrated = true;
       } else {
         completeBanner.style.display = 'none';
         window._passportCelebrated = false;

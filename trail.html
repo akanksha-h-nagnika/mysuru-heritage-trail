@@ -29,7 +29,13 @@
   <nav class="navbar navbar-expand-lg navbar-heritage sticky-top py-3">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-        <span class="fs-4" aria-hidden="true">⚜️</span>
+        <svg class="heritage-crest-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L13 4.5C15.5 6 17 8.2 17 10.5H7C7 8.2 8.5 6 11 4.5L12 2.5Z" fill="#F4C95D" stroke="#7B2D26" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M5 10.5H19V13H5V10.5Z" fill="#7B2D26"/>
+          <path d="M6.5 13V19M12 13V19M17.5 13V19" stroke="#7B2D26" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M9.2 19V16C9.2 14.8 10.4 14 12 14C13.6 14 14.8 14.8 14.8 16V19" stroke="#7B2D26" stroke-width="1.4"/>
+          <path d="M3.5 19.5H20.5" stroke="#7B2D26" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
         <span>Mysuru's Heritage Trail</span>
       </a>
 
@@ -68,9 +74,7 @@
     <div class="container">
       <div class="row justify-content-center">
         <div class="col-lg-8">
-          <span class="badge px-3 py-2 rounded-pill mb-3 trail-header-badge">
-            <i class="bi bi-compass me-1"></i> Interactive Heritage Expedition
-          </span>
+          <span class="heritage-eyebrow d-inline-block mb-2">Heritage Expedition • Ten Stops</span>
           <h1 class="trail-header-title mb-2">The Royal Trail of Mysuru</h1>
           <p class="trail-header-subtitle mb-4">
             Follow the winding royal road through 10 historic wonders. Explore each landmark, test your knowledge, and collect your verified passport stamps.
@@ -113,12 +117,18 @@
 
     <!-- Interactive Map View Section (Hidden until Map view is chosen) -->
     <section id="trail-map-section" class="container d-none pb-5" aria-label="Interactive Mysuru Heritage Trail Map">
-      <div class="trail-map-toolbar d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 px-3 py-2 rounded-4">
-        <div class="form-check m-0 d-flex align-items-center gap-2">
-          <input class="form-check-input trail-eateries-checkbox mt-0" type="checkbox" id="chk-show-eateries">
-          <label class="form-check-label fw-semibold text-maroon" for="chk-show-eateries">
-            Show eateries
-          </label>
+      <div class="trail-map-toolbar d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 px-3 py-2">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div class="form-check m-0 d-flex align-items-center gap-2">
+            <input class="form-check-input trail-eateries-checkbox mt-0" type="checkbox" id="chk-show-eateries">
+            <label class="form-check-label fw-semibold text-maroon" for="chk-show-eateries">
+              Show eateries
+            </label>
+          </div>
+          <div class="btn-group btn-group-sm trail-scope-group" role="group" aria-label="Map zoom region">
+            <button type="button" id="btn-map-scope-all" class="btn trail-scope-btn active" aria-pressed="true">All 10 Stops</button>
+            <button type="button" id="btn-map-scope-core" class="btn trail-scope-btn" aria-pressed="false">City Core</button>
+          </div>
         </div>
         <div class="d-flex flex-wrap align-items-center gap-3 small text-dark-brown">
           <span class="d-inline-flex align-items-center gap-1">
@@ -138,17 +148,23 @@
         Map background tiles couldn't load offline, but all heritage stop and eatery markers still work.
       </div>
 
-      <div id="trail-map-frame" class="trail-map-frame rounded-4 overflow-hidden">
+      <div id="trail-map-frame" class="trail-map-frame overflow-hidden">
         <div id="trail-map-canvas" class="trail-map-canvas" role="region" aria-label="Interactive map of Mysuru landmarks"></div>
       </div>
 
-      <div id="trail-map-offline-fallback" class="trail-map-offline-card d-none text-center p-4 p-md-5 rounded-4" role="alert">
-        <div class="fs-2 mb-2" aria-hidden="true">🗺️</div>
+      <div id="trail-map-offline-fallback" class="trail-map-offline-card d-none text-center p-4 p-md-5" role="alert">
+        <div class="mb-3" aria-hidden="true">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#7B2D26" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21" fill="#FFF8E1"/>
+            <line x1="9" y1="3" x2="9" y2="18"/>
+            <line x1="15" y1="6" x2="15" y2="21"/>
+          </svg>
+        </div>
         <h2 class="h4 fw-bold text-maroon mb-2">Interactive Map Unavailable Offline</h2>
         <p class="text-dark-brown mb-3 mx-auto" style="max-width: 480px;">
           We couldn't load the map right now (you may be offline). You can still explore all 10 heritage stops, 3D models, and quizzes in Road view.
         </p>
-        <button type="button" id="btn-map-back-to-road" class="btn btn-gold rounded-pill px-4 py-2 fw-semibold">
+        <button type="button" id="btn-map-back-to-road" class="btn btn-gold px-4 py-2 fw-semibold">
           <i class="bi bi-signpost-split me-1" aria-hidden="true"></i> Switch back to Road view
         </button>
       </div>
@@ -301,7 +317,12 @@
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close celebration modal"></button>
         </div>
         <div class="modal-body p-4 p-md-5 text-center bg-cream-card">
-          <div class="trail-complete-trophy-seal mb-3 mx-auto" aria-hidden="true">👑</div>
+          <div class="trail-complete-trophy-seal mb-3 mx-auto" aria-hidden="true">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L14.3 7.8L19.5 8.5L15.7 12.1L16.6 17.3L12 14.8L7.4 17.3L8.3 12.1L4.5 8.5L9.7 7.8L12 3Z" fill="#7B2D26" stroke="#7B2D26" stroke-width="1.2" stroke-linejoin="round"/>
+              <circle cx="12" cy="11.2" r="2.2" fill="#FFF8E1"/>
+            </svg>
+          </div>
           <span class="badge bg-success text-white rounded-pill px-3 py-2 mb-3 fs-6">
             <i class="bi bi-patch-check-fill me-1" aria-hidden="true"></i> 10 of 10 Stamps Collected
           </span>
@@ -325,7 +346,15 @@
   <!-- Shared Heritage Footer -->
   <footer class="footer-heritage py-4 text-center mt-5">
     <div class="container">
-      <p class="mb-1 fw-bold text-dark">Mysuru's Heritage Trail</p>
+      <p class="mb-1 fw-bold text-dark d-inline-flex align-items-center gap-2">
+        <svg class="heritage-crest-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L13 4.5C15.5 6 17 8.2 17 10.5H7C7 8.2 8.5 6 11 4.5L12 2.5Z" fill="#F4C95D" stroke="#7B2D26" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M5 10.5H19V13H5V10.5Z" fill="#7B2D26"/>
+          <path d="M6.5 13V19M12 13V19M17.5 13V19" stroke="#7B2D26" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M3.5 19.5H20.5" stroke="#7B2D26" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Mysuru's Heritage Trail</span>
+      </p>
       <p class="mb-1 text-muted small">Walk through the royal city's story.</p>
       <small class="text-muted" style="font-size: 0.78rem;">Photos used for illustration.</small>
     </div>
