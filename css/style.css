@@ -1207,20 +1207,6 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.44rem;
 }
 
-/* Small Screen Shake Animation on Stamp Slam */
-@keyframes smallScreenShake {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  15% { transform: translate3d(-5px, 3px, 0); }
-  30% { transform: translate3d(5px, -3px, 0); }
-  45% { transform: translate3d(-4px, -2px, 0); }
-  60% { transform: translate3d(4px, 2px, 0); }
-  75% { transform: translate3d(-2px, 1px, 0); }
-}
-
-.screen-shake {
-  animation: smallScreenShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-}
-
 /* Trail Complete Seal & Modal */
 .trail-complete-trophy-seal {
   width: 120px;
@@ -1794,10 +1780,7 @@ body.passport-page {
     transform: rotate(-14deg) !important;
     opacity: 0.92 !important;
   }
-  .screen-shake {
-    animation: none !important;
-    transform: none !important;
-  }
+  .trail-desc-card.card-stamp-pulse,
   .trail-stop-row,
   .model-placeholder-box,
   .trail-desc-card,
@@ -1808,11 +1791,16 @@ body.passport-page {
   .eatery-card-img,
   .eatery-card:hover .eatery-card-img,
   .eatery-card[data-eatery-id="mysore-mylari"]:hover .eatery-card-img,
+  .eatery-card[data-eatery-id="corner-house"]:hover .eatery-card-img,
   .filter-chip,
-  .eatery-maps-btn {
+  .eatery-maps-btn,
+  .feedback-checkmark-circle,
+  .feedback-checkmark-check,
+  .star-btn {
     animation: none !important;
     transition: none !important;
     transform: none !important;
+    stroke-dashoffset: 0 !important;
   }
 }
 
@@ -1999,3 +1987,191 @@ body.passport-page {
 .leaflet-container .map-eatery-popup a.btn-outline-maroon:focus-visible {
   color: #ffffff;
 }
+
+/* ==========================================================================
+   11. FEEDBACK PAGE (feedback.html)
+   ========================================================================== */
+
+.feedback-page {
+  background-color: var(--cream-bg);
+  min-height: 100vh;
+}
+
+.feedback-input,
+.feedback-select {
+  background-color: #FFFDF6;
+  border: 1.5px solid rgba(212, 160, 23, 0.45);
+  color: var(--warm-brown);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.feedback-input:focus,
+.feedback-select:focus {
+  background-color: #ffffff;
+  border-color: var(--soft-gold);
+  color: var(--warm-brown);
+  box-shadow: 0 0 0 0.25rem rgba(244, 201, 93, 0.35);
+}
+
+.feedback-input.is-invalid,
+.feedback-select.is-invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.2) !important;
+}
+
+.feedback-checkbox {
+  border-color: rgba(123, 45, 38, 0.4);
+  background-color: #FFFDF6;
+  border-radius: 4px;
+}
+
+.feedback-checkbox:checked {
+  background-color: var(--deep-maroon);
+  border-color: var(--deep-maroon);
+}
+
+.feedback-checkbox:focus {
+  border-color: var(--deep-maroon);
+  box-shadow: 0 0 0 0.25rem rgba(123, 45, 38, 0.2);
+}
+
+.star-rating-widget {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.65rem;
+  background-color: #FFFDF6;
+  border: 1.5px solid rgba(212, 160, 23, 0.45);
+  border-radius: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.star-rating-widget.is-invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.2) !important;
+}
+
+.star-btn {
+  background: transparent;
+  border: none;
+  padding: 0.2rem 0.25rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: #c9b48c;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.star-btn:focus-visible {
+  outline: 2px solid var(--deep-maroon);
+  outline-offset: 2px;
+}
+
+.star-btn.is-filled {
+  color: #e5a71a;
+  text-shadow: 0 1px 4px rgba(229, 167, 26, 0.35);
+}
+
+.star-btn:hover {
+  transform: scale(1.18);
+  color: #e5a71a;
+}
+
+.feedback-field-error {
+  color: #b71c1c;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.feedback-success-card {
+  background-color: #FFFDF6;
+  border: 2px solid var(--soft-gold);
+  box-shadow: 0 6px 20px rgba(74, 55, 40, 0.08);
+}
+
+.feedback-checkmark-wrap {
+  width: 56px;
+  height: 56px;
+}
+
+.feedback-checkmark-svg {
+  width: 56px;
+  height: 56px;
+  display: block;
+}
+
+.feedback-checkmark-circle {
+  stroke: #2e7d32;
+  stroke-width: 3;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: feedbackCircleStroke 0.55s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.feedback-checkmark-check {
+  stroke: #2e7d32;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: feedbackCheckStroke 0.35s cubic-bezier(0.65, 0, 0.45, 1) 0.45s forwards;
+}
+
+@keyframes feedbackCircleStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes feedbackCheckStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.feedback-card {
+  background-color: #FFFDF6;
+  border: 1.5px solid rgba(212, 160, 23, 0.35);
+  box-shadow: 0 2px 8px rgba(74, 55, 40, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feedback-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(74, 55, 40, 0.09);
+}
+
+.feedback-author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFF8E1 0%, #F4C95D 100%);
+  border: 2px solid var(--deep-maroon);
+  color: var(--deep-maroon);
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.feedback-empty-card {
+  background-color: #FFFDF6;
+  border: 1.5px dashed rgba(212, 160, 23, 0.55);
+}
+
+.feedback-card-comment {
+  color: var(--warm-brown);
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+

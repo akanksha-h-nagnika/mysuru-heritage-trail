@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Share Your Feedback | Mysuru's Heritage Trail</title>
+  <meta name="description" content="Share your feedback on Mysuru's Heritage Trail. Tell us about your journey through royal palaces, temples, bazaars, and local flavours.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FFF8E1'/%3E%3Cpath d='M12 3l1.2 2c2.3 1.4 3.8 3.5 3.8 5.8H7c0-2.3 1.5-4.4 3.8-5.8L12 3z' fill='%23F4C95D' stroke='%237B2D26' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M5 10.8h14v2.4H5v-2.4z' fill='%237B2D26'/%3E%3Cpath d='M6.5 13.2V19M12 13.2V19M17.5 13.2V19M3.5 19.5h17' stroke='%237B2D26' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Share Your Feedback | Mysuru's Heritage Trail">
+  <meta property="og:description" content="Share your feedback on Mysuru's Heritage Trail. Tell us about your journey through royal palaces, temples, bazaars, and local flavours.">
+  <meta property="og:image" content="images/img1.jpg">
+
+  <!-- Google Fonts: Playfair Display & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons CDN -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Heritage Theme & Page Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="feedback-page d-flex flex-column min-vh-100">
+
+  <!-- Shared Bootstrap Heritage Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-heritage sticky-top py-3">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <svg class="heritage-crest-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L13 4.5C15.5 6 17 8.2 17 10.5H7C7 8.2 8.5 6 11 4.5L12 2.5Z" fill="#F4C95D" stroke="#7B2D26" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M5 10.5H19V13H5V10.5Z" fill="#7B2D26"/>
+          <path d="M6.5 13V19M12 13V19M17.5 13V19" stroke="#7B2D26" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M9.2 19V16C9.2 14.8 10.4 14 12 14C13.6 14 14.8 14.8 14.8 16V19" stroke="#7B2D26" stroke-width="1.4"/>
+          <path d="M3.5 19.5H20.5" stroke="#7B2D26" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Mysuru's Heritage Trail</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarContent">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="trail.html">Trail</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="eateries.html">Eateries</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="passport.html">Passport</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="feedback.html">Feedback</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content" class="flex-grow-1 py-4 py-md-5">
+    <div class="container" style="max-width: 760px;">
+
+      <!-- Hero Header -->
+      <header class="text-center mb-4 mb-md-5">
+        <span class="heritage-eyebrow d-inline-block mb-2">Visitor Travelogue</span>
+        <h1 class="display-5 font-display fw-bold text-maroon mb-2">Share Your Feedback</h1>
+        <p class="lead eateries-subtitle mx-auto mb-0" style="max-width: 580px;">
+          Tell us how your walk through Mysuru's heritage went.
+        </p>
+      </header>
+
+      <!-- Thank-you Message (Hidden by default) -->
+      <div id="feedback-success-card" class="feedback-success-card p-4 rounded-4 mb-4 text-center" style="display: none;" role="status" aria-live="polite">
+        <div class="feedback-checkmark-wrap mb-3 mx-auto" aria-hidden="true">
+          <svg class="feedback-checkmark-svg" viewBox="0 0 52 52">
+            <circle class="feedback-checkmark-circle" cx="26" cy="26" r="23" fill="none" />
+            <path class="feedback-checkmark-check" fill="none" d="M14 27l8 8 16-16" />
+          </svg>
+        </div>
+        <h2 id="success-heading" class="h4 font-display text-maroon mb-2">Thank You!</h2>
+        <p id="success-message" class="mb-0 text-muted"></p>
+      </div>
+
+      <!-- Feedback Form Card -->
+      <div class="passport-booklet p-3 p-md-4 rounded-4 shadow-sm mb-5">
+        <div class="passport-inner-border p-3 p-md-4 rounded-3">
+          <form id="feedback-form" novalidate>
+
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="feedback-name" class="form-label fw-semibold text-maroon">
+                Your Name <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="feedback-name"
+                name="name"
+                class="form-control feedback-input"
+                placeholder="e.g. Ananya Rao"
+                maxlength="40"
+                required
+                aria-required="true"
+                aria-describedby="name-help name-error"
+                aria-invalid="false"
+                autocomplete="name"
+              >
+              <div id="name-help" class="form-text small text-muted">2 to 40 characters, letters, spaces and basic punctuation only.</div>
+              <div id="name-error" class="feedback-field-error small text-danger mt-1" role="alert" aria-live="polite" style="display: none;"></div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="feedback-email" class="form-label fw-semibold text-maroon">
+                Email Address <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="feedback-email"
+                name="email"
+                class="form-control feedback-input"
+                placeholder="name@example.com"
+                required
+                aria-required="true"
+                aria-describedby="email-help email-error"
+                aria-invalid="false"
+                autocomplete="email"
+              >
+              <div id="email-help" class="form-text small text-muted">We will never display your email publicly.</div>
+              <div id="email-error" class="feedback-field-error small text-danger mt-1" role="alert" aria-live="polite" style="display: none;"></div>
+            </div>
+
+            <!-- Overall Experience: 5-Star Rating Selector -->
+            <div class="mb-3">
+              <label id="rating-label" class="form-label fw-semibold text-maroon d-block mb-1">
+                Overall Experience <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <div class="d-flex align-items-center flex-wrap gap-2">
+                <div
+                  id="star-rating-widget"
+                  class="star-rating-widget"
+                  role="radiogroup"
+                  aria-labelledby="rating-label"
+                  aria-required="true"
+                  aria-describedby="rating-desc rating-error"
+                >
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="1 star of 5" data-star="1" tabindex="0">
+                    <i class="bi bi-star" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="2 stars of 5" data-star="2" tabindex="-1">
+                    <i class="bi bi-star" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="3 stars of 5" data-star="3" tabindex="-1">
+                    <i class="bi bi-star" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="4 stars of 5" data-star="4" tabindex="-1">
+                    <i class="bi bi-star" aria-hidden="true"></i>
+                  </button>
+                  <button type="button" class="star-btn" role="radio" aria-checked="false" aria-label="5 stars of 5" data-star="5" tabindex="-1">
+                    <i class="bi bi-star" aria-hidden="true"></i>
+                  </button>
+                </div>
+                <span id="rating-label-text" class="small fw-semibold text-maroon" aria-live="polite"></span>
+              </div>
+              <div id="rating-desc" class="visually-hidden">Use arrow keys left and right to adjust your star rating from 1 to 5.</div>
+              <div id="rating-error" class="feedback-field-error small text-danger mt-1" role="alert" aria-live="polite" style="display: none;"></div>
+            </div>
+
+            <!-- Favourite Stop -->
+            <div class="mb-3">
+              <label for="feedback-favourite-stop" class="form-label fw-semibold text-maroon">
+                Favourite Stop
+              </label>
+              <select id="feedback-favourite-stop" name="favouriteStop" class="form-select feedback-select">
+                <option value="">No favourite yet</option>
+              </select>
+            </div>
+
+            <!-- What did you like? Checkboxes -->
+            <div class="mb-3">
+              <fieldset>
+                <legend class="form-label fw-semibold text-maroon fs-6 mb-2">
+                  What did you like?
+                </legend>
+                <div class="row g-2">
+                  <div class="col-sm-6">
+                    <div class="form-check">
+                      <input class="form-check-input feedback-checkbox" type="checkbox" id="like-3d" value="3D models">
+                      <label class="form-check-label" for="like-3d">3D models</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check">
+                      <input class="form-check-input feedback-checkbox" type="checkbox" id="like-quizzes" value="Quizzes">
+                      <label class="form-check-label" for="like-quizzes">Quizzes</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check">
+                      <input class="form-check-input feedback-checkbox" type="checkbox" id="like-stamps" value="Passport stamps">
+                      <label class="form-check-label" for="like-stamps">Passport stamps</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check">
+                      <input class="form-check-input feedback-checkbox" type="checkbox" id="like-eateries" value="Eateries guide">
+                      <label class="form-check-label" for="like-eateries">Eateries guide</label>
+                    </div>
+                  </div>
+                  <div class="col-sm-6">
+                    <div class="form-check">
+                      <input class="form-check-input feedback-checkbox" type="checkbox" id="like-design" value="Overall design">
+                      <label class="form-check-label" for="like-design">Overall design</label>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+            </div>
+
+            <!-- Comments -->
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-baseline mb-1">
+                <label for="feedback-comments" class="form-label fw-semibold text-maroon mb-0">
+                  Comments <span class="text-danger" aria-hidden="true">*</span>
+                </label>
+                <span id="comments-counter" class="small text-muted" aria-live="polite">0 / 500 characters</span>
+              </div>
+              <textarea
+                id="feedback-comments"
+                name="comments"
+                class="form-control feedback-input"
+                rows="4"
+                maxlength="500"
+                placeholder="Share details of your experience, favourite sights, or tips for other travellers..."
+                required
+                aria-required="true"
+                aria-describedby="comments-help comments-error"
+                aria-invalid="false"
+              ></textarea>
+              <div id="comments-help" class="form-text small text-muted">10 to 500 characters.</div>
+              <div id="comments-error" class="feedback-field-error small text-danger mt-1" role="alert" aria-live="polite" style="display: none;"></div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="text-center mt-4">
+              <button
+                type="submit"
+                id="feedback-submit-btn"
+                class="btn btn-gold rounded-pill px-4 py-2 fw-semibold"
+                disabled
+              >
+                Submit Feedback
+              </button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- Recent Feedback Section -->
+      <section class="mt-4" aria-labelledby="recent-feedback-heading">
+        <div class="text-center mb-3">
+          <h2 id="recent-feedback-heading" class="h3 font-display text-maroon mb-1">Recent Feedback</h2>
+          <p class="small text-muted mb-0">Feedback is saved in this browser only.</p>
+        </div>
+        <div id="recent-feedback-list" class="d-flex flex-column gap-3"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Shared Neutral Heritage Footer -->
+  <footer class="footer-heritage py-4 text-center mt-auto">
+    <div class="container">
+      <p class="mb-1 fw-bold text-dark d-inline-flex align-items-center gap-2">
+        <svg class="heritage-crest-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5L13 4.5C15.5 6 17 8.2 17 10.5H7C7 8.2 8.5 6 11 4.5L12 2.5Z" fill="#F4C95D" stroke="#7B2D26" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M5 10.5H19V13H5V10.5Z" fill="#7B2D26"/>
+          <path d="M6.5 13V19M12 13V19M17.5 13V19" stroke="#7B2D26" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M3.5 19.5H20.5" stroke="#7B2D26" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span>Mysuru's Heritage Trail</span>
+      </p>
+      <p class="mb-1 text-muted small">Walk through the royal city's story.</p>
+      <small class="text-muted" style="font-size: 0.78rem;">Photos used for illustration.</small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+  <!-- Classic Scripts for file:// and HTTP Compatibility -->
+  <script src="js/data.js"></script>
+  <script src="js/feedback.js"></script>
+</body>
+</html>
