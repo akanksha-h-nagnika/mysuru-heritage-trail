@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mysuru's Heritage Trail | Explore the Royal City</title>
+  <meta name="description" content="Explore the royal heritage of Mysuru. Walk through historic palaces, sacred temples, and gardens across an interactive trail.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23FFF8E1'/%3E%3Cpath d='M12 3l1.2 2c2.3 1.4 3.8 3.5 3.8 5.8H7c0-2.3 1.5-4.4 3.8-5.8L12 3z' fill='%23F4C95D' stroke='%237B2D26' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M5 10.8h14v2.4H5v-2.4z' fill='%237B2D26'/%3E%3Cpath d='M6.5 13.2V19M12 13.2V19M17.5 13.2V19M3.5 19.5h17' stroke='%237B2D26' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mysuru's Heritage Trail | Explore the Royal City">
+  <meta property="og:description" content="Explore the royal heritage of Mysuru. Walk through historic palaces, sacred temples, and gardens across an interactive trail.">
+  <meta property="og:image" content="images/img1.jpg">
+
+  <!-- Google Fonts: Playfair Display & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Custom Heritage Theme & Mosaic Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="landing-page">
+
+  <div class="landing-viewport">
+
+    <!-- Layer 0: Seamless Edge-to-Edge Mosaic Grid (z-index: 0) -->
+    <div class="mosaic-grid" aria-hidden="true">
+
+      <!-- Tile 1 (Large 2-Column Span: Mysore Palace Illumination) -->
+      <div class="mosaic-tile tile-1" style="--delay: 0s;">
+        <div class="tile-scaler">
+          <img class="tile-img" src="images/img1.jpg" alt="Illuminated Mysore Palace glowing golden during Dasara" width="1200" height="900" style="object-position: center 38%;">
+        </div>
+      </div>
+
+      <!-- Tile 2: Mysore Palace Grand Facade -->
+      <div class="mosaic-tile tile-2" style="--delay: 0.05s;">
+        <div class="tile-scaler">
+          <img class="tile-img" src="images/img8.jpg" alt="Grand architectural facade of Mysore Palace entrance" width="1080" height="1350" style="object-position: center 22%;">
+        </div>
+      </div>
+
+      <!-- Tile 3 (Swap Tile A: Chamundi Hills <-> Mysore Pak) -->
+      <div class="mosaic-tile tile-3 swap-tile" style="--delay: 0.1s;">
+        <div class="tile-scaler">
+          <img class="tile-img active" src="images/img3.jpeg" alt="Pilgrimage path and temple shrines on Chamundi Hills" width="335" height="597" style="object-position: center 25%;">
+          <img class="tile-img" src="images/img6.jpg" alt="Traditional authentic Mysore Pak sweet delicacy" width="350" height="350" style="object-position: center center;">
+        </div>
+      </div>
+
+      <!-- Tile 4: Mysore Palace Durbar Hall -->
+      <div class="mosaic-tile tile-4" style="--delay: 0.15s;">
+        <div class="tile-scaler">
+          <img class="tile-img" src="images/img4.jpg" alt="Ornate stained-glass ceiling and royal pillars of Durbar Hall" width="1024" height="1024" style="object-position: center center%;">
+        </div>
+      </div>
+
+      <!-- Tile 5 (Swap Tile B: St. Philomena's <-> Devaraja Market) -->
+      <div class="mosaic-tile tile-5 swap-tile" style="--delay: 0.2s;">
+        <div class="tile-scaler">
+          <img class="tile-img active" src="images/img2.jpeg" alt="Gothic twin spires of St. Philomena's Cathedral" width="399" height="501" style="object-position: center top;">
+          <img class="tile-img" src="images/img11.jpeg" alt="Historic colorful spice and flower stalls at Devaraja Market" width="640" height="480" style="object-position: center center;">
+        </div>
+      </div>
+
+      <!-- Tile 6 (Swap Tile C: Brindavan Gardens <-> Karanji Lake & Jaganmohan Art) -->
+      <div class="mosaic-tile tile-6 swap-tile" style="--delay: 0.25s;">
+        <div class="tile-scaler">
+          <img class="tile-img active" src="images/img7.jpg" alt="Terraced musical water fountains at Brindavan Gardens" width="960" height="640" style="object-position: center 60%;">
+          <img class="tile-img" src="images/img12.jpg" alt="Serene nature walkway and waters at Karanji Lake" width="700" height="410" style="object-position: center center;">
+          <img class="tile-img" src="images/img9.jpeg" alt="Royal art portraits and exhibits at Jaganmohan Palace Art Gallery" width="335" height="597" style="object-position: center center;">
+        </div>
+      </div>
+
+      <!-- Tile 7 (Swap Tile D: Lalitha Mahal Palace <-> Mysore Silk) -->
+      <div class="mosaic-tile tile-7 swap-tile" style="--delay: 0.3s;">
+        <div class="tile-scaler">
+          <img class="tile-img active" src="images/img10.jpg" alt="Majestic pure white Italianate domes of Lalitha Mahal Palace" width="960" height="540" style="object-position: center 32%;">
+          <img class="tile-img" src="images/img5.webp" alt="Lustrous royal Mysuru pure silk saree with golden zari borders" width="1280" height="1270" style="object-position: center center;">
+        </div>
+      </div>
+
+      <!-- Tile 8 (Mobile / Fallback) -->
+      <div class="mosaic-tile tile-8" style="--delay: 0.35s;">
+        <div class="tile-scaler">
+          <img class="tile-img active" src="images/img5.webp" alt="Royal Mysuru Silk Saree" width="1280" height="1270" style="object-position: center center;">
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Layer 1: Atmospheric Vignette & Scrim (z-index: 1, pointer-events: none) -->
+    <div class="overall-vignette" aria-hidden="true"></div>
+    <div class="title-scrim" aria-hidden="true"></div>
+
+    <!-- Layer 2: Foreground Centered Hero Content (z-index: 2, pointer-events: auto) -->
+    <main class="hero-content">
+      <h1 class="hero-title">
+        <span class="title-line">Mysuru's</span>
+        <span class="title-line">Heritage Trail</span>
+      </h1>
+
+      <div class="title-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-gem">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="trail.html" class="btn-begin-trail" aria-label="Begin exploring Mysuru's Heritage Trail">Begin the Trail</a>
+        <a href="eateries.html" class="btn-my-stamps" aria-label="Explore Taste of Mysuru eateries guide">Taste of Mysuru</a>
+        <a href="passport.html" class="btn-my-stamps" aria-label="View your collected passport stamps">
+          <span>My Stamps</span>
+          <span id="stamps-count-badge" class="stamps-badge">0/10</span>
+        </a>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Safe Background Photo Crossfade & Stamp Counter Script -->
+  <script>
+    // 1. Safe localStorage Stamp Counter
+    (function initStampBadge() {
+      try {
+        var badge = document.getElementById('stamps-count-badge');
+        if (!badge) return;
+
+        var count = 0;
+        var raw = localStorage.getItem('mysuruStamps');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            count = parsed.length;
+          } else if (typeof parsed === 'object' && parsed !== null) {
+            count = Object.keys(parsed).filter(function(k) { return Boolean(parsed[k]); }).length;
+          } else if (typeof parsed === 'number') {
+            count = parsed;
+          }
+        }
+        badge.textContent = count + '/10';
+      } catch (err) {
+        var badgeFallback = document.getElementById('stamps-count-badge');
+        if (badgeFallback) badgeFallback.textContent = '0/10';
+      }
+    })();
+
+    // 2. Safe Photo Crossfade (Paused under prefers-reduced-motion)
+    (function initPhotoCrossfade() {
+      try {
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+
+        var swapTiles = document.querySelectorAll('.swap-tile');
+        if (!swapTiles || !swapTiles.length) return;
+
+        setInterval(function() {
+          try {
+            swapTiles.forEach(function(tile) {
+              var images = tile.querySelectorAll('.tile-img');
+              if (!images || images.length < 2) return;
+
+              var currentIndex = -1;
+              images.forEach(function(img, idx) {
+                if (img.classList.contains('active')) currentIndex = idx;
+              });
+
+              if (currentIndex !== -1) {
+                images[currentIndex].classList.remove('active');
+                var nextIndex = (currentIndex + 1) % images.length;
+                images[nextIndex].classList.add('active');
+              }
+            });
+          } catch (e) {
+            // Silent catch
+          }
+        }, 6000);
+      } catch (err) {
+        // Silent catch
+      }
+    })();
+  </script>
+
+</body>
+</html>
