@@ -142,11 +142,14 @@
 
   // Build the 280px tall 3D model stage container with shimmer & fallback
   function createModelPlaceholderHtml(place, index) {
+    var canvasHtml = place.id === 'mysore-palace'
+      ? ''
+      : '  <canvas class="model-canvas" id="canvas-' + place.id + '" width="400" height="320" aria-hidden="true"></canvas>\n';
+
     return [
       '<div class="model-placeholder-box place-model-stage" role="button" tabindex="0" data-place-id="' + place.id + '" data-place-index="' + index + '" aria-label="Explore 3D Heritage Model for ' + place.name + '">',
       '  <div class="model-shimmer" id="shimmer-' + place.id + '"></div>',
-      '  <canvas class="model-canvas" id="canvas-' + place.id + '" width="400" height="320" aria-hidden="true"></canvas>',
-      '  <div class="model-fallback" id="fallback-' + place.id + '" style="display: none;">',
+      canvasHtml + '  <div class="model-fallback" id="fallback-' + place.id + '" style="display: none;">',
       '    <span class="fallback-emoji" aria-hidden="true">🏛️</span>',
       '    <h5 class="fallback-name">' + place.name + '</h5>',
       '    <small class="text-muted">3D Preview Offline</small>',
@@ -253,6 +256,7 @@
       window.initTrailModels();
     }
 
+    initPalaceCardLifecycle();
     bindCardEvents(container);
 
     initScrollAnimations();
@@ -627,6 +631,139 @@
     return html;
   }
 
+  var palaceCardObserver = null;
+  var isPalaceCardNear = false;
+  var isPlaceModalOpen = false;
+
+  function isElementNearViewport(el, marginPx) {
+    if (!el || !document.body.contains(el)) return false;
+    var rect = el.getBoundingClientRect();
+    if (rect.width === 0 && rect.height === 0) return false;
+    var winH = window.innerHeight || document.documentElement.clientHeight || 800;
+    return rect.bottom >= -marginPx && rect.top <= winH + marginPx;
+  }
+
+  function unmountPalaceCardIframe() {
+    var existing = document.getElementById('palace-card-iframe');
+    if (existing) {
+      existing.src = 'about:blank';
+      if (existing.parentNode) {
+        existing.parentNode.removeChild(existing);
+      }
+    }
+    var shimmer = document.getElementById('shimmer-mysore-palace');
+    if (shimmer) {
+      shimmer.style.display = 'block';
+    }
+  }
+
+  function mountPalaceCardIframe() {
+    var stage = document.querySelector('.place-model-stage[data-place-id="mysore-palace"]');
+    if (!stage) return;
+    if (document.getElementById('palace-card-iframe')) return;
+
+    var shimmer = document.getElementById('shimmer-mysore-palace');
+    var iframe = document.createElement('iframe');
+    iframe.id = 'palace-card-iframe';
+    iframe.className = 'palace-card-iframe';
+    iframe.title = 'Live 3D Preview of Mysore Palace';
+    iframe.setAttribute('tabindex', '-1');
+    iframe.setAttribute('aria-hidden', 'true');
+    iframe.loading = 'lazy';
+    iframe.addEventListener('load', function () {
+      if (shimmer) {
+        shimmer.style.display = 'none';
+      }
+    });
+    iframe.src = 'models/mysore-palace.html?card=1';
+    stage.appendChild(iframe);
+  }
+
+  function syncPalaceCardIframe() {
+    var stage = document.querySelector('.place-model-stage[data-place-id="mysore-palace"]');
+    var roadContainer = document.getElementById('trail-road-container');
+    var isRoadHidden = Boolean(roadContainer && roadContainer.classList.contains('d-none'));
+    var near = stage ? isElementNearViewport(stage, 250) : false;
+    isPalaceCardNear = near;
+
+    if (!isPlaceModalOpen && !isRoadHidden && near) {
+      mountPalaceCardIframe();
+    } else {
+      unmountPalaceCardIframe();
+    }
+  }
+
+  function initPalaceCardLifecycle() {
+    if (palaceCardObserver) {
+      palaceCardObserver.disconnect();
+      palaceCardObserver = null;
+    }
+
+    var stage = document.querySelector('.place-model-stage[data-place-id="mysore-palace"]');
+    if (!stage) return;
+
+    syncPalaceCardIframe();
+
+    if ('IntersectionObserver' in window) {
+      palaceCardObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          isPalaceCardNear = entry.isIntersecting;
+          syncPalaceCardIframe();
+        });
+      }, {
+        threshold: 0.01,
+        rootMargin: '250px 0px 250px 0px'
+      });
+      palaceCardObserver.observe(stage);
+    }
+  }
+
+  function unmountModalIframe() {
+    var stage = document.getElementById('modal-model-stage');
+    var existing = document.getElementById('modal-model-iframe');
+    if (existing) {
+      existing.src = 'about:blank';
+      if (existing.parentNode) {
+        existing.parentNode.removeChild(existing);
+      }
+    }
+    if (stage) {
+      stage.classList.remove('is-iframe-stage');
+    }
+    var canvas = document.getElementById('modal-model-canvas');
+    if (canvas) {
+      canvas.style.display = 'block';
+    }
+  }
+
+  function mountMysorePalaceIframe() {
+    var stage = document.getElementById('modal-model-stage');
+    var canvas = document.getElementById('modal-model-canvas');
+    var shimmer = document.getElementById('modal-model-shimmer');
+    var fallback = document.getElementById('modal-model-fallback');
+    if (!stage) return;
+
+    if (typeof window.stopModalModel === 'function') {
+      window.stopModalModel();
+    }
+
+    unmountModalIframe();
+
+    if (canvas) canvas.style.display = 'none';
+    if (shimmer) shimmer.style.display = 'none';
+    if (fallback) fallback.style.display = 'none';
+
+    stage.classList.add('is-iframe-stage');
+
+    var iframe = document.createElement('iframe');
+    iframe.id = 'modal-model-iframe';
+    iframe.className = 'modal-model-iframe';
+    iframe.loading = 'lazy';
+    iframe.title = 'Interactive 3D Model of Mysore Palace';
+    iframe.src = 'models/mysore-palace.html?embed=1';
+    stage.appendChild(iframe);
+  }
+
   // Explore: Open Details Modal (Bottom Sheet on Mobile)
   function openPlaceDetails(placeId) {
     var placesList = getPlacesData();
@@ -727,12 +864,21 @@
       quizBtn.setAttribute('data-place-id', place.id);
     }
 
+    isPlaceModalOpen = true;
+    unmountPalaceCardIframe();
+
+    if (place.id !== 'mysore-palace') {
+      unmountModalIframe();
+    }
+
     if (window.bootstrap && window.bootstrap.Modal) {
       var modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
       modalInstance.show();
     }
 
-    if (typeof window.startModalModel === 'function') {
+    if (place.id === 'mysore-palace') {
+      mountMysorePalaceIframe();
+    } else if (typeof window.startModalModel === 'function') {
       window.startModalModel(place.id);
     }
   }
@@ -740,12 +886,28 @@
   function setupModalHandlers() {
     var modalEl = document.getElementById('placeDetailsModal');
     if (modalEl) {
+      modalEl.addEventListener('show.bs.modal', function () {
+        isPlaceModalOpen = true;
+        unmountPalaceCardIframe();
+      });
       modalEl.addEventListener('hidden.bs.modal', function () {
+        isPlaceModalOpen = false;
+        unmountModalIframe();
         if (typeof window.stopModalModel === 'function') {
           window.stopModalModel();
         }
+        syncPalaceCardIframe();
       });
     }
+
+    ['btn-view-map', 'btn-view-road', 'btn-map-back-to-road'].forEach(function (btnId) {
+      var btn = document.getElementById(btnId);
+      if (btn) {
+        btn.addEventListener('click', function () {
+          setTimeout(syncPalaceCardIframe, 30);
+        });
+      }
+    });
 
     var quizBtn = document.getElementById('modal-take-quiz-btn');
     if (quizBtn) {

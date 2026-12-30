@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mysore Palace — Interactive 3D Model</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background: #1a2130;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      touch-action: none;
+    }
+    canvas { display: block; width: 100%; height: 100%; }
+
+    .hud-top {
+      position: fixed;
+      top: max(12px, env(safe-area-inset-top));
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .title-card {
+      pointer-events: auto;
+      background: rgba(18, 22, 30, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 9px 14px;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+    .title-card h1 {
+      font-size: 15px;
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      color: #f9e8b2;
+      line-height: 1.2;
+    }
+    .title-card p {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 2px;
+    }
+
+    .hint-pill {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(18, 22, 30, 0.6);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      z-index: 10;
+      white-space: nowrap;
+    }
+    .hint-pill.hidden { opacity: 0; }
+
+    .controls-bar {
+      position: fixed;
+      bottom: max(14px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100vw - 20px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(18, 22, 30, 0.64);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 7px;
+      z-index: 10;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+    .btn-group {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+    .divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(255, 255, 255, 0.18);
+      margin: 0 2px;
+    }
+    button {
+      appearance: none;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.1s;
+      white-space: nowrap;
+    }
+    button:active { transform: scale(0.96); }
+    button.active {
+      background: rgba(235, 190, 88, 0.24);
+      border-color: rgba(246, 211, 118, 0.65);
+      color: #ffefc2;
+    }
+    @media (max-width: 560px) {
+      .divider { display: none; }
+      .controls-bar { gap: 5px; padding: 6px; border-radius: 14px; }
+      button { font-size: 11px; padding: 6px 8px; }
+      .title-card h1 { font-size: 14px; }
+    }
+
+    /* Embedded iframe mode (trail.html modal) */
+    body.is-embedded .hud-top {
+      display: none;
+    }
+    body.is-embedded .hint-pill {
+      top: 10px;
+      font-size: 10.5px;
+      padding: 4px 10px;
+    }
+    body.is-embedded .controls-bar {
+      bottom: max(8px, env(safe-area-inset-bottom));
+      width: max-content;
+      gap: 3px;
+      padding: 4px 6px;
+      border-radius: 12px;
+      max-width: calc(100vw - 12px);
+    }
+    body.is-embedded .controls-bar .btn-group {
+      gap: 3px;
+    }
+    body.is-embedded .controls-bar button {
+      font-size: 10px;
+      padding: 4px 7px;
+      border-radius: 7px;
+    }
+    body.is-embedded .controls-bar .divider {
+      height: 14px;
+      margin: 0 2px;
+    }
+    @media (max-width: 600px) {
+      body.is-embedded .controls-bar [data-cam="garden"],
+      body.is-embedded .controls-bar .light-btn,
+      body.is-embedded .controls-bar .divider {
+        display: none;
+      }
+      body.is-embedded .controls-bar {
+        gap: 4px;
+        padding: 4px 6px;
+      }
+      body.is-embedded .controls-bar button {
+        font-size: 10.5px;
+        padding: 4px 9px;
+      }
+    }
+
+    /* Card preview mode (?card=1 on trail.html) */
+    body.is-card,
+    body.is-card #canvas-wrap,
+    body.is-card canvas {
+      pointer-events: none !important;
+      touch-action: auto !important;
+    }
+    body.is-card .hud-top,
+    body.is-card .hint-pill,
+    body.is-card .controls-bar {
+      display: none !important;
+    }
+    body.is-card #loader {
+      background: #FAF0D6;
+      color: #7B2D26;
+    }
+    body.is-card .spinner {
+      border-color: rgba(123, 45, 38, 0.2);
+      border-top-color: #7B2D26;
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #171c26;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #f6e4ad;
+      z-index: 50;
+      transition: opacity 0.45s ease;
+    }
+    #loader.fade { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(246, 228, 173, 0.2);
+      border-top-color: #e8b84b;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin-bottom: 12px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="loader">
+    <div class="spinner"></div>
+    <div style="font-size:13px; letter-spacing:0.04em;">Constructing Mysore Palace…</div>
+  </div>
+
+  <div id="canvas-wrap"></div>
+
+  <div class="hud-top">
+    <div class="title-card">
+      <h1>Mysore Palace</h1>
+      <p>Amba Vilas • Indo-Saracenic 3D Model</p>
+    </div>
+  </div>
+
+  <div class="hint-pill" id="hint">Drag to rotate • Pinch or scroll to zoom</div>
+
+  <div class="controls-bar">
+    <div class="btn-group">
+      <button class="cam-btn active" data-cam="front">Front</button>
+      <button class="cam-btn" data-cam="garden">3/4 Garden</button>
+      <button class="cam-btn" data-cam="aerial">Aerial</button>
+    </div>
+    <div class="divider"></div>
+    <div class="btn-group">
+      <button class="light-btn active" data-light="sunset">Sunset</button>
+      <button class="light-btn" data-light="day">Daylight</button>
+      <button class="light-btn" data-light="night">Illumination</button>
+    </div>
+    <div class="divider"></div>
+    <div class="btn-group">
+      <button id="orbit-toggle">Auto-Orbit</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const isCard = params.get('card') === '1';
+    const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || window.innerWidth < 768;
+    const isEmbedded = !isCard && (params.get('embed') === '1' || window.self !== window.top);
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isCard) {
+      document.body.classList.add('is-card');
+    } else if (isEmbedded) {
+      document.body.classList.add('is-embedded');
+    }
+
+    // ---------------------------------------------------------
+    // 1. Renderer, Scene & Camera
+    // ---------------------------------------------------------
+    const container = document.getElementById('canvas-wrap');
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      powerPreference: 'high-performance'
+    });
+    const dprCap = isCard ? 1.25 : (isMobile ? 1.75 : 2);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprCap));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = !isCard;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0xd8c6b8, 0.0024);
+
+    const aspect = (window.innerWidth || 400) / (window.innerHeight || 280);
+    const camera = new THREE.PerspectiveCamera(isCard ? 40 : 42, aspect, 1.5, 480);
+    if (isCard) {
+      const cardDist = aspect < 1.25 ? 82 : 66;
+      camera.position.set(10, 17, cardDist);
+    } else {
+      camera.position.set(0, 16, 86);
+    }
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, isCard ? 16.0 : 13.5, isCard ? -7.5 : -5);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.maxPolarAngle = Math.PI * 0.492;
+    controls.minPolarAngle = 0.08;
+    controls.minDistance = 18;
+    controls.maxDistance = 195;
+    controls.panSpeed = 0.7;
+    controls.rotateSpeed = isMobile ? 0.75 : 0.85;
+    controls.autoRotate = isCard && !prefersReducedMotion;
+    controls.autoRotateSpeed = isCard ? 0.65 : 0.55;
+    if (isCard) {
+      controls.enabled = false;
+      controls.enableZoom = false;
+      controls.enableRotate = false;
+      controls.enablePan = false;
+    }
+    controls.update();
+
+    // ---------------------------------------------------------
+    // 2. Procedural Canvas Textures (Zero external dependencies)
+    // ---------------------------------------------------------
+    function makeStoneTexture(baseHex, lineHex, blocksX, blocksY, noiseAmt = 14) {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = baseHex;
+      ctx.fillRect(0, 0, 256, 256);
+
+      const bw = 256 / blocksX;
+      const bh = 256 / blocksY;
+      for (let y = 0; y < blocksY; y++) {
+        const offset = (y % 2) * (bw * 0.5);
+        for (let x = -1; x <= blocksX; x++) {
+          const v = (Math.random() - 0.5) * noiseAmt;
+          ctx.fillStyle = `rgba(${v > 0 ? 255 : 0}, ${v > 0 ? 245 : 0}, ${v > 0 ? 220 : 0}, ${Math.abs(v) / 255})`;
+          ctx.fillRect(x * bw + offset + 1, y * bh + 1, bw - 2, bh - 2);
+        }
+      }
+      ctx.strokeStyle = lineHex;
+      ctx.lineWidth = 1;
+      for (let y = 0; y <= blocksY; y++) {
+        ctx.beginPath();
+        ctx.moveTo(0, y * bh);
+        ctx.lineTo(256, y * bh);
+        ctx.stroke();
+        const offset = (y % 2) * (bw * 0.5);
+        for (let x = 0; x <= blocksX; x++) {
+          ctx.beginPath();
+          ctx.moveTo((x * bw + offset) % 256, y * bh);
+          ctx.lineTo((x * bw + offset) % 256, (y + 1) * bh);
+          ctx.stroke();
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.repeat.set(2, 2);
+      return tex;
+    }
+
+    function makePavingTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#975440';
+      ctx.fillRect(0, 0, 256, 256);
+      const cols = 8, rows = 16;
+      const w = 256 / cols, h = 256 / rows;
+      for (let r = 0; r < rows; r++) {
+        const off = (r % 2) * (w * 0.5);
+        for (let col = -1; col <= cols; col++) {
+          const shade = (Math.random() - 0.5) * 28;
+          ctx.fillStyle = `rgb(${150 + shade}, ${84 + shade * 0.5}, ${64 + shade * 0.4})`;
+          ctx.fillRect(col * w + off + 1, r * h + 1, w - 2, h - 2);
+        }
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.repeat.set(5, 22);
+      return tex;
+    }
+
+    function makeGrassTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#4f7a38';
+      ctx.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 1800; i++) {
+        const x = Math.random() * 256, y = Math.random() * 256;
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(110,160,65,0.28)' : 'rgba(42,74,30,0.25)';
+        ctx.fillRect(x, y, 3, 3);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.repeat.set(16, 16);
+      return tex;
+    }
+
+    const texSandstone = makeStoneTexture('#b58f68', 'rgba(72, 48, 28, 0.22)', 6, 10, 18);
+    const texCream = makeStoneTexture('#f3e3aa', 'rgba(155, 130, 82, 0.14)', 4, 6, 10);
+    const texPaving = makePavingTexture();
+    const texGrass = makeGrassTexture();
+
+    // ---------------------------------------------------------
+    // 3. Materials Library
+    // ---------------------------------------------------------
+    const mats = {
+      sandstone: new THREE.MeshStandardMaterial({ map: texSandstone, roughness: 0.78, metalness: 0.04 }),
+      sandstoneDark: new THREE.MeshStandardMaterial({ color: 0x8e6b4a, roughness: 0.82, metalness: 0.04 }),
+      cream: new THREE.MeshStandardMaterial({ map: texCream, roughness: 0.65, metalness: 0.02 }),
+      creamTrim: new THREE.MeshStandardMaterial({ color: 0xf9eed0, roughness: 0.55, metalness: 0.03 }),
+      redDome: new THREE.MeshStandardMaterial({ color: 0xa42424, roughness: 0.42, metalness: 0.08 }),
+      goldDome: new THREE.MeshStandardMaterial({ color: 0xdca428, roughness: 0.26, metalness: 0.78 }),
+      bronzeDome: new THREE.MeshStandardMaterial({ color: 0x77624e, roughness: 0.64, metalness: 0.22 }),
+      darkDome: new THREE.MeshStandardMaterial({ color: 0x3b3d42, roughness: 0.55, metalness: 0.18 }),
+      granite: new THREE.MeshStandardMaterial({ color: 0x4f4e52, roughness: 0.68, metalness: 0.08 }),
+      darkRecess: new THREE.MeshStandardMaterial({ color: 0x1a1717, roughness: 0.92 }),
+      windowGlass: new THREE.MeshStandardMaterial({ color: 0x262e33, emissive: 0xffa638, emissiveIntensity: 0.0, roughness: 0.22, metalness: 0.45 }),
+      greenFence: new THREE.MeshStandardMaterial({ color: 0x1f5f35, roughness: 0.5, metalness: 0.35 }),
+      lampPole: new THREE.MeshStandardMaterial({ color: 0xd8dde3, roughness: 0.35, metalness: 0.55 }),
+      lampGlobe: new THREE.MeshStandardMaterial({ color: 0xfff8e6, emissive: 0xffd27d, emissiveIntensity: 0.25, roughness: 0.2 }),
+      paving: new THREE.MeshStandardMaterial({ map: texPaving, roughness: 0.88 }),
+      grass: new THREE.MeshStandardMaterial({ map: texGrass, roughness: 0.95 }),
+      groundEarth: new THREE.MeshStandardMaterial({ color: 0x6f684e, roughness: 0.96 })
+    };
+
+    // ---------------------------------------------------------
+    // 3b. Golden Illumination Bulb Collectors (Instanced + Glow Points)
+    // ---------------------------------------------------------
+    const bulbPositions = [];
+    const lampGlobePositions = [];
+
+    function addBulb(x, y, z, scale = 1.0) {
+      bulbPositions.push({ x, y, z, s: scale });
+    }
+
+    function addBulbLine(x1, y1, z1, x2, y2, z2, step = 0.65, scale = 1.0) {
+      const dist = Math.hypot(x2 - x1, y2 - y1, z2 - z1);
+      const steps = Math.max(1, Math.round(dist / step));
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        addBulb(
+          x1 + (x2 - x1) * t,
+          y1 + (y2 - y1) * t,
+          z1 + (z2 - z1) * t,
+          scale
+        );
+      }
+    }
+
+    function addBulbBoxPerimeter(cx, y, cz, w, d, step = 0.7, scale = 1.0, frontOnly = false) {
+      const hw = w / 2;
+      const hd = d / 2;
+      addBulbLine(cx - hw, y, cz + hd, cx + hw, y, cz + hd, step, scale);
+      if (!frontOnly) {
+        addBulbLine(cx - hw, y, cz - hd, cx + hw, y, cz - hd, step, scale);
+        addBulbLine(cx - hw, y, cz - hd, cx - hw, y, cz + hd, step, scale);
+        addBulbLine(cx + hw, y, cz - hd, cx + hw, y, cz + hd, step, scale);
+      }
+    }
+
+    function evalOnionDomeProfile(t, radius, height) {
+      if (t < 0.15) {
+        const k = t / 0.15;
+        return { r: radius * (0.86 + 0.18 * Math.sin(k * Math.PI * 0.5)), y: height * t * 0.8 };
+      } else if (t < 0.72) {
+        const k = (t - 0.15) / 0.57;
+        return { r: radius * 1.04 * Math.cos(k * Math.PI * 0.44), y: height * (0.12 + k * 0.62) };
+      }
+      const k = (t - 0.72) / 0.28;
+      return { r: radius * 1.04 * Math.cos(Math.PI * 0.44) * Math.pow(1 - k, 1.45), y: height * (0.74 + k * 0.26) };
+    }
+
+    function addDomeBulbs(cx, baseY, cz, radius, height, ribCount = 8, tSteps = 6, ringTs = [0.1, 0.42, 0.72], scale = 0.95) {
+      for (let rIdx = 0; rIdx < ribCount; rIdx++) {
+        const ang = (rIdx / ribCount) * Math.PI * 2;
+        for (let s = 0; s <= tSteps; s++) {
+          const t = 0.05 + (s / tSteps) * 0.86;
+          const pt = evalOnionDomeProfile(t, radius * 1.045, height);
+          addBulb(cx + Math.cos(ang) * pt.r, baseY + pt.y, cz + Math.sin(ang) * pt.r, scale);
+        }
+      }
+      for (const rt of ringTs) {
+        const pt = evalOnionDomeProfile(rt, radius * 1.05, height);
+        const segs = Math.max(8, Math.round((2 * Math.PI * pt.r) / 0.58));
+        for (let i = 0; i < segs; i++) {
+          const ang = (i / segs) * Math.PI * 2;
+          addBulb(cx + Math.cos(ang) * pt.r, baseY + pt.y, cz + Math.sin(ang) * pt.r, scale);
+        }
+      }
+    }
+
+    function addCuspedArchBulbs(bx, baseY, bz, archW, archH, lobes = 5, step = 0.48, scale = 0.95) {
+      const haw = archW / 2;
+      const springY = archH * 0.38;
+      // Vertical arch jambs
+      addBulbLine(bx - haw, baseY - 5.2, bz, bx - haw, baseY + springY, bz, step * 1.25, scale * 0.9);
+      addBulbLine(bx + haw, baseY - 5.2, bz, bx + haw, baseY + springY, bz, step * 1.25, scale * 0.9);
+      // Curved cusped crown
+      const totalPts = Math.max(14, Math.round((archW * 1.65) / step));
+      for (let i = 0; i <= totalPts; i++) {
+        const t = i / totalPts;
+        const theta = Math.PI * (1 - t);
+        const baseX = Math.cos(theta) * haw;
+        const baseYOff = springY + Math.pow(Math.sin(theta), 0.78) * (archH - springY);
+        const lobePhase = (t * lobes) % 1;
+        const scallop = Math.sin(lobePhase * Math.PI) * (archW * 0.045);
+        const nx = -Math.cos(theta);
+        const ny = -Math.sin(theta);
+        addBulb(bx + baseX + nx * (scallop - 0.12), baseY + baseYOff + ny * (scallop - 0.12), bz, scale);
+      }
+    }
+
+    function addSimpleArchBulbs(wx, baseY, wz, archW, archH, rotY = 0, scale = 0.8) {
+      const haw = archW / 2;
+      const springY = archH * 0.52;
+      const cosA = Math.cos(rotY);
+      const sinA = Math.sin(rotY);
+      const pts = [];
+      pts.push([-haw, 0.05]);
+      pts.push([-haw, springY * 0.5]);
+      const steps = 6;
+      for (let i = 0; i <= steps; i++) {
+        const theta = Math.PI * (1 - i / steps);
+        pts.push([Math.cos(theta) * (haw + 0.08), springY + Math.sin(theta) * (archH - springY + 0.08)]);
+      }
+      pts.push([haw, springY * 0.5]);
+      pts.push([haw, 0.05]);
+      for (const [lx, ly] of pts) {
+        addBulb(wx + cosA * lx, baseY + ly, wz - sinA * lx, scale);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. Geometry Batching Helper (Keeps Draw Calls ~22 total!)
+    // ---------------------------------------------------------
+    const buckets = new Map();
+    const _mat4 = new THREE.Matrix4();
+    const _pos = new THREE.Vector3();
+    const _quat = new THREE.Quaternion();
+    const _euler = new THREE.Euler();
+    const _scale = new THREE.Vector3();
+
+    function addGeo(matKey, rawGeo, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1) {
+      let g = rawGeo.index ? rawGeo.toNonIndexed() : rawGeo.clone();
+      g.clearGroups();
+      // Keep only position, normal, uv
+      for (const attr of Object.keys(g.attributes)) {
+        if (attr !== 'position' && attr !== 'normal' && attr !== 'uv') {
+          g.deleteAttribute(attr);
+        }
+      }
+      if (!g.attributes.uv) {
+        const count = g.attributes.position.count;
+        g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(count * 2), 2));
+      }
+      _pos.set(x, y, z);
+      _euler.set(rx, ry, rz);
+      _quat.setFromEuler(_euler);
+      _scale.set(sx, sy, sz);
+      _mat4.compose(_pos, _quat, _scale);
+      g.applyMatrix4(_mat4);
+
+      if (!buckets.has(matKey)) buckets.set(matKey, []);
+      buckets.get(matKey).push(g);
+    }
+
+    function mergeBucket(geos) {
+      let totalVerts = 0;
+      for (const g of geos) totalVerts += g.attributes.position.count;
+      const posArr = new Float32Array(totalVerts * 3);
+      const normArr = new Float32Array(totalVerts * 3);
+      const uvArr = new Float32Array(totalVerts * 2);
+
+      let vOffset = 0;
+      for (const g of geos) {
+        const count = g.attributes.position.count;
+        posArr.set(g.attributes.position.array, vOffset * 3);
+        normArr.set(g.attributes.normal.array, vOffset * 3);
+        uvArr.set(g.attributes.uv.array, vOffset * 2);
+        vOffset += count;
+        g.dispose();
+      }
+      const merged = new THREE.BufferGeometry();
+      merged.setAttribute('position', new THREE.BufferAttribute(posArr, 3));
+      merged.setAttribute('normal', new THREE.BufferAttribute(normArr, 3));
+      merged.setAttribute('uv', new THREE.BufferAttribute(uvArr, 2));
+      merged.computeBoundingSphere();
+      return merged;
+    }
+
+    // Reusable base unit geometries
+    const box1 = new THREE.BoxGeometry(1, 1, 1);
+    const cyl1 = new THREE.CylinderGeometry(1, 1, 1, 12);
+    const cylOct = new THREE.CylinderGeometry(1, 1, 1, 8);
+    const sphere1 = new THREE.SphereGeometry(1, 12, 10);
+
+    function addBox(mat, x, y, z, w, h, d, ry = 0) {
+      addGeo(mat, box1, x, y, z, 0, ry, 0, w, h, d);
+    }
+
+    // ---------------------------------------------------------
+    // 5. Indo-Saracenic Architectural Builders
+    // ---------------------------------------------------------
+    function makeOnionDomeGeo(radius, height, ribs = 16, radialSegs = 32) {
+      const pts = [];
+      const steps = 16;
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        let r, y;
+        if (t < 0.15) {
+          // Slight inward neck then swell
+          const k = t / 0.15;
+          r = radius * (0.86 + 0.18 * Math.sin(k * Math.PI * 0.5));
+          y = height * t * 0.8;
+        } else if (t < 0.72) {
+          const k = (t - 0.15) / 0.57;
+          r = radius * 1.04 * Math.cos(k * Math.PI * 0.44);
+          y = height * (0.12 + k * 0.62);
+        } else {
+          // Concave ogee tip
+          const k = (t - 0.72) / 0.28;
+          r = radius * 1.04 * Math.cos(Math.PI * 0.44) * Math.pow(1 - k, 1.45);
+          y = height * (0.74 + k * 0.26);
+        }
+        pts.push(new THREE.Vector2(Math.max(0.001, r), y));
+      }
+      const geo = new THREE.LatheGeometry(pts, radialSegs);
+      // Add subtle vertical fluting/ribs
+      const pos = geo.attributes.position;
+      for (let i = 0; i < pos.count; i++) {
+        const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+        const ang = Math.atan2(vz, vx);
+        const ribFactor = 1 + 0.024 * Math.cos(ribs * ang) * Math.sin(Math.min(1, vy / height) * Math.PI);
+        pos.setX(i, vx * ribFactor);
+        pos.setZ(i, vz * ribFactor);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    function makeFinialGeo(height = 2.4) {
+      const pts = [
+        new THREE.Vector2(0.001, 0),
+        new THREE.Vector2(0.32, 0.06 * height),
+        new THREE.Vector2(0.14, 0.16 * height),
+        new THREE.Vector2(0.26, 0.30 * height),
+        new THREE.Vector2(0.12, 0.44 * height),
+        new THREE.Vector2(0.18, 0.54 * height),
+        new THREE.Vector2(0.05, 0.72 * height),
+        new THREE.Vector2(0.015, height)
+      ];
+      return new THREE.LatheGeometry(pts, 10);
+    }
+
+    const domeGeoStd = makeOnionDomeGeo(1, 1, 16, 32);
+    const domeGeoSmall = makeOnionDomeGeo(1, 1, 12, 20);
+    const finialGeoStd = makeFinialGeo(1);
+
+    function addDomeWithFinial(domeMat, x, y, z, r, h, finialH = 2.2, small = false) {
+      addGeo(domeMat, small ? domeGeoSmall : domeGeoStd, x, y, z, 0, 0, 0, r, h, r);
+      addGeo('goldDome', finialGeoStd, x, y + h * 0.96, z, 0, 0, 0, r * 0.9, finialH, r * 0.9);
+      addDomeBulbs(
+        x, y, z, r, h,
+        small ? 6 : 10,
+        small ? 4 : 7,
+        small ? [0.14, 0.56] : [0.08, 0.38, 0.68],
+        small ? 0.72 : 1.0
+      );
+    }
+
+    // Cusped Multi-Lobed Arch Panel (for the grand 9-arch Durbar verandah & bays)
+    function makeCuspedArchGeo(panelW, panelH, archW, archH, depth, lobes = 5) {
+      const shape = new THREE.Shape();
+      const hw = panelW / 2;
+      const haw = archW / 2;
+      const springY = archH * 0.38;
+
+      shape.moveTo(-hw, 0);
+      shape.lineTo(-haw, 0);
+      shape.lineTo(-haw, springY);
+
+      // Build scalloped lobes from left (-haw, springY) to apex (0, archH) to right (haw, springY)
+      const totalPts = lobes * 5;
+      for (let i = 1; i <= totalPts; i++) {
+        const t = i / totalPts; // 0 to 1
+        const theta = Math.PI * (1 - t); // PI down to 0
+        // Pointed four-centered / Indo-Saracenic arch envelope
+        const baseX = Math.cos(theta) * haw;
+        const baseY = springY + Math.pow(Math.sin(theta), 0.78) * (archH - springY);
+        // Add inward cusps
+        const lobePhase = (t * lobes) % 1;
+        const scallop = Math.sin(lobePhase * Math.PI) * (archW * 0.045);
+        const nx = -Math.cos(theta);
+        const ny = -Math.sin(theta);
+        shape.lineTo(baseX + nx * scallop, baseY + ny * scallop);
+      }
+
+      shape.lineTo(haw, 0);
+      shape.lineTo(hw, 0);
+      shape.lineTo(hw, panelH);
+      shape.lineTo(-hw, panelH);
+      shape.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false, curveSegments: 2 });
+      geo.translate(0, 0, -depth / 2);
+      return geo;
+    }
+
+    // Thin cream scalloped inner border along the cusped arch
+    function makeCuspedTrimGeo(archW, archH, depth, lobes = 5) {
+      const shape = new THREE.Shape();
+      const haw = archW / 2;
+      const springY = archH * 0.38;
+      const rim = 0.24;
+
+      const ptsInner = [];
+      const ptsOuter = [];
+      const totalPts = lobes * 5;
+      for (let i = 0; i <= totalPts; i++) {
+        const t = i / totalPts;
+        const theta = Math.PI * (1 - t);
+        const baseX = Math.cos(theta) * haw;
+        const baseY = springY + Math.pow(Math.sin(theta), 0.78) * (archH - springY);
+        const lobePhase = (t * lobes) % 1;
+        const scallop = Math.sin(lobePhase * Math.PI) * (archW * 0.045);
+        const nx = -Math.cos(theta);
+        const ny = -Math.sin(theta);
+        ptsInner.push([baseX + nx * scallop, baseY + ny * scallop]);
+        ptsOuter.push([baseX - nx * rim, baseY - ny * rim]);
+      }
+
+      shape.moveTo(ptsInner[0][0], ptsInner[0][1]);
+      for (let i = 1; i < ptsInner.length; i++) shape.lineTo(ptsInner[i][0], ptsInner[i][1]);
+      for (let i = ptsOuter.length - 1; i >= 0; i--) shape.lineTo(ptsOuter[i][0], ptsOuter[i][1]);
+      shape.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
+      geo.translate(0, 0, -depth / 2);
+      return geo;
+    }
+
+    // Simple pointed/round arch window panel
+    function makeSimpleArchGeo(w, h, archW, archH, depth) {
+      const shape = new THREE.Shape();
+      const hw = w / 2, haw = archW / 2;
+      const springY = archH * 0.52;
+      shape.moveTo(-hw, 0);
+      shape.lineTo(-haw, 0);
+      shape.lineTo(-haw, springY);
+      const steps = 10;
+      for (let i = 1; i <= steps; i++) {
+        const theta = Math.PI * (1 - i / steps);
+        shape.lineTo(Math.cos(theta) * haw, springY + Math.sin(theta) * (archH - springY));
+      }
+      shape.lineTo(haw, 0);
+      shape.lineTo(hw, 0);
+      shape.lineTo(hw, h);
+      shape.lineTo(-hw, h);
+      shape.closePath();
+      const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
+      geo.translate(0, 0, -depth / 2);
+      return geo;
+    }
+
+    const stdWindowGeo = makeSimpleArchGeo(1.15, 2.3, 0.72, 1.95, 0.25);
+
+    // Curved Bangla eaves / pediment roof
+    function makeCurvedBanglaRoofGeo(width, depth, height, archRise) {
+      const shape = new THREE.Shape();
+      const hw = width / 2;
+      const segs = 12;
+      shape.moveTo(-hw, 0);
+      for (let i = 1; i <= segs; i++) {
+        const t = i / segs;
+        const x = -hw + width * t;
+        const y = Math.sin(t * Math.PI) * archRise;
+        shape.lineTo(x, y);
+      }
+      for (let i = segs; i >= 0; i--) {
+        const t = i / segs;
+        const x = -hw + width * t;
+        const y = height + Math.sin(t * Math.PI) * archRise;
+        shape.lineTo(x, y);
+      }
+      shape.closePath();
+      const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
+      geo.translate(0, 0, -depth / 2);
+      return geo;
+    }
+
+    // Helper for small Chhatri kiosk (open pillared pavilion + red/cream dome)
+    function addChhatri(x, y, z, size, shaftH, domeMat, domeH, finialH = 1.4) {
+      const half = size * 0.38;
+      // Base plinth
+      addBox('cream', x, y + 0.25, z, size * 1.05, 0.5, size * 1.05);
+      // 4 slim pillars
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          const px = x + sx * half;
+          const pz = z + sz * half;
+          addGeo('sandstone', cyl1, px, y + 0.5 + shaftH / 2, pz, 0, 0, 0, 0.16, shaftH, 0.16);
+          if (shaftH >= 2.2) {
+            addBulbLine(px, y + 0.65, pz + 0.08, px, y + 0.35 + shaftH, pz + 0.08, 0.85, 0.65);
+          }
+        }
+      }
+      // Eaves & roof slab
+      addBox('creamTrim', x, y + 0.5 + shaftH + 0.2, z, size * 1.24, 0.32, size * 1.24);
+      addBox('sandstone', x, y + 0.5 + shaftH + 0.48, z, size * 0.92, 0.35, size * 0.92);
+      addBulbBoxPerimeter(x, y + 0.5 + shaftH + 0.24, z, size * 1.28, size * 1.28, 0.65, 0.72);
+      // Octagonal drum
+      addGeo('cream', cylOct, x, y + 0.5 + shaftH + 0.9, z, 0, Math.PI / 8, 0, size * 0.42, 0.65, size * 0.42);
+      // Dome
+      addDomeWithFinial(domeMat, x, y + 0.5 + shaftH + 1.15, z, size * 0.44, domeH, finialH, true);
+    }
+
+    // ---------------------------------------------------------
+    // 6. Build the Mysore Palace Complex
+    // ---------------------------------------------------------
+
+    // A. Main Raised Plinth & Central Steps
+    addBox('sandstoneDark', 0, 0.6, -26.5, 92, 1.2, 62);
+    addBox('creamTrim', 0, 1.24, -26.5, 92.4, 0.14, 62.4);
+    addBulbLine(-46.2, 1.32, 4.75, 46.2, 1.32, 4.75, 0.85, 0.85);
+    // Front steps at central bay
+    for (let s = 0; s < 4; s++) {
+      addBox('sandstoneDark', 0, 0.15 + s * 0.3, 4.9 - s * 0.42, 13.5 - s * 0.3, 0.3, 0.9);
+    }
+
+    // B. Central 9-Arch Durbar Hall Verandah (x = -27 to +27, z = -12 to 0)
+    const bayWidths = [6.4, 6.4, 6.4, 4.4, 6.8, 4.4, 6.4, 6.4, 6.4];
+    const bayCenters = [];
+    let curX = -27;
+    for (const w of bayWidths) {
+      bayCenters.push(curX + w / 2);
+      curX += w;
+    }
+
+    // Verandah Floor & Deep Shadowy Interior
+    addBox('granite', 0, 1.33, -6.0, 54, 0.12, 12.0);
+    // Back wall of Durbar Hall (z = -12)
+    addBox('sandstoneDark', 0, 7.4, -12.1, 54, 12.4, 0.8);
+    // Warm recessed inner hall arches & mezzanine gallery at z = -6.5
+    addBox('darkRecess', 0, 7.3, -11.6, 52, 11.8, 0.2);
+    addBox('sandstone', 0, 6.3, -7.2, 54, 0.6, 2.2); // Mezzanine balcony slab
+    addBox('creamTrim', 0, 6.95, -6.2, 54, 0.7, 0.22); // Balcony railing
+    addBulbLine(-26.5, 7.25, -6.0, 26.5, 7.25, -6.0, 0.85, 0.75);
+
+    // Front Verandah Colonnade (z = -0.5)
+    const archGeoCache = new Map();
+    const trimGeoCache = new Map();
+
+    // Main Verandah Columns between bays
+    const colPositions = [-27];
+    curX = -27;
+    for (const w of bayWidths) {
+      curX += w;
+      colPositions.push(curX);
+    }
+
+    for (let i = 0; i < colPositions.length; i++) {
+      const cx = colPositions[i];
+      // Pier base
+      addBox('granite', cx, 1.85, -0.5, 0.92, 1.1, 0.92);
+      // Granite column shaft
+      addGeo('granite', cyl1, cx, 5.5, -0.5, 0, 0, 0, 0.34, 6.2, 0.34);
+      // Ornate capital
+      addBox('cream', cx, 8.75, -0.5, 0.95, 0.5, 0.95);
+
+      // Vertical illumination bulbs along front column & upper corner pilaster
+      addBulbLine(cx, 1.5, 0.04, cx, 8.9, 0.04, 0.65, 0.85);
+      addBulbLine(cx - 0.36, 8.75, 0.04, cx + 0.36, 8.75, 0.04, 0.36, 0.8);
+
+      // Inner mezzanine columns at z = -6.3
+      addGeo('granite', cyl1, cx, 4.0, -6.3, 0, 0, 0, 0.26, 5.4, 0.26);
+      addGeo('granite', cyl1, cx, 10.2, -6.3, 0, 0, 0, 0.22, 6.2, 0.22);
+    }
+
+    // Cusped Arches across the 9 bays
+    for (let b = 0; b < 9; b++) {
+      const bx = bayCenters[b];
+      const bw = bayWidths[b];
+      const aw = bw - 0.85;
+      const key = bw.toFixed(1);
+      if (!archGeoCache.has(key)) {
+        archGeoCache.set(key, makeCuspedArchGeo(bw, 5.6, aw, 4.9, 0.84, bw > 5 ? 7 : 5));
+        trimGeoCache.set(key, makeCuspedTrimGeo(aw, 4.9, 0.96, bw > 5 ? 7 : 5));
+      }
+      // Arch spandrel wall (sandstone)
+      addGeo('sandstone', archGeoCache.get(key), bx, 7.9, -0.5);
+      // Cream scalloped inner border (proud of arch spandrel front/back to avoid z-fighting)
+      addGeo('creamTrim', trimGeoCache.get(key), bx, 7.9, -0.43);
+      // Spandrel decorative cream medallion dots
+      addGeo('cream', sphere1, bx - bw * 0.32, 12.2, 0.02, 0, 0, 0, 0.35, 0.35, 0.12);
+      addGeo('cream', sphere1, bx + bw * 0.32, 12.2, 0.02, 0, 0, 0, 0.35, 0.35, 0.12);
+      // Dense golden illumination bulbs tracing every cusped arch curve
+      addCuspedArchBulbs(bx, 7.9, 0.09, aw, 4.9, bw > 5 ? 7 : 5, 0.48, 0.95);
+    }
+
+    // Verandah Ceiling / Upper Floor Slab
+    addBox('sandstone', 0, 13.65, -6.0, 54.4, 0.52, 12.6);
+    addBox('creamTrim', 0, 13.95, 0.25, 54.6, 0.24, 0.88);
+    addBulbLine(-27.2, 13.98, 0.72, 27.2, 13.98, 0.72, 0.6, 0.95);
+
+    // C. Upper Gallery Band (y = 14.0 to 18.8)
+    addBox('cream', 0, 16.4, -5.8, 53.9, 4.75, 11.78);
+    // Upper Gallery Arched Windows & Pilasters per bay
+    for (let b = 0; b < 9; b++) {
+      const bx = bayCenters[b];
+      const bw = bayWidths[b];
+      const winCount = bw > 5 ? 3 : 2;
+      const step = (bw - 1.2) / winCount;
+      for (let w = 0; w < winCount; w++) {
+        const wx = bx - (winCount - 1) * step * 0.5 + w * step;
+        addBox('windowGlass', wx, 16.1, 0.16, 0.95, 2.35, 0.14);
+        addGeo('creamTrim', stdWindowGeo, wx, 14.8, 0.22);
+        addSimpleArchBulbs(wx, 14.82, 0.38, 0.76, 1.95, 0, 0.76);
+      }
+      // Pilasters between bays
+      if (b < 8) {
+        const px = colPositions[b + 1];
+        addBox('creamTrim', px, 16.4, 0.24, 0.52, 4.7, 0.3);
+        addBulbLine(px, 14.2, 0.42, px, 18.6, 0.42, 0.65, 0.82);
+      }
+    }
+
+    // Upper Cornice & Balustrade Parapet (y = 18.8 to 20.1, cleanly layered vertically)
+    addBox('creamTrim', 0, 18.95, -5.8, 54.8, 0.36, 12.6);
+    addBox('cream', 0, 19.6, 0.24, 54.4, 0.86, 0.42);
+    addBulbLine(-27.2, 18.98, 0.56, 27.2, 18.98, 0.56, 0.58, 0.95);
+    addBulbLine(-27.1, 20.08, 0.5, 27.1, 20.08, 0.5, 0.72, 0.85);
+    // Decorative parapet balusters
+    for (let x = -26; x <= 26; x += 2.0) {
+      addBox('creamTrim', x, 19.62, 0.5, 0.22, 0.88, 0.16);
+    }
+
+    // Central Curved Red Bangla Pediment (above bays 3, 4, 5; pushed slightly proud at z = -1.1 to avoid coplanar gallery wall)
+    addBox('cream', 0, 20.52, -1.1, 15.6, 2.75, 2.66);
+    addBulbLine(-7.8, 19.2, 0.28, -7.8, 21.85, 0.28, 0.65, 0.85);
+    addBulbLine(7.8, 19.2, 0.28, 7.8, 21.85, 0.28, 0.65, 0.85);
+    addBulbLine(-7.8, 21.88, 0.28, 7.8, 21.88, 0.28, 0.65, 0.85);
+    const banglaRoofGeo = makeCurvedBanglaRoofGeo(9.2, 3.2, 0.55, 1.45);
+    addGeo('redDome', banglaRoofGeo, 0, 22.02, -0.95);
+    addGeo('creamTrim', makeCurvedBanglaRoofGeo(9.5, 3.4, 0.2, 1.45), 0, 21.8, -0.9);
+    // Curved Bangla roofline bulbs
+    for (let i = 0; i <= 14; i++) {
+      const t = i / 14;
+      const bx = -4.75 + 9.5 * t;
+      const by = 22.6 + Math.sin(t * Math.PI) * 1.45;
+      addBulb(bx, by, 0.82, 0.9);
+      addBulb(bx, by - 0.68, 0.84, 0.8);
+    }
+    // Central semi-circular pediment window
+    addBox('windowGlass', 0, 20.48, 0.26, 2.4, 2.0, 0.14);
+    addGeo('creamTrim', makeSimpleArchGeo(3.4, 2.8, 2.4, 2.5, 0.32), 0, 19.22, 0.32);
+    addSimpleArchBulbs(0, 19.25, 0.52, 2.45, 2.52, 0, 0.88);
+    // Flanking pediment windows
+    for (const sx of [-4.6, 4.6]) {
+      addBox('windowGlass', sx, 20.22, 0.24, 1.1, 1.7, 0.14);
+      addGeo('creamTrim', stdWindowGeo, sx, 19.22, 0.28);
+      addSimpleArchBulbs(sx, 19.24, 0.44, 0.76, 1.92, 0, 0.75);
+    }
+
+    // Parapet Small Red Cupolas along verandah roof
+    for (const cx of [-23.8, -14.2, 14.2, 23.8]) {
+      addChhatri(cx, 19.15, -0.5, 1.5, 1.5, 'redDome', 1.45, 0.9);
+    }
+
+    // D. Mid-Wing Weathered Bronze-Brown Domed Pavilions (x = ±19.8, z = -5.5)
+    for (const sx of [-1, 1]) {
+      const mx = sx * 19.8;
+      const mz = -5.5;
+      addBox('sandstone', mx, 21.9, mz, 5.4, 5.8, 5.4);
+      addBox('creamTrim', mx, 24.95, mz, 6.1, 0.34, 6.1);
+      addBulbBoxPerimeter(mx, 25.1, mz, 6.2, 6.2, 0.68, 0.88);
+      for (const px of [-2.75, 2.75]) {
+        addBulbLine(mx + px, 19.3, mz + 2.75, mx + px, 24.9, mz + 2.75, 0.72, 0.82);
+        addBulbLine(mx + px, 19.3, mz - 2.75, mx + px, 24.9, mz - 2.75, 0.72, 0.82);
+      }
+      // Arched openings on front/back/sides
+      for (const ang of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+        const dx = Math.sin(ang) * 2.75;
+        const dz = Math.cos(ang) * 2.75;
+        addBox('darkRecess', mx + dx, 22.0, mz + dz, 2.1, 3.0, 0.25, ang);
+        addSimpleArchBulbs(mx + Math.sin(ang) * 2.86, 20.55, mz + Math.cos(ang) * 2.86, 1.95, 2.9, ang, 0.78);
+      }
+      // 4 Corner Pinnacles
+      for (const px of [-2.4, 2.4]) {
+        for (const pz of [-2.4, 2.4]) {
+          addBox('sandstone', mx + px, 25.8, mz + pz, 0.72, 1.6, 0.72);
+          addDomeWithFinial('bronzeDome', mx + px, 26.5, mz + pz, 0.42, 0.9, 0.7, true);
+        }
+      }
+      // Octagonal drum + Weathered Bronze Onion Dome
+      addGeo('sandstoneDark', cylOct, mx, 25.8, mz, 0, Math.PI / 8, 0, 2.45, 1.6, 2.45);
+      addDomeWithFinial('bronzeDome', mx, 26.55, mz, 2.55, 5.2, 2.0);
+    }
+
+    // E. Central Flanking Red-Domed Chhatris (x = ±5.6, z = -6.2)
+    for (const sx of [-1, 1]) {
+      addChhatri(sx * 5.6, 19.15, -6.2, 3.6, 6.2, 'redDome', 3.6, 1.8);
+    }
+
+    // F. Central Grand Golden Tower / Gopura (x = 0, z = -9.8)
+    const tx = 0, tz = -9.8;
+    // Tier 1: Square Sandstone Base (y = 18.8 to 25.4)
+    addBox('sandstone', tx, 22.1, tz, 10.6, 6.6, 10.6);
+    addBox('creamTrim', tx, 25.55, tz, 11.4, 0.4, 11.4);
+    addBulbBoxPerimeter(tx, 25.65, tz, 11.55, 11.55, 0.72, 0.95);
+    for (const cx of [-5.35, 5.35]) {
+      for (const cz of [-5.35, 5.35]) {
+        addBulbLine(tx + cx, 19.1, tz + cz, tx + cx, 25.4, tz + cz, 0.72, 0.9);
+      }
+    }
+    for (const ang of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+      for (const off of [-2.7, 0, 2.7]) {
+        const dx = Math.sin(ang) * 5.35 + Math.cos(ang) * off;
+        const dz = Math.cos(ang) * 5.35 - Math.sin(ang) * off;
+        addBox('windowGlass', tx + dx, 22.3, tz + dz, 1.35, 2.9, 0.2, ang);
+        addSimpleArchBulbs(
+          tx + Math.sin(ang) * 5.46 + Math.cos(ang) * off,
+          20.9,
+          tz + Math.cos(ang) * 5.46 - Math.sin(ang) * off,
+          1.35, 2.85, ang, 0.8
+        );
+      }
+    }
+    // Tier 1 corner turrets
+    for (const px of [-4.6, 4.6]) {
+      for (const pz of [-4.6, 4.6]) {
+        addChhatri(tx + px, 25.4, tz + pz, 1.5, 1.8, 'redDome', 1.4, 0.9);
+      }
+    }
+
+    // Tier 2: Recessed Sandstone Storey (y = 25.4 to 30.8)
+    addBox('sandstone', tx, 28.1, tz, 7.6, 5.4, 7.6);
+    addBox('creamTrim', tx, 30.95, tz, 8.3, 0.35, 8.3);
+    addBulbBoxPerimeter(tx, 31.05, tz, 8.45, 8.45, 0.68, 0.92);
+    for (const cx of [-3.85, 3.85]) {
+      for (const cz of [-3.85, 3.85]) {
+        addBulbLine(tx + cx, 25.8, tz + cz, tx + cx, 30.8, tz + cz, 0.68, 0.85);
+      }
+    }
+    for (const ang of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+      for (const off of [-1.7, 1.7]) {
+        const dx = Math.sin(ang) * 3.85 + Math.cos(ang) * off;
+        const dz = Math.cos(ang) * 3.85 - Math.sin(ang) * off;
+        addBox('windowGlass', tx + dx, 28.2, tz + dz, 1.15, 2.4, 0.2, ang);
+        addSimpleArchBulbs(
+          tx + Math.sin(ang) * 3.96 + Math.cos(ang) * off,
+          27.0,
+          tz + Math.cos(ang) * 3.96 - Math.sin(ang) * off,
+          1.15, 2.35, ang, 0.78
+        );
+      }
+    }
+    for (const px of [-3.3, 3.3]) {
+      for (const pz of [-3.3, 3.3]) {
+        addBox('sandstone', tx + px, 31.8, tz + pz, 0.85, 1.6, 0.85);
+        addDomeWithFinial('goldDome', tx + px, 32.5, tz + pz, 0.45, 0.85, 0.7, true);
+      }
+    }
+
+    // Tier 3: Octagonal Upper Drum (y = 30.8 to 35.0)
+    addGeo('sandstone', cylOct, tx, 32.9, tz, 0, Math.PI / 8, 0, 3.15, 4.2, 3.15);
+    addGeo('creamTrim', cylOct, tx, 35.02, tz, 0, Math.PI / 8, 0, 3.35, 0.36, 3.35);
+    // Drum vertical & cornice ring bulbs
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+      addBulbLine(tx + Math.cos(a) * 3.15, 31.2, tz + Math.sin(a) * 3.15, tx + Math.cos(a) * 3.15, 34.8, tz + Math.sin(a) * 3.15, 0.7, 0.85);
+    }
+    for (let i = 0; i < 24; i++) {
+      const a = (i / 24) * Math.PI * 2;
+      addBulb(tx + Math.cos(a) * 3.38, 35.12, tz + Math.sin(a) * 3.38, 0.92);
+    }
+
+    // Grand Golden Onion Dome + Golden Lantern Cupola + Kalasha Spire!
+    addGeo('goldDome', domeGeoStd, tx, 35.1, tz, 0, 0, 0, 2.95, 5.2, 2.95);
+    addDomeBulbs(tx, 35.1, tz, 2.95, 5.2, 12, 8, [0.08, 0.36, 0.66, 0.88], 1.05);
+    // Golden Lantern Cupola above dome
+    addGeo('goldDome', cylOct, tx, 40.9, tz, 0, Math.PI / 8, 0, 0.95, 1.8, 0.95);
+    addDomeWithFinial('goldDome', tx, 41.7, tz, 1.05, 1.9, 2.6, true);
+
+    // G. Left & Right Projecting Corner Tower Pavilions (x = ±27 to ±45, z = -18 to +4)
+    function addJharokha(wx, wy, wz, rotY) {
+      // Multi-tiered projecting bay window (oriel) on corner towers
+      const dx = Math.sin(rotY);
+      const dz = Math.cos(rotY);
+      const ox = wx + dx * 0.55;
+      const oz = wz + dz * 0.55;
+      // Corbel base
+      addBox('sandstoneDark', ox, wy - 0.35, oz, 3.1, 0.6, 0.95, rotY);
+      // Lower tier
+      addBox('cream', ox, wy + 1.1, oz, 3.2, 2.3, 1.05, rotY);
+      addBox('windowGlass', wx + dx * 1.1, wy + 1.1, wz + dz * 1.1, 2.2, 1.6, 0.14, rotY);
+      // Mid cornice
+      addBox('creamTrim', ox, wy + 2.35, oz, 3.45, 0.24, 1.2, rotY);
+      // Upper tier
+      addBox('cream', ox, wy + 3.6, oz, 3.2, 2.3, 1.05, rotY);
+      addBox('windowGlass', wx + dx * 1.1, wy + 3.6, wz + dz * 1.1, 2.2, 1.6, 0.14, rotY);
+      // Curved crimson chhajja canopy
+      addBox('redDome', ox + dx * 0.15, wy + 5.05, oz + dz * 0.15, 3.6, 0.55, 1.45, rotY);
+      addBox('creamTrim', ox + dx * 0.15, wy + 4.75, oz + dz * 0.15, 3.65, 0.18, 1.4, rotY);
+      // Bulbs outlining the 2 Jharokha window tiers & eaves
+      const perpX = Math.cos(rotY);
+      const perpZ = -Math.sin(rotY);
+      const frontX = wx + dx * 1.18;
+      const frontZ = wz + dz * 1.18;
+      addBulbLine(frontX - perpX * 1.65, wy + 2.38, frontZ - perpZ * 1.65, frontX + perpX * 1.65, wy + 2.38, frontZ + perpZ * 1.65, 0.58, 0.78);
+      addBulbLine(frontX - perpX * 1.75, wy + 4.82, frontZ - perpZ * 1.75, frontX + perpX * 1.75, wy + 4.82, frontZ + perpZ * 1.75, 0.58, 0.82);
+      addBulbLine(frontX - perpX * 1.55, wy + 0.1, frontZ - perpZ * 1.55, frontX - perpX * 1.55, wy + 4.75, frontZ - perpZ * 1.55, 0.7, 0.72);
+      addBulbLine(frontX + perpX * 1.55, wy + 0.1, frontZ + perpZ * 1.55, frontX + perpX * 1.55, wy + 4.75, frontZ + perpZ * 1.55, 0.7, 0.72);
+    }
+
+    function addCornerTower(cx, cz, exposeFront, exposeLeft, exposeRight, exposeBack) {
+      const tw = 6.2;
+      // Main tower shaft (y = 1.2 to 24.8)
+      addBox('sandstone', cx, 13.0, cz, tw, 23.6, tw);
+      // Horizontal sandstone/cream belt courses + golden light rings
+      for (const by of [8.6, 13.4, 19.6, 24.8]) {
+        addBox('creamTrim', cx, by, cz, tw + 0.36, 0.34, tw + 0.36);
+        addBulbBoxPerimeter(cx, by + 0.12, cz, tw + 0.48, tw + 0.48, 0.68, 0.86);
+      }
+      // Vertical golden bulb edges along all 4 corners of tower shaft
+      for (const sx of [-1, 1]) {
+        for (const sz of [-1, 1]) {
+          addBulbLine(cx + sx * 3.16, 1.5, cz + sz * 3.16, cx + sx * 3.16, 24.7, cz + sz * 3.16, 0.72, 0.84);
+        }
+      }
+
+      const faces = [
+        { active: exposeFront, ang: 0 },
+        { active: exposeRight, ang: Math.PI / 2 },
+        { active: exposeBack, ang: Math.PI },
+        { active: exposeLeft, ang: -Math.PI / 2 }
+      ];
+
+      for (const f of faces) {
+        if (!f.active) continue;
+        const fx = cx + Math.sin(f.ang) * (tw / 2);
+        const fz = cz + Math.cos(f.ang) * (tw / 2);
+        // Ground-level twin cream arches + bulbs
+        for (const off of [-1.25, 1.25]) {
+          const ax = fx + Math.cos(f.ang) * off;
+          const az = fz - Math.sin(f.ang) * off;
+          addBox('cream', ax, 5.0, az, 1.65, 5.6, 0.2, f.ang);
+          addBox('windowGlass', ax + Math.sin(f.ang) * 0.12, 4.9, az + Math.cos(f.ang) * 0.12, 1.1, 4.2, 0.12, f.ang);
+          addSimpleArchBulbs(ax + Math.sin(f.ang) * 0.22, 2.7, az + Math.cos(f.ang) * 0.22, 1.15, 4.3, f.ang, 0.76);
+        }
+        // Iconic Jharokha projecting bay window (y = 11.2 to 16.6)
+        addJharokha(fx, 11.4, fz, f.ang);
+
+        // Top belfry triple arched windows (y = 20.6 to 24.2) + bulbs
+        for (const off of [-1.55, 0, 1.55]) {
+          const ax = fx + Math.cos(f.ang) * off;
+          const az = fz - Math.sin(f.ang) * off;
+          addBox('windowGlass', ax + Math.sin(f.ang) * 0.1, 22.2, az + Math.cos(f.ang) * 0.1, 0.92, 2.5, 0.14, f.ang);
+          addGeo('creamTrim', stdWindowGeo, ax + Math.sin(f.ang) * 0.16, 20.9, az + Math.cos(f.ang) * 0.16, 0, f.ang, 0);
+          addSimpleArchBulbs(ax + Math.sin(f.ang) * 0.28, 20.92, az + Math.cos(f.ang) * 0.28, 0.78, 1.98, f.ang, 0.75);
+        }
+      }
+
+      // 4 Corner Pinnacles at top of tower
+      for (const px of [-2.55, 2.55]) {
+        for (const pz of [-2.55, 2.55]) {
+          addBox('sandstone', cx + px, 26.0, cz + pz, 0.78, 2.2, 0.78);
+          addDomeWithFinial('redDome', cx + px, 27.0, cz + pz, 0.44, 0.9, 0.7, true);
+        }
+      }
+
+      // Cream Octagonal Drum & Crimson Ribbed Onion Dome + drum light band
+      addGeo('cream', cylOct, cx, 26.2, cz, 0, Math.PI / 8, 0, 2.55, 2.4, 2.55);
+      addGeo('creamTrim', cylOct, cx, 27.45, cz, 0, Math.PI / 8, 0, 2.7, 0.3, 2.7);
+      for (let i = 0; i < 16; i++) {
+        const a = (i / 16) * Math.PI * 2;
+        addBulb(cx + Math.cos(a) * 2.76, 27.55, cz + Math.sin(a) * 2.76, 0.85);
+      }
+      addDomeWithFinial('redDome', cx, 27.55, cz, 2.65, 5.1, 2.3);
+    }
+
+    for (const side of [-1, 1]) {
+      // Base block of corner wing slightly inset (17.7 x 20.1) so outer/front towers stand proud without coplanar z-fighting!
+      const wingCenterX = side * 36.0;
+      addBox('sandstone', wingCenterX, 10.1, -7.5, 17.7, 17.8, 20.1);
+      addBox('creamTrim', wingCenterX, 19.22, -7.5, 18.1, 0.36, 20.5);
+      addBulbBoxPerimeter(wingCenterX, 19.32, -7.5, 18.2, 20.6, 0.75, 0.9, false);
+
+      // Recessed Front Bay between the two front towers (proud of wing base at z = 2.55)
+      addBox('cream', wingCenterX, 6.8, 2.28, 5.6, 11.2, 0.92);
+      addGeo('sandstone', makeCuspedArchGeo(5.6, 4.5, 4.4, 3.8, 0.7, 5), wingCenterX, 8.6, 2.66);
+      addBox('windowGlass', wingCenterX, 5.4, 2.8, 3.2, 6.2, 0.16);
+      addCuspedArchBulbs(wingCenterX, 8.6, 3.04, 4.4, 3.8, 5, 0.55, 0.85);
+      // Upper recessed bay triple arches
+      addBox('cream', wingCenterX, 16.4, 2.24, 5.6, 4.6, 0.96);
+      for (const off of [-1.4, 0, 1.4]) {
+        addBox('windowGlass', wingCenterX + off, 16.2, 2.78, 0.92, 2.3, 0.14);
+        addSimpleArchBulbs(wingCenterX + off, 15.05, 2.9, 0.94, 2.35, 0, 0.72);
+      }
+
+      // Outer Side Recessed Bay (between front-outer and rear-outer tower, proud of wing base at x = ±44.85)
+      const outerWallX = side * 44.32;
+      addBox('cream', outerWallX, 7.0, -7.0, 0.94, 11.4, 9.6);
+      addBox('windowGlass', outerWallX + side * 0.5, 5.6, -7.0, 0.16, 6.0, 4.2);
+      addSimpleArchBulbs(outerWallX + side * 0.6, 2.6, -7.0, 4.2, 6.0, side * Math.PI / 2, 0.82);
+      addBox('cream', outerWallX, 16.4, -7.0, 0.94, 4.6, 9.6);
+      for (const oz of [-9.0, -7.0, -5.0]) {
+        addBox('windowGlass', outerWallX + side * 0.5, 16.2, oz, 0.16, 2.3, 0.92);
+        addSimpleArchBulbs(outerWallX + side * 0.6, 15.05, oz, 0.92, 2.3, side * Math.PI / 2, 0.72);
+      }
+
+      // The 3 Iconic Red-Domed Towers per Corner Wing!
+      // 1. Front-Inner Tower
+      addCornerTower(side * 30.1, 0.9, true, side < 0, side > 0, false);
+      // 2. Front-Outer Tower
+      addCornerTower(side * 41.9, 0.9, true, side < 0, side > 0, false);
+      // 3. Rear-Outer Tower
+      addCornerTower(side * 41.9, -14.9, false, side < 0, side > 0, true);
+    }
+
+    // H. Cream Side Wings & Rear Wing (Complete 360° Palace Enclosure!)
+    for (const side of [-1, 1]) {
+      const sx = side * 39.5;
+      // Side Wing main cream mass (inset slightly from corner wing & rear pavilion to avoid coplanar seams)
+      addBox('cream', sx, 9.15, -36.8, 10.0, 15.9, 37.6);
+      addBox('creamTrim', sx, 17.32, -36.8, 10.6, 0.36, 38.2);
+      addBox('cream', sx, 17.95, -36.8, 10.2, 0.85, 37.8);
+      addBulbLine(side * 44.85, 17.38, -18.0, side * 44.85, 17.38, -55.0, 0.85, 0.82);
+
+      // Arched colonnade windows along outer side face (x = ±44.5)
+      for (let z = -20.5; z >= -52.5; z -= 4.0) {
+        addBox('windowGlass', side * 44.55, 5.2, z, 0.16, 4.8, 1.8);
+        addBox('windowGlass', side * 44.55, 13.5, z, 0.16, 3.4, 1.6);
+        addGeo('creamTrim', stdWindowGeo, side * 44.62, 11.7, z, 0, side * Math.PI / 2, 0, 1.6, 1.3, 1);
+        addSimpleArchBulbs(side * 44.75, 11.75, z, 1.2, 2.5, side * Math.PI / 2, 0.72);
+      }
+
+      // Side Carriage Portico
+      const portX = side * 46.8;
+      addBox('cream', portX, 4.8, -33.0, 4.6, 7.2, 11.0);
+      addBox('creamTrim', portX, 8.55, -33.0, 4.9, 0.34, 11.3);
+      addBulbBoxPerimeter(portX, 8.68, -33.0, 4.98, 11.38, 0.8, 0.78);
+      for (const pz of [-36.2, -33.0, -29.8]) {
+        addBox('darkRecess', portX + side * 2.28, 4.4, pz, 0.22, 5.2, 2.2);
+      }
+
+      // Side Wing Cream Chhatri Turrets & Dark Charcoal Dome
+      addChhatri(side * 42.5, 17.4, -22.5, 2.6, 3.2, 'creamTrim', 2.4, 1.1);
+      addChhatri(side * 42.5, 17.4, -31.5, 2.6, 3.2, 'creamTrim', 2.4, 1.1);
+      // Dark Charcoal Dome set back on side wing
+      addBox('cream', side * 38.0, 19.2, -41.0, 4.8, 3.6, 4.8);
+      addGeo('creamTrim', cylOct, side * 38.0, 21.5, -41.0, 0, Math.PI / 8, 0, 2.1, 1.4, 2.1);
+      addDomeWithFinial('darkDome', side * 38.0, 22.1, -41.0, 2.15, 3.8, 1.4, true);
+
+      // Rear-corner pavilion
+      addBox('sandstone', side * 39.5, 11.0, -53.5, 10.2, 19.6, 7.4);
+      addBulbBoxPerimeter(side * 39.5, 20.85, -53.5, 10.4, 7.6, 0.85, 0.84);
+      addChhatri(side * 39.5, 20.85, -53.5, 3.8, 3.5, 'redDome', 3.4, 1.6);
+    }
+
+    // Rear Palace Wing (z = -52 to -57, x = -35 to +35)
+    addBox('cream', 0, 9.15, -54.5, 69.6, 15.9, 5.8);
+    addBox('creamTrim', 0, 17.32, -54.5, 70.0, 0.36, 6.2);
+    addBulbLine(-34.8, 17.4, -57.5, 34.8, 17.4, -57.5, 0.9, 0.82);
+    for (let rx = -30; rx <= 30; rx += 5.0) {
+      addBox('windowGlass', rx, 5.4, -57.45, 1.9, 4.6, 0.16);
+      addBox('windowGlass', rx, 13.6, -57.45, 1.7, 3.2, 0.16);
+    }
+    addChhatri(0, 17.4, -54.5, 4.0, 4.2, 'redDome', 3.6, 1.8);
+    // Inner Courtyard Lawn (visible from Aerial view)
+    addBox('grass', 0, 1.32, -31.8, 66, 0.12, 36);
+
+    // ---------------------------------------------------------
+    // 7. Forecourt Promenade, Lawns, Railings & Streetlamps
+    // ---------------------------------------------------------
+    // Broad ground plane (kept inside far clip = 480)
+    const groundMesh = new THREE.Mesh(new THREE.CircleGeometry(260, 48), mats.groundEarth);
+    groundMesh.rotation.x = -Math.PI / 2;
+    groundMesh.position.y = -0.02;
+    groundMesh.receiveShadow = !isCard;
+    scene.add(groundMesh);
+
+    // Cross plaza in front of palace (y = 0.01..0.05)
+    addBox('paving', 0, 0.03, 7.2, 92, 0.04, 6.4);
+    // Central Reddish-Brown Brick Promenade (y = 0.03..0.09, sits slightly above cross plaza)
+    addBox('paving', 0, 0.06, 48, 17.0, 0.06, 86);
+    addBox('creamTrim', -8.7, 0.14, 49.5, 0.5, 0.22, 82);
+    addBox('creamTrim', 8.7, 0.14, 49.5, 0.5, 0.22, 82);
+
+    // Left & Right Garden Lawns (starts at z = 11.7 cleanly clear of cross plaza)
+    for (const side of [-1, 1]) {
+      addBox('grass', side * 29.0, 0.06, 45.8, 39.0, 0.08, 68.2);
+    }
+
+    // Ornate Green Iron Railings along central promenade & cross plaza
+    function addFenceSegment(x1, z1, x2, z2) {
+      const dx = x2 - x1, dz = z2 - z1;
+      const len = Math.hypot(dx, dz);
+      const ang = Math.atan2(dx, dz);
+      const mx = (x1 + x2) / 2, mz = (z1 + z2) / 2;
+      // Stone curb
+      addBox('creamTrim', mx, 0.17, mz, 0.26, 0.3, len, ang);
+      // Top & bottom green rails
+      addBox('greenFence', mx, 0.48, mz, 0.08, 0.08, len, ang);
+      addBox('greenFence', mx, 1.15, mz, 0.08, 0.08, len, ang);
+      // Vertical pickets
+      const pickets = Math.floor(len / 0.9);
+      for (let i = 0; i <= pickets; i++) {
+        const t = i / Math.max(1, pickets);
+        const px = x1 + dx * t, pz = z1 + dz * t;
+        addBox('greenFence', px, 0.82, pz, 0.07, 0.82, 0.07);
+      }
+    }
+
+    for (const side of [-1, 1]) {
+      // Promenade side railings (separated cleanly from front plaza rail)
+      addFenceSegment(side * 9.0, 11.75, side * 9.0, 80.0);
+      // Front plaza railings
+      addFenceSegment(side * 9.3, 11.5, side * 48.0, 11.5);
+
+      // Garden lamp posts with white globes along promenade
+      for (let lz = 13.0; lz <= 73.0; lz += 12.0) {
+        addBox('creamTrim', side * 9.0, 0.72, lz, 0.48, 1.44, 0.48);
+        addGeo('lampGlobe', sphere1, side * 9.0, 1.66, lz, 0, 0, 0, 0.32, 0.32, 0.32);
+        lampGlobePositions.push({ x: side * 9.0, y: 1.66, z: lz });
+      }
+
+      // Tall White/Silver Ornamental Multi-Globe Streetlamps
+      for (const [lx, lz] of [[side * 16.5, 6.2], [side * 36.0, 6.2], [side * 24.0, 26.0]]) {
+        addGeo('lampPole', cyl1, lx, 0.9, lz, 0, 0, 0, 0.32, 1.8, 0.32);
+        addGeo('lampPole', cyl1, lx, 4.4, lz, 0, 0, 0, 0.14, 6.2, 0.14);
+        // Central top globe + 4 side globes
+        addGeo('lampGlobe', sphere1, lx, 7.75, lz, 0, 0, 0, 0.28, 0.28, 0.28);
+        lampGlobePositions.push({ x: lx, y: 7.75, z: lz });
+        for (let g = 0; g < 4; g++) {
+          const ga = g * Math.PI / 2;
+          addBox('lampPole', lx + Math.cos(ga) * 0.45, 7.0, lz + Math.sin(ga) * 0.45, 0.9, 0.08, 0.08, -ga);
+          const gx = lx + Math.cos(ga) * 0.85;
+          const gz = lz + Math.sin(ga) * 0.85;
+          addGeo('lampGlobe', sphere1, gx, 7.22, gz, 0, 0, 0, 0.22, 0.22, 0.22);
+          lampGlobePositions.push({ x: gx, y: 7.22, z: gz });
+        }
+      }
+
+      // Entrance Stone Elephant Pedestals
+      addBox('granite', side * 7.2, 0.9, 7.2, 2.0, 1.8, 2.6);
+      addBox('sandstoneDark', side * 7.2, 2.35, 7.2, 1.2, 1.1, 1.8);
+      addGeo('sandstoneDark', sphere1, side * 7.2, 2.55, 8.1, 0, 0, 0, 0.5, 0.48, 0.5);
+    }
+
+    // ---------------------------------------------------------
+    // 8. Finalize Merged Geometry Meshes + Instanced Illumination Bulbs & Glow
+    // ---------------------------------------------------------
+    const palaceGroup = new THREE.Group();
+    const noShadowCast = new Set(['paving', 'grass', 'groundEarth', 'darkRecess', 'windowGlass']);
+
+    for (const [matKey, geos] of buckets.entries()) {
+      const mergedGeo = mergeBucket(geos);
+      const mesh = new THREE.Mesh(mergedGeo, mats[matKey]);
+      mesh.castShadow = !isCard && !noShadowCast.has(matKey);
+      mesh.receiveShadow = !isCard;
+      palaceGroup.add(mesh);
+    }
+    scene.add(palaceGroup);
+
+    function makeGlowSpriteTexture() {
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 32);
+      g.addColorStop(0.0, 'rgba(255, 248, 210, 1.0)');
+      g.addColorStop(0.22, 'rgba(255, 206, 95, 0.85)');
+      g.addColorStop(0.55, 'rgba(255, 145, 28, 0.35)');
+      g.addColorStop(1.0, 'rgba(255, 120, 10, 0.0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    const glowSpriteTex = makeGlowSpriteTexture();
+
+    // Instanced golden bulb cores (single draw call)
+    const bulbCoreGeo = new THREE.IcosahedronGeometry(0.11, 0);
+    const bulbCoreMat = new THREE.MeshBasicMaterial({ color: 0xffe8a6 });
+    const bulbMesh = new THREE.InstancedMesh(bulbCoreGeo, bulbCoreMat, bulbPositions.length);
+    const bulbDummy = new THREE.Object3D();
+    const glowPosArr = new Float32Array(bulbPositions.length * 3);
+    bulbPositions.forEach((b, idx) => {
+      bulbDummy.position.set(b.x, b.y, b.z);
+      bulbDummy.scale.setScalar(b.s);
+      bulbDummy.updateMatrix();
+      bulbMesh.setMatrixAt(idx, bulbDummy.matrix);
+      glowPosArr[idx * 3] = b.x;
+      glowPosArr[idx * 3 + 1] = b.y;
+      glowPosArr[idx * 3 + 2] = b.z;
+    });
+    bulbMesh.instanceMatrix.needsUpdate = true;
+    bulbMesh.visible = false;
+    scene.add(bulbMesh);
+
+    // Soft additive halo glow around every bulb (single Points draw call)
+    const bulbGlowGeo = new THREE.BufferGeometry();
+    bulbGlowGeo.setAttribute('position', new THREE.BufferAttribute(glowPosArr, 3));
+    const bulbGlowMat = new THREE.PointsMaterial({
+      map: glowSpriteTex,
+      color: 0xffb338,
+      size: 1.6,
+      sizeAttenuation: true,
+      transparent: true,
+      opacity: 0.72,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const bulbGlowPoints = new THREE.Points(bulbGlowGeo, bulbGlowMat);
+    bulbGlowPoints.visible = false;
+    scene.add(bulbGlowPoints);
+
+    // Soft halo glow on garden & streetlamp globes
+    const lampGlowArr = new Float32Array(lampGlobePositions.length * 3);
+    lampGlobePositions.forEach((p, idx) => {
+      lampGlowArr[idx * 3] = p.x;
+      lampGlowArr[idx * 3 + 1] = p.y;
+      lampGlowArr[idx * 3 + 2] = p.z;
+    });
+    const lampGlowGeo = new THREE.BufferGeometry();
+    lampGlowGeo.setAttribute('position', new THREE.BufferAttribute(lampGlowArr, 3));
+    const lampGlowMat = new THREE.PointsMaterial({
+      map: glowSpriteTex,
+      color: 0xffcb66,
+      size: 2.3,
+      sizeAttenuation: true,
+      transparent: true,
+      opacity: 0.75,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+    const lampGlowPoints = new THREE.Points(lampGlowGeo, lampGlowMat);
+    lampGlowPoints.visible = false;
+    scene.add(lampGlowPoints);
+
+    // ---------------------------------------------------------
+    // 9. Instanced Flowering Oleander Bushes & Lawn Shrubs (Photo 1)
+    // ---------------------------------------------------------
+    const bushTransforms = [];
+    const flowerTransforms = [];
+
+    function plantBushCluster(cx, cz, radius, count) {
+      for (let i = 0; i < count; i++) {
+        const ang = Math.random() * Math.PI * 2;
+        const r = Math.random() * radius;
+        const bx = cx + Math.cos(ang) * r;
+        const bz = cz + Math.sin(ang) * r;
+        const bs = 0.7 + Math.random() * 0.9;
+        bushTransforms.push({ x: bx, y: bs * 0.65, z: bz, s: bs });
+        // Pink oleander blossoms sitting across upper crown of bush
+        for (let f = 0; f < 4; f++) {
+          flowerTransforms.push({
+            x: bx + (Math.random() - 0.5) * bs * 1.1,
+            y: bs * (0.9 + Math.random() * 0.5),
+            z: bz + (Math.random() - 0.5) * bs * 1.1,
+            s: 0.22 + Math.random() * 0.22
+          });
+        }
+      }
+    }
+
+    // Clusters along the garden lawns & foreground corners (like Photo 1)
+    for (const side of [-1, 1]) {
+      plantBushCluster(side * 15, 16, 4.5, 14);
+      plantBushCluster(side * 27, 22, 6.0, 18);
+      plantBushCluster(side * 18, 36, 5.5, 16);
+      plantBushCluster(side * 34, 38, 6.5, 20);
+      plantBushCluster(side * 22, 56, 6.0, 18);
+      plantBushCluster(side * 38, 54, 6.5, 18);
+    }
+
+    const bushGeo = new THREE.IcosahedronGeometry(1, 1);
+    const bushMat = new THREE.MeshStandardMaterial({ color: 0x2f5e2c, roughness: 0.9 });
+    const bushMesh = new THREE.InstancedMesh(bushGeo, bushMat, bushTransforms.length);
+    bushMesh.castShadow = !isCard;
+    bushMesh.receiveShadow = !isCard;
+    const dummy = new THREE.Object3D();
+    bushTransforms.forEach((b, idx) => {
+      dummy.position.set(b.x, b.y, b.z);
+      dummy.scale.set(b.s * 1.15, b.s * 0.85, b.s * 1.15);
+      dummy.rotation.set(0, Math.random() * 6, 0);
+      dummy.updateMatrix();
+      bushMesh.setMatrixAt(idx, dummy.matrix);
+    });
+    scene.add(bushMesh);
+
+    const flowerGeo = new THREE.IcosahedronGeometry(1, 0);
+    const flowerMat = new THREE.MeshStandardMaterial({ color: 0xf4a6b4, roughness: 0.72 });
+    const flowerMesh = new THREE.InstancedMesh(flowerGeo, flowerMat, flowerTransforms.length);
+    const fCol = new THREE.Color();
+    flowerTransforms.forEach((f, idx) => {
+      dummy.position.set(f.x, f.y, f.z);
+      dummy.scale.setScalar(f.s);
+      dummy.rotation.set(Math.random() * 3, Math.random() * 3, 0);
+      dummy.updateMatrix();
+      flowerMesh.setMatrixAt(idx, dummy.matrix);
+      fCol.setHSL(0.95 + (Math.random() - 0.5) * 0.05, 0.72, 0.76 + (Math.random() - 0.5) * 0.12);
+      flowerMesh.setColorAt(idx, fCol);
+    });
+    scene.add(flowerMesh);
+
+    // ---------------------------------------------------------
+    // 10. Sky Dome & Lighting System (Sunset / Daylight / Night)
+    // ---------------------------------------------------------
+    const skyUniforms = {
+      uTopColor: { value: new THREE.Color(0x6d93c9) },
+      uMidColor: { value: new THREE.Color(0xd2c4ce) },
+      uHorizonColor: { value: new THREE.Color(0xf8cfad) },
+      uSunDir: { value: new THREE.Vector3(-0.7, 0.25, 0.5).normalize() },
+      uSunGlow: { value: 0.45 }
+    };
+
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      depthWrite: false,
+      uniforms: skyUniforms,
+      vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uTopColor;
+        uniform vec3 uMidColor;
+        uniform vec3 uHorizonColor;
+        uniform vec3 uSunDir;
+        uniform float uSunGlow;
+        varying vec3 vWorldPos;
+        void main() {
+          vec3 dir = normalize(vWorldPos);
+          float h = clamp(dir.y, 0.0, 1.0);
+          vec3 col = mix(uHorizonColor, uMidColor, smoothstep(0.0, 0.25, h));
+          col = mix(col, uTopColor, smoothstep(0.22, 0.82, h));
+          float sunAmt = max(dot(dir, uSunDir), 0.0);
+          col += vec3(1.0, 0.75, 0.52) * pow(sunAmt, 6.0) * uSunGlow;
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `
+    });
+    const skyDome = new THREE.Mesh(new THREE.SphereGeometry(280, 24, 16), skyMat);
+    scene.add(skyDome);
+
+    const hemiLight = new THREE.HemisphereLight(0xffe6cc, 0x5c5346, 0.95);
+    scene.add(hemiLight);
+
+    const sunLight = new THREE.DirectionalLight(0xffe2be, 2.35);
+    sunLight.position.set(-68, 42, 66);
+    sunLight.castShadow = !isCard;
+    const shadowRes = isMobile ? 1024 : 2048;
+    sunLight.shadow.mapSize.set(shadowRes, shadowRes);
+    sunLight.shadow.camera.near = 10;
+    sunLight.shadow.camera.far = 230;
+    sunLight.shadow.camera.left = -65;
+    sunLight.shadow.camera.right = 65;
+    sunLight.shadow.camera.top = 55;
+    sunLight.shadow.camera.bottom = -40;
+    sunLight.shadow.bias = -0.0003;
+    sunLight.shadow.normalBias = 0.05;
+    scene.add(sunLight);
+
+    const fillLight = new THREE.DirectionalLight(0xa6c4ee, 0.55);
+    fillLight.position.set(55, 32, -45);
+    scene.add(fillLight);
+
+    // Warm Durbar Hall interior glow (subtle during day, vivid at night)
+    const hallGlow = new THREE.PointLight(0xffb85c, 1.5, 55, 1.4);
+    hallGlow.position.set(0, 8.5, -5.0);
+    scene.add(hallGlow);
+
+    function applyLighting(mode) {
+      if (mode === 'sunset') {
+        skyUniforms.uTopColor.value.setHex(0x6e94cc);
+        skyUniforms.uMidColor.value.setHex(0xd7c5cb);
+        skyUniforms.uHorizonColor.value.setHex(0xf9cda8);
+        skyUniforms.uSunDir.value.set(-0.72, 0.24, 0.5).normalize();
+        skyUniforms.uSunGlow.value = 0.55;
+        scene.fog.color.setHex(0xdfc7b9);
+        sunLight.color.setHex(0xffd7ad);
+        sunLight.intensity = 2.45;
+        sunLight.position.set(-72, 34, 62);
+        hemiLight.color.setHex(0xffe7cf);
+        hemiLight.groundColor.setHex(0x5d4f43);
+        hemiLight.intensity = 0.9;
+        fillLight.color.setHex(0xa6c4ee);
+        fillLight.intensity = 0.55;
+        hallGlow.intensity = 2.0;
+        mats.windowGlass.emissiveIntensity = 0.0;
+        mats.lampGlobe.emissiveIntensity = 0.45;
+        bulbMesh.visible = false;
+        bulbGlowPoints.visible = false;
+        lampGlowPoints.visible = true;
+        lampGlowMat.opacity = 0.25;
+        renderer.toneMappingExposure = 1.06;
+      } else if (mode === 'day') {
+        skyUniforms.uTopColor.value.setHex(0x88a2bd);
+        skyUniforms.uMidColor.value.setHex(0xb8c3cc);
+        skyUniforms.uHorizonColor.value.setHex(0xd2d5d8);
+        skyUniforms.uSunDir.value.set(0.3, 0.7, 0.6).normalize();
+        skyUniforms.uSunGlow.value = 0.12;
+        scene.fog.color.setHex(0xc8cdd2);
+        sunLight.color.setHex(0xfffaf0);
+        sunLight.intensity = 2.15;
+        sunLight.position.set(42, 74, 58);
+        hemiLight.color.setHex(0xe8eff7);
+        hemiLight.groundColor.setHex(0x676156);
+        hemiLight.intensity = 1.15;
+        fillLight.color.setHex(0xa6c4ee);
+        fillLight.intensity = 0.65;
+        hallGlow.intensity = 0.8;
+        mats.windowGlass.emissiveIntensity = 0.0;
+        mats.lampGlobe.emissiveIntensity = 0.1;
+        bulbMesh.visible = false;
+        bulbGlowPoints.visible = false;
+        lampGlowPoints.visible = false;
+        renderer.toneMappingExposure = 1.02;
+      } else if (mode === 'night') {
+        // Match real Mysuru Illumination night: dark warm sky + warm golden bulb glow
+        skyUniforms.uTopColor.value.setHex(0x060404);
+        skyUniforms.uMidColor.value.setHex(0x100a06);
+        skyUniforms.uHorizonColor.value.setHex(0x211309);
+        skyUniforms.uSunGlow.value = 0.0;
+        scene.fog.color.setHex(0x0c0705);
+        sunLight.color.setHex(0xffc97a);
+        sunLight.intensity = 0.95;
+        sunLight.position.set(-45, 52, 58);
+        hemiLight.color.setHex(0x6e4721);
+        hemiLight.groundColor.setHex(0x291808);
+        hemiLight.intensity = 0.85;
+        fillLight.color.setHex(0xe09f52);
+        fillLight.intensity = 0.55;
+        hallGlow.intensity = 30.0;
+        mats.windowGlass.emissiveIntensity = 1.15;
+        mats.lampGlobe.emissiveIntensity = 3.0;
+        bulbMesh.visible = true;
+        bulbGlowPoints.visible = true;
+        bulbGlowMat.opacity = 0.78;
+        lampGlowPoints.visible = true;
+        lampGlowMat.opacity = 0.88;
+        renderer.toneMappingExposure = 1.18;
+      }
+    }
+    applyLighting('sunset');
+
+    // ---------------------------------------------------------
+    // 11. Camera Transitions & Interactive UI
+    // ---------------------------------------------------------
+    const camPresets = {
+      front: { pos: new THREE.Vector3(0, 14.5, 84), target: new THREE.Vector3(0, 13.5, -5) },
+      garden: { pos: new THREE.Vector3(-58, 13.5, 42), target: new THREE.Vector3(-4, 14.5, -6) },
+      aerial: { pos: new THREE.Vector3(48, 58, 66), target: new THREE.Vector3(0, 10, -18) }
+    };
+
+    let camAnim = null;
+    function flyTo(presetKey) {
+      const p = camPresets[presetKey];
+      if (!p) return;
+      camAnim = {
+        startPos: camera.position.clone(),
+        startTarget: controls.target.clone(),
+        endPos: p.pos.clone(),
+        endTarget: p.target.clone(),
+        t: 0
+      };
+    }
+
+    const hintEl = document.getElementById('hint');
+    let hintHidden = false;
+    function hideHint() {
+      if (!hintHidden) {
+        hintHidden = true;
+        hintEl.classList.add('hidden');
+      }
+    }
+    controls.addEventListener('start', () => {
+      camAnim = null;
+      hideHint();
+    });
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        flyTo(btn.dataset.cam);
+        hideHint();
+      });
+    });
+
+    document.querySelectorAll('.light-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.light-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyLighting(btn.dataset.light);
+      });
+    });
+
+    const orbitBtn = document.getElementById('orbit-toggle');
+    orbitBtn.addEventListener('click', () => {
+      controls.autoRotate = !controls.autoRotate;
+      orbitBtn.classList.toggle('active', controls.autoRotate);
+      hideHint();
+    });
+
+    function handleResize() {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+
+    window.addEventListener('resize', handleResize);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(handleResize).observe(document.documentElement);
+    }
+
+    // ---------------------------------------------------------
+    // 12. Render Loop
+    // ---------------------------------------------------------
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      if (camAnim) {
+        camAnim.t += dt * 1.6;
+        const ease = 1 - Math.pow(1 - Math.min(camAnim.t, 1), 3);
+        camera.position.lerpVectors(camAnim.startPos, camAnim.endPos, ease);
+        controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
+        if (camAnim.t >= 1) camAnim = null;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+
+    // Dismiss loader cleanly after first frame
+    requestAnimationFrame(() => {
+      animate();
+      const loader = document.getElementById('loader');
+      loader.classList.add('fade');
+      setTimeout(() => loader.remove(), 500);
+    });
+  </script>
+</body>
+</html>

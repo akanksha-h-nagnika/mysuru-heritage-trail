@@ -1419,6 +1419,7 @@
 
     stages.forEach(function (stage, index) {
       var placeId = stage.getAttribute('data-place-id');
+      if (placeId === 'mysore-palace') return;
       if (stopsMap[placeId] && document.body.contains(stopsMap[placeId].canvas)) return;
 
       var canvas = stage.querySelector('.model-canvas');
